@@ -1,0 +1,38 @@
+# Local tooling and virtual environments
+.venv/
+.agents/
+.codex/
+__pycache__/
+*.py[cod]
+
+# Raw camera captures and audit images (large/private)
+ai/dataset_samples_target/
+ai/dataset_samples_target_v03/
+ai/dataset_samples_target_v03_strict/
+ai/no_target_samples/
+ai/no_target_samples_v03/
+archive/
+
+# Intermediate training candidates
+results/model/
+results/strict_candidates/
+weights/strict_candidates/
+results/model_v01_*
+results/model_v02_*
+results/model_v03_candidate_*
+results/model_v03_reshoot_*
+results/model_v03_on_v02_*
+results/score_th_calibration*
+results/b_deliver_v02.zip
+results/b_deliver_v03_reshoot.zip
+weights/tiny_cnn_fp32_model_v01*
+weights/tiny_cnn_fp32_model_v02*
+weights/tiny_cnn_fp32_model_v03_candidate*
+weights/tiny_cnn_fp32_model_v03_reshoot*
+
+# Editor/OS/runtime files
+.vscode/
+.idea/
+*.log
+*.tmp
+.DS_Store
