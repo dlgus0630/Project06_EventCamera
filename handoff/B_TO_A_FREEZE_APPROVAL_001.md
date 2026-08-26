@@ -10,13 +10,13 @@
 | Base Spec | `common_v1.5` |
 | 작성일 | 2026-08-22 |
 
-> **2026-08-25 최종 상태 주의:** 이 문서는 Freeze 승인 당시의 `v01` 수치 기록이다.
+> **2026-08-27 v03 정정:** 이 문서는 Freeze 승인 당시의 `v01` 수치 기록이다.
 > CNN 규칙 승인 자체는 계속 유효하지만, §1-2의 case 결과와 §2·§4·§5의 수치/상태는
-> 이후 v02를 기반으로 Dataset 품질 필터와 무표적 fine-tuning을 적용한
-> `model_v03 / weight_v03 / golden_v03 / testvec_v03` 후보로 대체됐다. 현재값은
+> 이후 강화 Dataset과 추가 학습으로 생성한
+> `model_v03 / weight_v03 / golden_v03 / testvec_v03` 통합본으로 대체됐다. 현재값은
 > `B_MODEL_HANDOFF.md`, `weights/scales.json`, `results/model_v03_score_th_calibration_report.md`를
-> 정본으로 사용한다. 특히 현재 case01 score는 `48`이며 Multiplier는
-> `38750 / 201309 / 62909 / 29858`이다.
+> 정본으로 사용한다. A가 RTL·CPU 양쪽에서 확인한 현재 case00/01/02 score는
+> `8 / 126 / 0`이며 Multiplier는 `38226 / 58818 / 28102 / 22985`이다.
 
 아래 근거는 전부 B 저장소의 현재 파일을 직접 열어 확인한 것이다. 인용한 줄 번호는 이 문서 작성 시점 기준이다.
 
@@ -156,7 +156,16 @@ target_score 0
 
 `target_score = 0` 이므로 `SCORE_TH = 0` 에서 `0 > 0 == false` → **`target_valid = 0`**. 표적 없는 프레임이 의도대로 무효 처리된다.
 
-참고로 `case00`은 `target_score 127`, `case01`은 `target_score 81` 이라 동일 임계값에서 둘 다 `target_valid = 1` 이다. 즉 현재 세 벡터가 `valid=1` / `valid=1` / `valid=0` 을 모두 덮는다.
+v03 실측값과 기본 임계값 판정은 다음과 같다. A가 RTL·CPU 양쪽에서 동일 값을
+재현했으며, 예시 수치만 정정하고 승인 판정은 변경하지 않는다.
+
+| Case | `target_score` | `SCORE_TH=0`의 `target_valid` |
+|---|---:|:---:|
+| `case00` | `8` | `1` |
+| `case01` | `126` | `1` |
+| `case02` | `0` | `0` |
+
+즉 현재 세 벡터가 `valid=1` / `valid=1` / `valid=0`을 모두 덮는다.
 
 > 다만 이 값 하나만으로 `SCORE_TH=0`이 현장에서 충분하다고 단정할 수는 없다. §2 #2 참조.
 
