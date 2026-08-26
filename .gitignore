@@ -25,6 +25,7 @@ results/model_v03_on_v02_*
 results/score_th_calibration*
 results/b_deliver_v02.zip
 results/b_deliver_v03_reshoot.zip
+results/b_to_a_no_target_v03_001.zip
 weights/tiny_cnn_fp32_model_v01*
 weights/tiny_cnn_fp32_model_v02*
 weights/tiny_cnn_fp32_model_v03_candidate*

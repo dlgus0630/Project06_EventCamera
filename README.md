@@ -18,6 +18,9 @@ CNN 학습, 대칭 INT8 양자화, Integer Golden 생성 및 전달물 검증 �
 - Version Lock: `model_v03 / weight_v03 / golden_v03 / testvec_v03`
 - 최종 전달 ZIP: `results/b_deliver_v03.zip`
 - ZIP SHA-256: `2a73ff6a810cd8b44b599440ee85cefbd9e6028dc528a9f364f4af9887c75b90`
+- A RTL 회귀: case 3개 × TB 6종 = **18/18 PASS** (2026-08-26 회신)
+- A 요청 무표적 보충 ZIP(별도 비공개 전달): `results/b_to_a_no_target_v03_001.zip`
+- 보충 ZIP SHA-256: `070e9029088772817b4a63d5a7a39a3d0aa66daa7a6f01750bf6e9b2d77b6523`
 
 ## 저장소 구성
 
@@ -29,8 +32,11 @@ weights/        최종 FP32 checkpoint와 INT8 OIHW/Q24 산출물
 test_vectors/   case00~02 Conv1~4 Integer Golden 벡터
 ```
 
-촬영 원본 Dataset, Audit 이미지, 가상환경과 중간 학습 후보는 크기 및 개인정보 가능성
-때문에 Git에서 제외합니다. 최종 모델과 재현 가능한 평가/전달 산출물은 포함합니다.
+촬영 원본 Dataset 디렉터리, Audit 이미지, 가상환경과 중간 학습 후보는 크기 및 개인정보
+가능성 때문에 Git에서 제외합니다. A가 독립 score 재현을 위해 요청한 무표적 NPZ
+450개도 공개 Git에는 넣지 않고 로컬 보충 ZIP으로 A에게 별도 전달합니다. Git에는
+패키징·검증 코드, 파일별 SHA-256 Manifest와 회신 문서만 포함합니다. 자세한 전달 조건은
+`handoff/B_TO_A_V03_RESPONSE_001.md`를 참조합니다.
 
 ## 환경 준비
 

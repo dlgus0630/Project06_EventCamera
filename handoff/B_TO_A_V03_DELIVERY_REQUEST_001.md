@@ -6,7 +6,11 @@
 | 발신 | B (CNN / Quantization / Integer Golden Model) |
 | 수신 | A (NPU RTL / SoC / 통합) |
 | 기준 | `common_v1.5`, A의 v02 진행 승인 및 §13 Version Lock |
-| 상태 | **최종 v03 통합 후보 전달 — A 회귀 승인 대기** |
+| 상태 | **A v03 통합 완료 — 18/18 PASS, 잔여 요청 회신 완료** |
+
+> **2026-08-27 상태 갱신:** A의 `A_TO_B_V03_REQUEST_001`에서 RTL 회귀
+> 3 case × 6 TB = 18/18 PASS와 v03 통합 완료를 확인했다. 잔여 요청은
+> `B_TO_A_V03_RESPONSE_001.md`로 회신한다.
 
 ## 1. 전달물
 
@@ -23,8 +27,8 @@ GOLDEN      = golden_v03
 TEST_VECTOR = testvec_v03
 ```
 
-네 Version은 부분 교체하지 않는다. A 회귀가 통과하기 전까지 현재 통합 정본 v02를
-유지하고, PASS 후 v03으로 한 번에 교체한다.
+네 Version은 부분 교체하지 않는다. A 회귀 PASS가 확인됐으므로 현재 통합 정본은
+`model_v03 / weight_v03 / golden_v03 / testvec_v03` 묶음이다.
 
 ## 2. v02 대비 변경
 
@@ -70,13 +74,14 @@ FPR `0.8000`이며, 유효한 단일 threshold 후보를 찾지 못했다.
 않는다. Event Count/색 검출 보조 판정이나 입력 계약 변경은 A/C 승인 Change Request가
 필요하다. Weight/Golden과 인터페이스는 임의로 변경하지 않았다.
 
-## 5. A 요청 사항
+## 5. A 요청 사항과 완료 상태
 
-1. ZIP SHA-256과 네 Version 확인
-2. `tools/pack_weights.py` 실행 후 case00~02 Layer별 전수 비교
-3. NPU RTL TB 6종 및 PS 드라이버 회귀
-4. PASS 시 `integration_manifest.md`를 v03 묶음으로 갱신
-5. `SCORE_TH` 실측 결과와 Event Count/색 검출 보조 판정 Change Request 필요 여부 회신
+1. [완료] ZIP SHA-256과 네 Version 확인
+2. [완료] `tools/pack_weights.py` 실행 후 case00~02 Layer별 전수 비교
+3. [완료] NPU RTL 회귀 3 case × 6 TB = 18/18 PASS
+4. [완료/A] v03 통합 완료
+5. [회신 완료/B] 무표적 NPZ 전달·AUC 원인 진단·승인서 수치 정정
+6. [진행 중/A] PS CPU 보드 실측 및 N프레임·위치 반경 R 시간축 Gate 평가
 
 상세 수치·파일별 checksum·Known Limitation은 ZIP 안의
 `handoff/B_MODEL_HANDOFF.md`를 정본으로 사용한다.
