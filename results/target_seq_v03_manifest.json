@@ -1,0 +1,3983 @@
+{
+  "document_id": "B_TO_A_TARGET_SEQ_V03_MANIFEST_001",
+  "request_document": "A_TO_B_V04_REQUEST_001",
+  "model_version": "model_v03",
+  "base_spec_version": "common_v1.5",
+  "dataset_version": "v03_temporal_sequences_1",
+  "purpose": "A PS temporal gate N/R tuning; target contiguous sequences; not a retraining dataset",
+  "source_directory": "ai/temporal_sequences_v03_private",
+  "tensor_contract": {
+    "shape": [
+      64,
+      64,
+      2
+    ],
+    "storage_layout": "HWC_LOGICAL_ONLY",
+    "channel_order": "POSITIVE_NEGATIVE",
+    "dtype": "int8",
+    "event_noise_threshold": 8,
+    "camera_fps": 30,
+    "event_tensor_time_model": "single_adjacent_frame_difference",
+    "nominal_frame_period_ms": 33.333333333333336
+  },
+  "sequence_contract": {
+    "frame_sequence_index_start": 1,
+    "frame_sequence_index_step": 1,
+    "frames_per_sequence_minimum": 60,
+    "frames_per_sequence_maximum": 120
+  },
+  "session_count": 3,
+  "sample_count": 270,
+  "split_counts": {
+    "test": 270
+  },
+  "session_metadata_file_count": 6,
+  "dataset_content_sha256": "c59dea90447d86cb2398861e0b70b956098c19e643df492c613d2118029d24d1",
+  "audit_images_included": false,
+  "session_summaries": {
+    "tgt_seq_01_horizontal": {
+      "kind": "target",
+      "frame_count": 90,
+      "frame_sequence_index": {
+        "start": 1,
+        "end": 90,
+        "step": 1
+      },
+      "active_pixel_count": {
+        "minimum": 12,
+        "mean": 579.3444444444444,
+        "median": 635.0,
+        "p90": 803.3000000000001,
+        "maximum": 881
+      },
+      "event_count": {
+        "minimum": 145,
+        "mean": 17399.32222222222,
+        "median": 19692.0,
+        "p90": 27455.300000000003,
+        "maximum": 30109
+      },
+      "target_xy_first": [
+        36,
+        36
+      ],
+      "target_xy_last": [
+        36,
+        36
+      ]
+    },
+    "tgt_seq_02_vertical_diagonal": {
+      "kind": "target",
+      "frame_count": 90,
+      "frame_sequence_index": {
+        "start": 1,
+        "end": 90,
+        "step": 1
+      },
+      "active_pixel_count": {
+        "minimum": 13,
+        "mean": 259.1666666666667,
+        "median": 270.0,
+        "p90": 390.80000000000007,
+        "maximum": 449
+      },
+      "event_count": {
+        "minimum": 138,
+        "mean": 5720.333333333333,
+        "median": 5554.5,
+        "p90": 9997.000000000002,
+        "maximum": 11481
+      },
+      "target_xy_first": [
+        36,
+        44
+      ],
+      "target_xy_last": [
+        44,
+        12
+      ]
+    },
+    "tgt_seq_03_speed_change": {
+      "kind": "target",
+      "frame_count": 90,
+      "frame_sequence_index": {
+        "start": 1,
+        "end": 90,
+        "step": 1
+      },
+      "active_pixel_count": {
+        "minimum": 12,
+        "mean": 325.3777777777778,
+        "median": 355.0,
+        "p90": 478.0,
+        "maximum": 612
+      },
+      "event_count": {
+        "minimum": 130,
+        "mean": 9012.988888888889,
+        "median": 9944.0,
+        "p90": 13961.5,
+        "maximum": 20967
+      },
+      "target_xy_first": [
+        60,
+        36
+      ],
+      "target_xy_last": [
+        12,
+        44
+      ]
+    }
+  },
+  "split_summaries": {
+    "test": {
+      "sample_count": 270,
+      "active_pixel_count": {
+        "minimum": 12,
+        "mean": 387.962962962963,
+        "median": 368.5,
+        "p90": 703.4,
+        "maximum": 881
+      },
+      "event_count": {
+        "minimum": 130,
+        "mean": 10710.881481481481,
+        "median": 9379.5,
+        "p90": 22539.699999999997,
+        "maximum": 30109
+      }
+    }
+  },
+  "session_metadata_files": [
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_01_horizontal/session_tgt_seq_01_horizontal.json",
+      "size_bytes": 1423,
+      "sha256": "5b7d4afccf9a2975e0d3c804b535100caeeb9bc4776d3542f89d2552f73a0fd6",
+      "sequence_id": "tgt_seq_01_horizontal",
+      "kind": "target"
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_01_horizontal/sequence_summary.json",
+      "size_bytes": 4684,
+      "sha256": "5b1df99b28ef1b4d8812c988c2b943f3902ea6bb34883a0ca385d61460bdd909",
+      "sequence_id": "tgt_seq_01_horizontal",
+      "kind": "target"
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_02_vertical_diagonal/session_tgt_seq_02_vertical_diagonal.json",
+      "size_bytes": 1441,
+      "sha256": "63523b9a1e2dbd9f2aa5e645611976665e76226e1d44d73109edcbc6b7484bad",
+      "sequence_id": "tgt_seq_02_vertical_diagonal",
+      "kind": "target"
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_02_vertical_diagonal/sequence_summary.json",
+      "size_bytes": 4683,
+      "sha256": "dcf104a2daca3ab2c84671355e1d863137cae1c7f847c64383a7ae71d5ecb2ab",
+      "sequence_id": "tgt_seq_02_vertical_diagonal",
+      "kind": "target"
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_03_speed_change/session_tgt_seq_03_speed_change.json",
+      "size_bytes": 1423,
+      "sha256": "605be6abc22d48c43a74257811861d4c3aa4261f17ca1d113193b1133399b187",
+      "sequence_id": "tgt_seq_03_speed_change",
+      "kind": "target"
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_03_speed_change/sequence_summary.json",
+      "size_bytes": 4663,
+      "sha256": "e082660608e49e626a0a087f42cdc6e797b2186b8e6f466f60371312755edfca",
+      "sequence_id": "tgt_seq_03_speed_change",
+      "kind": "target"
+    }
+  ],
+  "files": [
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_01_horizontal/sample_000001.npz",
+      "size_bytes": 6543,
+      "sha256": "b4409e770c438a891612f6ae6aeb28d4975b8ebe63a26ed1d863784c2dba6590",
+      "sequence_id": "tgt_seq_01_horizontal",
+      "kind": "target",
+      "frame_sequence_index": 1,
+      "active_pixel_count": 656,
+      "event_count": 21230,
+      "target_xy": [
+        36,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_01_horizontal/sample_000002.npz",
+      "size_bytes": 6576,
+      "sha256": "c6957c4de10f6d56f85d31344f862baf8dba28bcb312e58c4091d55e252a8037",
+      "sequence_id": "tgt_seq_01_horizontal",
+      "kind": "target",
+      "frame_sequence_index": 2,
+      "active_pixel_count": 682,
+      "event_count": 22502,
+      "target_xy": [
+        44,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_01_horizontal/sample_000003.npz",
+      "size_bytes": 6609,
+      "sha256": "1969dcb405c4f787229fbade517e104712aa10144eccd78abad57bf76af94b9e",
+      "sequence_id": "tgt_seq_01_horizontal",
+      "kind": "target",
+      "frame_sequence_index": 3,
+      "active_pixel_count": 699,
+      "event_count": 23630,
+      "target_xy": [
+        44,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_01_horizontal/sample_000004.npz",
+      "size_bytes": 6601,
+      "sha256": "943d083b00ca852e07da2b3caa5d7949a66b0e8600f596c74fe27b9892a40a99",
+      "sequence_id": "tgt_seq_01_horizontal",
+      "kind": "target",
+      "frame_sequence_index": 4,
+      "active_pixel_count": 688,
+      "event_count": 23997,
+      "target_xy": [
+        44,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_01_horizontal/sample_000005.npz",
+      "size_bytes": 6642,
+      "sha256": "22839c38f12893442dd524b6650d5aab835bede595502ab7c3d20e1840ec3b2c",
+      "sequence_id": "tgt_seq_01_horizontal",
+      "kind": "target",
+      "frame_sequence_index": 5,
+      "active_pixel_count": 707,
+      "event_count": 24146,
+      "target_xy": [
+        44,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_01_horizontal/sample_000006.npz",
+      "size_bytes": 6625,
+      "sha256": "ed80a321f838a69382a6a8f92c58ed74247a05f4207bfea3928ffc0e162f59cd",
+      "sequence_id": "tgt_seq_01_horizontal",
+      "kind": "target",
+      "frame_sequence_index": 6,
+      "active_pixel_count": 711,
+      "event_count": 23637,
+      "target_xy": [
+        52,
+        28
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_01_horizontal/sample_000007.npz",
+      "size_bytes": 6607,
+      "sha256": "ea8e6a6cfbbc6c399e8d34d6bcf9d5211ea49d2dafcd7a9052377f664e907cb8",
+      "sequence_id": "tgt_seq_01_horizontal",
+      "kind": "target",
+      "frame_sequence_index": 7,
+      "active_pixel_count": 699,
+      "event_count": 22258,
+      "target_xy": [
+        52,
+        28
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_01_horizontal/sample_000008.npz",
+      "size_bytes": 6550,
+      "sha256": "8f1b73643e824bf69636c896df0cf5f66e888eea52ab41d8e41426f4537457a5",
+      "sequence_id": "tgt_seq_01_horizontal",
+      "kind": "target",
+      "frame_sequence_index": 8,
+      "active_pixel_count": 652,
+      "event_count": 19641,
+      "target_xy": [
+        52,
+        28
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_01_horizontal/sample_000009.npz",
+      "size_bytes": 6460,
+      "sha256": "4a186d28ad2d9bfe33beb2bbae109542c8957bb2f80c2650156954261e6355c0",
+      "sequence_id": "tgt_seq_01_horizontal",
+      "kind": "target",
+      "frame_sequence_index": 9,
+      "active_pixel_count": 584,
+      "event_count": 16358,
+      "target_xy": [
+        52,
+        28
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_01_horizontal/sample_000010.npz",
+      "size_bytes": 6347,
+      "sha256": "80870c04aa86e47f5600835cb34382c1a4b3194c86d3f4a83651c91ec1da9e3e",
+      "sequence_id": "tgt_seq_01_horizontal",
+      "kind": "target",
+      "frame_sequence_index": 10,
+      "active_pixel_count": 490,
+      "event_count": 11887,
+      "target_xy": [
+        60,
+        28
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_01_horizontal/sample_000011.npz",
+      "size_bytes": 6114,
+      "sha256": "01d16c46e3e789691ad457a36c9be86ecb93a983fee6f5d3cafd13db59562f71",
+      "sequence_id": "tgt_seq_01_horizontal",
+      "kind": "target",
+      "frame_sequence_index": 11,
+      "active_pixel_count": 325,
+      "event_count": 6105,
+      "target_xy": [
+        60,
+        28
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_01_horizontal/sample_000012.npz",
+      "size_bytes": 5740,
+      "sha256": "d2f582caaf489999788afdaf03a14555a6e07a4c6dddf272b211633b0f539b75",
+      "sequence_id": "tgt_seq_01_horizontal",
+      "kind": "target",
+      "frame_sequence_index": 12,
+      "active_pixel_count": 92,
+      "event_count": 1265,
+      "target_xy": [
+        60,
+        28
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_01_horizontal/sample_000013.npz",
+      "size_bytes": 5657,
+      "sha256": "1372556fed0ec20f57602d0f26c207b81ce18f11bc6d50858eaff1981856fe7b",
+      "sequence_id": "tgt_seq_01_horizontal",
+      "kind": "target",
+      "frame_sequence_index": 13,
+      "active_pixel_count": 63,
+      "event_count": 767,
+      "target_xy": [
+        60,
+        28
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_01_horizontal/sample_000014.npz",
+      "size_bytes": 6071,
+      "sha256": "5c8f8c257b7b5eba674a7ca8ac004d06e5ab00b8ad125a1c32dcbf41870394ce",
+      "sequence_id": "tgt_seq_01_horizontal",
+      "kind": "target",
+      "frame_sequence_index": 14,
+      "active_pixel_count": 298,
+      "event_count": 5186,
+      "target_xy": [
+        60,
+        28
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_01_horizontal/sample_000015.npz",
+      "size_bytes": 6294,
+      "sha256": "a386011e43f470218ef08067e257ca647a1f240876182ffbfa14d8030ad2ba28",
+      "sequence_id": "tgt_seq_01_horizontal",
+      "kind": "target",
+      "frame_sequence_index": 15,
+      "active_pixel_count": 439,
+      "event_count": 9732,
+      "target_xy": [
+        52,
+        28
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_01_horizontal/sample_000016.npz",
+      "size_bytes": 6378,
+      "sha256": "ccd8ab1f57f911fb7b0671ae0160e65c15f7e8619c90321f1f44e09ce79a9f29",
+      "sequence_id": "tgt_seq_01_horizontal",
+      "kind": "target",
+      "frame_sequence_index": 16,
+      "active_pixel_count": 507,
+      "event_count": 12775,
+      "target_xy": [
+        52,
+        28
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_01_horizontal/sample_000017.npz",
+      "size_bytes": 6455,
+      "sha256": "b8b832f0eb6a1180a2915832f006c30d8b3feab9127306d6489f203e68c6c6b7",
+      "sequence_id": "tgt_seq_01_horizontal",
+      "kind": "target",
+      "frame_sequence_index": 17,
+      "active_pixel_count": 575,
+      "event_count": 15762,
+      "target_xy": [
+        52,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_01_horizontal/sample_000018.npz",
+      "size_bytes": 6544,
+      "sha256": "492911be9d05bc7673750efb6a1517fd4e1fe53586199de7f1af0b20f300ae17",
+      "sequence_id": "tgt_seq_01_horizontal",
+      "kind": "target",
+      "frame_sequence_index": 18,
+      "active_pixel_count": 619,
+      "event_count": 17834,
+      "target_xy": [
+        52,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_01_horizontal/sample_000019.npz",
+      "size_bytes": 6607,
+      "sha256": "b078b993db31f0fbb63cb3bcdc28e0b438405abf477a50f443e5dce3be591bba",
+      "sequence_id": "tgt_seq_01_horizontal",
+      "kind": "target",
+      "frame_sequence_index": 19,
+      "active_pixel_count": 689,
+      "event_count": 20101,
+      "target_xy": [
+        52,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_01_horizontal/sample_000020.npz",
+      "size_bytes": 6625,
+      "sha256": "e33df34e885dac3811aa6eea2f8bce6c318bf0d46d7447899cb64d83ed794c16",
+      "sequence_id": "tgt_seq_01_horizontal",
+      "kind": "target",
+      "frame_sequence_index": 20,
+      "active_pixel_count": 703,
+      "event_count": 21817,
+      "target_xy": [
+        52,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_01_horizontal/sample_000021.npz",
+      "size_bytes": 6663,
+      "sha256": "d321a57afafd527da3024b92c9c1f09e284b1cd4837be6e80d0e8da1d720dda2",
+      "sequence_id": "tgt_seq_01_horizontal",
+      "kind": "target",
+      "frame_sequence_index": 21,
+      "active_pixel_count": 732,
+      "event_count": 23325,
+      "target_xy": [
+        44,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_01_horizontal/sample_000022.npz",
+      "size_bytes": 6700,
+      "sha256": "2382e98d6aa441b9cd2cf2b6946e224fcfc1e765bbe80529a652101c6928b659",
+      "sequence_id": "tgt_seq_01_horizontal",
+      "kind": "target",
+      "frame_sequence_index": 22,
+      "active_pixel_count": 750,
+      "event_count": 24604,
+      "target_xy": [
+        44,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_01_horizontal/sample_000023.npz",
+      "size_bytes": 6746,
+      "sha256": "d05c37dcfc6b4034cbf2e9aa2067210e7a6acda46b7c571cee801fdd285d70f0",
+      "sequence_id": "tgt_seq_01_horizontal",
+      "kind": "target",
+      "frame_sequence_index": 23,
+      "active_pixel_count": 773,
+      "event_count": 25829,
+      "target_xy": [
+        44,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_01_horizontal/sample_000024.npz",
+      "size_bytes": 6789,
+      "sha256": "9b0b590b2e3c70d8b96efcec0e76f5c9ec6a0b5cd18c1f06ca0e1373d05722e4",
+      "sequence_id": "tgt_seq_01_horizontal",
+      "kind": "target",
+      "frame_sequence_index": 24,
+      "active_pixel_count": 803,
+      "event_count": 27421,
+      "target_xy": [
+        44,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_01_horizontal/sample_000025.npz",
+      "size_bytes": 6806,
+      "sha256": "24df322e67a6e45ac25932da68b5ab37f2809a47d5e20881d3497016b9c0bafa",
+      "sequence_id": "tgt_seq_01_horizontal",
+      "kind": "target",
+      "frame_sequence_index": 25,
+      "active_pixel_count": 843,
+      "event_count": 29130,
+      "target_xy": [
+        36,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_01_horizontal/sample_000026.npz",
+      "size_bytes": 6849,
+      "sha256": "2defac63a89b40c8a969758aa11566dbc67cd4f34ce94f57ffe0529e0eb95f56",
+      "sequence_id": "tgt_seq_01_horizontal",
+      "kind": "target",
+      "frame_sequence_index": 26,
+      "active_pixel_count": 881,
+      "event_count": 30109,
+      "target_xy": [
+        36,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_01_horizontal/sample_000027.npz",
+      "size_bytes": 6858,
+      "sha256": "e70937889c2d00065cb58f916928c273cecd4f55910a5d27c36cb4149c8a0fb5",
+      "sequence_id": "tgt_seq_01_horizontal",
+      "kind": "target",
+      "frame_sequence_index": 27,
+      "active_pixel_count": 867,
+      "event_count": 29952,
+      "target_xy": [
+        36,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_01_horizontal/sample_000028.npz",
+      "size_bytes": 6824,
+      "sha256": "759a5c970f7a048cfa5d6efc6afb85c69cbacd64dd083dccabfb27e67fbd8005",
+      "sequence_id": "tgt_seq_01_horizontal",
+      "kind": "target",
+      "frame_sequence_index": 28,
+      "active_pixel_count": 863,
+      "event_count": 28916,
+      "target_xy": [
+        28,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_01_horizontal/sample_000029.npz",
+      "size_bytes": 6766,
+      "sha256": "fc8bf271608ba5506baf95093d494a5bdd7d77012ac4ec50a4ac96b0ceea57ef",
+      "sequence_id": "tgt_seq_01_horizontal",
+      "kind": "target",
+      "frame_sequence_index": 29,
+      "active_pixel_count": 790,
+      "event_count": 25937,
+      "target_xy": [
+        28,
+        44
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_01_horizontal/sample_000030.npz",
+      "size_bytes": 6634,
+      "sha256": "68ba7e4d3b086a75679a9989802e20fab4801415451e1c3c6d2d96c432575b05",
+      "sequence_id": "tgt_seq_01_horizontal",
+      "kind": "target",
+      "frame_sequence_index": 30,
+      "active_pixel_count": 680,
+      "event_count": 20867,
+      "target_xy": [
+        28,
+        44
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_01_horizontal/sample_000031.npz",
+      "size_bytes": 6423,
+      "sha256": "d508751f2f7552c51d5eb11d96a07efbf84e49c3570ba2929fedca836c3673cc",
+      "sequence_id": "tgt_seq_01_horizontal",
+      "kind": "target",
+      "frame_sequence_index": 31,
+      "active_pixel_count": 539,
+      "event_count": 13906,
+      "target_xy": [
+        28,
+        44
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_01_horizontal/sample_000032.npz",
+      "size_bytes": 6105,
+      "sha256": "f63973191c56b6b5cea0c760002872a450c5b84fd0d411e851cbda2c724d21f4",
+      "sequence_id": "tgt_seq_01_horizontal",
+      "kind": "target",
+      "frame_sequence_index": 32,
+      "active_pixel_count": 309,
+      "event_count": 5977,
+      "target_xy": [
+        20,
+        44
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_01_horizontal/sample_000033.npz",
+      "size_bytes": 5695,
+      "sha256": "3c561cbdd026b49cd92d747a0ef441d1dbc05778693cb138ac067e290e20cc0b",
+      "sequence_id": "tgt_seq_01_horizontal",
+      "kind": "target",
+      "frame_sequence_index": 33,
+      "active_pixel_count": 80,
+      "event_count": 1070,
+      "target_xy": [
+        28,
+        44
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_01_horizontal/sample_000034.npz",
+      "size_bytes": 6150,
+      "sha256": "6bfb087db78251077292b051f9a388a6b03d60092951299b6a9763d859147461",
+      "sequence_id": "tgt_seq_01_horizontal",
+      "kind": "target",
+      "frame_sequence_index": 34,
+      "active_pixel_count": 345,
+      "event_count": 6782,
+      "target_xy": [
+        28,
+        44
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_01_horizontal/sample_000035.npz",
+      "size_bytes": 6389,
+      "sha256": "227424e319b2853206976de31104fb998818353baea30fdfddfa66095695c29b",
+      "sequence_id": "tgt_seq_01_horizontal",
+      "kind": "target",
+      "frame_sequence_index": 35,
+      "active_pixel_count": 511,
+      "event_count": 13005,
+      "target_xy": [
+        28,
+        44
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_01_horizontal/sample_000036.npz",
+      "size_bytes": 6515,
+      "sha256": "09b57744d978be9119f15873771af5b533dc40dd8cbde76cf83ac57bea3e8b55",
+      "sequence_id": "tgt_seq_01_horizontal",
+      "kind": "target",
+      "frame_sequence_index": 36,
+      "active_pixel_count": 618,
+      "event_count": 17703,
+      "target_xy": [
+        28,
+        44
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_01_horizontal/sample_000037.npz",
+      "size_bytes": 6623,
+      "sha256": "db575c8cd2e7bda6adecbef90fed8721c8e2145cca43d74b9075f00ebb9cf774",
+      "sequence_id": "tgt_seq_01_horizontal",
+      "kind": "target",
+      "frame_sequence_index": 37,
+      "active_pixel_count": 676,
+      "event_count": 20234,
+      "target_xy": [
+        28,
+        44
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_01_horizontal/sample_000038.npz",
+      "size_bytes": 6650,
+      "sha256": "47c251d1533bf3a73739667b5fc99071ec4f606612cc7625d3acae3864cc04a3",
+      "sequence_id": "tgt_seq_01_horizontal",
+      "kind": "target",
+      "frame_sequence_index": 38,
+      "active_pixel_count": 710,
+      "event_count": 21732,
+      "target_xy": [
+        28,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_01_horizontal/sample_000039.npz",
+      "size_bytes": 6659,
+      "sha256": "4a775f267a1248f30ca1f3e3da91d2cffe16b8bc9050255b5ec28eda2964f98e",
+      "sequence_id": "tgt_seq_01_horizontal",
+      "kind": "target",
+      "frame_sequence_index": 39,
+      "active_pixel_count": 717,
+      "event_count": 22326,
+      "target_xy": [
+        36,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_01_horizontal/sample_000040.npz",
+      "size_bytes": 6671,
+      "sha256": "6a78df2b6be0f6e8922328226a37f118ea80a74847ae161c24fdc58c9d8be3ab",
+      "sequence_id": "tgt_seq_01_horizontal",
+      "kind": "target",
+      "frame_sequence_index": 40,
+      "active_pixel_count": 728,
+      "event_count": 23096,
+      "target_xy": [
+        36,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_01_horizontal/sample_000041.npz",
+      "size_bytes": 6677,
+      "sha256": "23b184091542ae7558d6479910b26653ffd14c5f467c49d1e1cbd35c412609b4",
+      "sequence_id": "tgt_seq_01_horizontal",
+      "kind": "target",
+      "frame_sequence_index": 41,
+      "active_pixel_count": 730,
+      "event_count": 23026,
+      "target_xy": [
+        36,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_01_horizontal/sample_000042.npz",
+      "size_bytes": 6661,
+      "sha256": "760a97937dcf0d497fa19a948e284a80f754b3cbb206a028fa359fd37ea312d2",
+      "sequence_id": "tgt_seq_01_horizontal",
+      "kind": "target",
+      "frame_sequence_index": 42,
+      "active_pixel_count": 714,
+      "event_count": 22879,
+      "target_xy": [
+        44,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_01_horizontal/sample_000043.npz",
+      "size_bytes": 6651,
+      "sha256": "6b3c0ffa0898f753eb91cbe8b92fce74a976f86d9d3399902ab4304980d68a75",
+      "sequence_id": "tgt_seq_01_horizontal",
+      "kind": "target",
+      "frame_sequence_index": 43,
+      "active_pixel_count": 700,
+      "event_count": 22332,
+      "target_xy": [
+        44,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_01_horizontal/sample_000044.npz",
+      "size_bytes": 6614,
+      "sha256": "16cdd5210f65925701abd8de5a440ee25baae9f46c7ca4ade8d9f5cb6d89c94b",
+      "sequence_id": "tgt_seq_01_horizontal",
+      "kind": "target",
+      "frame_sequence_index": 44,
+      "active_pixel_count": 695,
+      "event_count": 21622,
+      "target_xy": [
+        44,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_01_horizontal/sample_000045.npz",
+      "size_bytes": 6637,
+      "sha256": "184df1bd2f3858e662cd17f9ec5d929b73c3d9ece19d94863672772785457d44",
+      "sequence_id": "tgt_seq_01_horizontal",
+      "kind": "target",
+      "frame_sequence_index": 45,
+      "active_pixel_count": 696,
+      "event_count": 20975,
+      "target_xy": [
+        44,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_01_horizontal/sample_000046.npz",
+      "size_bytes": 6579,
+      "sha256": "22e0f32bc3f2b19807304a42c6311c002c70a8ce7faca4b01a94bf2b8fd838ee",
+      "sequence_id": "tgt_seq_01_horizontal",
+      "kind": "target",
+      "frame_sequence_index": 46,
+      "active_pixel_count": 658,
+      "event_count": 19743,
+      "target_xy": [
+        44,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_01_horizontal/sample_000047.npz",
+      "size_bytes": 6566,
+      "sha256": "0ccaeee70c5e089b76c3740a99c2cd8fcaca1b9d336b53dc24b4f21f034d0db3",
+      "sequence_id": "tgt_seq_01_horizontal",
+      "kind": "target",
+      "frame_sequence_index": 47,
+      "active_pixel_count": 637,
+      "event_count": 18818,
+      "target_xy": [
+        52,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_01_horizontal/sample_000048.npz",
+      "size_bytes": 6550,
+      "sha256": "13d31eb15be0937830d7d401e637cd63960f4b3f543b3c060cdf5de96bc601fa",
+      "sequence_id": "tgt_seq_01_horizontal",
+      "kind": "target",
+      "frame_sequence_index": 48,
+      "active_pixel_count": 631,
+      "event_count": 17997,
+      "target_xy": [
+        52,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_01_horizontal/sample_000049.npz",
+      "size_bytes": 6489,
+      "sha256": "d8d119b16633b395520278eb76dca52d95ac970660d83844f0c344d963d0df5e",
+      "sequence_id": "tgt_seq_01_horizontal",
+      "kind": "target",
+      "frame_sequence_index": 49,
+      "active_pixel_count": 586,
+      "event_count": 16335,
+      "target_xy": [
+        52,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_01_horizontal/sample_000050.npz",
+      "size_bytes": 6464,
+      "sha256": "5d3dd0143647b6f7dcf94fa62add0495b35548850934afc7adfc3478e805d7a9",
+      "sequence_id": "tgt_seq_01_horizontal",
+      "kind": "target",
+      "frame_sequence_index": 50,
+      "active_pixel_count": 567,
+      "event_count": 14670,
+      "target_xy": [
+        52,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_01_horizontal/sample_000051.npz",
+      "size_bytes": 6392,
+      "sha256": "b5186d7de8049a353d0118751721c6c8be3fa21575bad671db700ea022c83495",
+      "sequence_id": "tgt_seq_01_horizontal",
+      "kind": "target",
+      "frame_sequence_index": 51,
+      "active_pixel_count": 518,
+      "event_count": 12557,
+      "target_xy": [
+        52,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_01_horizontal/sample_000052.npz",
+      "size_bytes": 6294,
+      "sha256": "9a6c5d657d75d79c3804a83349059dd74220f744a8b932419ac1c42bf15cb25f",
+      "sequence_id": "tgt_seq_01_horizontal",
+      "kind": "target",
+      "frame_sequence_index": 52,
+      "active_pixel_count": 456,
+      "event_count": 9566,
+      "target_xy": [
+        52,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_01_horizontal/sample_000053.npz",
+      "size_bytes": 6091,
+      "sha256": "1ac7358eb4f049048906915e2d0c8fc8d93a13171b393e9c7d147d89c6217f5c",
+      "sequence_id": "tgt_seq_01_horizontal",
+      "kind": "target",
+      "frame_sequence_index": 53,
+      "active_pixel_count": 303,
+      "event_count": 5226,
+      "target_xy": [
+        52,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_01_horizontal/sample_000054.npz",
+      "size_bytes": 5750,
+      "sha256": "1b4f6f014d0fca425431aeb609e29b438d736faab878924577fe9c5a633ee829",
+      "sequence_id": "tgt_seq_01_horizontal",
+      "kind": "target",
+      "frame_sequence_index": 54,
+      "active_pixel_count": 104,
+      "event_count": 1441,
+      "target_xy": [
+        52,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_01_horizontal/sample_000055.npz",
+      "size_bytes": 5529,
+      "sha256": "179071c664d98ebe243886ed2846d3c44b7a53ec8d380f6e9fccb3373435ca0c",
+      "sequence_id": "tgt_seq_01_horizontal",
+      "kind": "target",
+      "frame_sequence_index": 55,
+      "active_pixel_count": 12,
+      "event_count": 145,
+      "target_xy": [
+        52,
+        28
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_01_horizontal/sample_000056.npz",
+      "size_bytes": 5987,
+      "sha256": "3c8aa44b4a1b77d96c9afc3ea91fbe9a72d9329f6197109a10bd9cf271c6f61d",
+      "sequence_id": "tgt_seq_01_horizontal",
+      "kind": "target",
+      "frame_sequence_index": 56,
+      "active_pixel_count": 242,
+      "event_count": 3814,
+      "target_xy": [
+        52,
+        28
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_01_horizontal/sample_000057.npz",
+      "size_bytes": 6173,
+      "sha256": "d4872459ed1827295ef7a3a69161dea229eafa232adc96a61085298b26e54f06",
+      "sequence_id": "tgt_seq_01_horizontal",
+      "kind": "target",
+      "frame_sequence_index": 57,
+      "active_pixel_count": 364,
+      "event_count": 6750,
+      "target_xy": [
+        52,
+        28
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_01_horizontal/sample_000058.npz",
+      "size_bytes": 6300,
+      "sha256": "092932ebec942d30d4a286281462b2bd305d1d042118cd1ebbfad19d00630345",
+      "sequence_id": "tgt_seq_01_horizontal",
+      "kind": "target",
+      "frame_sequence_index": 58,
+      "active_pixel_count": 439,
+      "event_count": 9502,
+      "target_xy": [
+        52,
+        28
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_01_horizontal/sample_000059.npz",
+      "size_bytes": 6407,
+      "sha256": "cde8be6f9a20c2ca1a72688461245f7dd8bf7c4c7eda3452ba34c5da810ec69f",
+      "sequence_id": "tgt_seq_01_horizontal",
+      "kind": "target",
+      "frame_sequence_index": 59,
+      "active_pixel_count": 530,
+      "event_count": 13160,
+      "target_xy": [
+        52,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_01_horizontal/sample_000060.npz",
+      "size_bytes": 6511,
+      "sha256": "6d573e54e0b22b2353505441650f47601069e377ce7e16da9d4dcdc6eea19cea",
+      "sequence_id": "tgt_seq_01_horizontal",
+      "kind": "target",
+      "frame_sequence_index": 60,
+      "active_pixel_count": 599,
+      "event_count": 16881,
+      "target_xy": [
+        52,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_01_horizontal/sample_000061.npz",
+      "size_bytes": 6578,
+      "sha256": "8331d4bcb03f08f61659a2d39fdfbbcd4e03d2079907c9128454a81fa022b4c3",
+      "sequence_id": "tgt_seq_01_horizontal",
+      "kind": "target",
+      "frame_sequence_index": 61,
+      "active_pixel_count": 651,
+      "event_count": 19998,
+      "target_xy": [
+        52,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_01_horizontal/sample_000062.npz",
+      "size_bytes": 6671,
+      "sha256": "3f83854ab3b5d9b6e6b9da5f7519a5405dba29e09b0522b858aa0ad5b0f6748d",
+      "sequence_id": "tgt_seq_01_horizontal",
+      "kind": "target",
+      "frame_sequence_index": 62,
+      "active_pixel_count": 737,
+      "event_count": 23278,
+      "target_xy": [
+        44,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_01_horizontal/sample_000063.npz",
+      "size_bytes": 6717,
+      "sha256": "fb31a6f9d385ebf8161065e4f4db1c8512fb898a9652f37e2bf986395de2005e",
+      "sequence_id": "tgt_seq_01_horizontal",
+      "kind": "target",
+      "frame_sequence_index": 63,
+      "active_pixel_count": 776,
+      "event_count": 25421,
+      "target_xy": [
+        44,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_01_horizontal/sample_000064.npz",
+      "size_bytes": 6731,
+      "sha256": "f482afea6a354e304ab8a6c5cd5a3df133ff96a052f1c0e59d3841608d72a2c3",
+      "sequence_id": "tgt_seq_01_horizontal",
+      "kind": "target",
+      "frame_sequence_index": 64,
+      "active_pixel_count": 783,
+      "event_count": 26795,
+      "target_xy": [
+        44,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_01_horizontal/sample_000065.npz",
+      "size_bytes": 6762,
+      "sha256": "89e9e6e46c1b21cf7d17035dada73973c3f551119773826c72b2607c053b9318",
+      "sequence_id": "tgt_seq_01_horizontal",
+      "kind": "target",
+      "frame_sequence_index": 65,
+      "active_pixel_count": 806,
+      "event_count": 27764,
+      "target_xy": [
+        44,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_01_horizontal/sample_000066.npz",
+      "size_bytes": 6788,
+      "sha256": "dae742ddef40bd1047701b4de10ce741657f2e1c06788739921482576bfcbe12",
+      "sequence_id": "tgt_seq_01_horizontal",
+      "kind": "target",
+      "frame_sequence_index": 66,
+      "active_pixel_count": 809,
+      "event_count": 28345,
+      "target_xy": [
+        36,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_01_horizontal/sample_000067.npz",
+      "size_bytes": 6797,
+      "sha256": "3bc1c0724674dc3b1ef84ad6d477e22151c82e39a13bfeef4dff634636e2108c",
+      "sequence_id": "tgt_seq_01_horizontal",
+      "kind": "target",
+      "frame_sequence_index": 67,
+      "active_pixel_count": 818,
+      "event_count": 28547,
+      "target_xy": [
+        36,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_01_horizontal/sample_000068.npz",
+      "size_bytes": 6812,
+      "sha256": "b9d2e945c083c36b1c6f853ed5be250acf591ac7ff2d1baafcd6800435fdc861",
+      "sequence_id": "tgt_seq_01_horizontal",
+      "kind": "target",
+      "frame_sequence_index": 68,
+      "active_pixel_count": 823,
+      "event_count": 28223,
+      "target_xy": [
+        36,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_01_horizontal/sample_000069.npz",
+      "size_bytes": 6792,
+      "sha256": "1e8c72daefac20d5da5e49720353d11e19f7bb50cc3b96e493d4fc43a5f7907a",
+      "sequence_id": "tgt_seq_01_horizontal",
+      "kind": "target",
+      "frame_sequence_index": 69,
+      "active_pixel_count": 813,
+      "event_count": 27876,
+      "target_xy": [
+        28,
+        44
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_01_horizontal/sample_000070.npz",
+      "size_bytes": 6785,
+      "sha256": "d40ff60188378cc94024203c04dba38b363c6645cd79764817d9bfc31bef7e2e",
+      "sequence_id": "tgt_seq_01_horizontal",
+      "kind": "target",
+      "frame_sequence_index": 70,
+      "active_pixel_count": 801,
+      "event_count": 27042,
+      "target_xy": [
+        28,
+        44
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_01_horizontal/sample_000071.npz",
+      "size_bytes": 6738,
+      "sha256": "7585b5b83394157da44fa7fd8d26f11bb50e9d05aa5a5bbc2f03cf7aa2c574b2",
+      "sequence_id": "tgt_seq_01_horizontal",
+      "kind": "target",
+      "frame_sequence_index": 71,
+      "active_pixel_count": 783,
+      "event_count": 25923,
+      "target_xy": [
+        28,
+        44
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_01_horizontal/sample_000072.npz",
+      "size_bytes": 6652,
+      "sha256": "fa8ec8bbf512db6734e657703cc2d24e1f0f11af2085071272d1c83422e61e9a",
+      "sequence_id": "tgt_seq_01_horizontal",
+      "kind": "target",
+      "frame_sequence_index": 72,
+      "active_pixel_count": 727,
+      "event_count": 23212,
+      "target_xy": [
+        20,
+        44
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_01_horizontal/sample_000073.npz",
+      "size_bytes": 6558,
+      "sha256": "40592f6712c8b7e881d1157ce0575fb7772d3a82d4c96157a43d93d590d9d37b",
+      "sequence_id": "tgt_seq_01_horizontal",
+      "kind": "target",
+      "frame_sequence_index": 73,
+      "active_pixel_count": 646,
+      "event_count": 19751,
+      "target_xy": [
+        20,
+        44
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_01_horizontal/sample_000074.npz",
+      "size_bytes": 6454,
+      "sha256": "2b12548310a7c87a8c859ec1639841fe9353dacb40d175cd5d327f9923822995",
+      "sequence_id": "tgt_seq_01_horizontal",
+      "kind": "target",
+      "frame_sequence_index": 74,
+      "active_pixel_count": 555,
+      "event_count": 15869,
+      "target_xy": [
+        20,
+        44
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_01_horizontal/sample_000075.npz",
+      "size_bytes": 6294,
+      "sha256": "7b5802739e0b96d0e35cd1c794e6fadb3b29859f3b7dab4cd5657d305a51c4ae",
+      "sequence_id": "tgt_seq_01_horizontal",
+      "kind": "target",
+      "frame_sequence_index": 75,
+      "active_pixel_count": 446,
+      "event_count": 11783,
+      "target_xy": [
+        20,
+        44
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_01_horizontal/sample_000076.npz",
+      "size_bytes": 6114,
+      "sha256": "5258f549f27445aea1adb861bf95f85150ca3a36fe4b9259552fd2612470520f",
+      "sequence_id": "tgt_seq_01_horizontal",
+      "kind": "target",
+      "frame_sequence_index": 76,
+      "active_pixel_count": 329,
+      "event_count": 7111,
+      "target_xy": [
+        20,
+        44
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_01_horizontal/sample_000077.npz",
+      "size_bytes": 5760,
+      "sha256": "2020f8c3fa185c08f28acded9640dc9c4a9b35d85ecb2750641075b2a6716c55",
+      "sequence_id": "tgt_seq_01_horizontal",
+      "kind": "target",
+      "frame_sequence_index": 77,
+      "active_pixel_count": 105,
+      "event_count": 1779,
+      "target_xy": [
+        20,
+        44
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_01_horizontal/sample_000078.npz",
+      "size_bytes": 5698,
+      "sha256": "cf31ec3c6daaddb7414cfb80268032f5f2eb17c29969a0724c6ade35f2092295",
+      "sequence_id": "tgt_seq_01_horizontal",
+      "kind": "target",
+      "frame_sequence_index": 78,
+      "active_pixel_count": 83,
+      "event_count": 1063,
+      "target_xy": [
+        20,
+        44
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_01_horizontal/sample_000079.npz",
+      "size_bytes": 6059,
+      "sha256": "de9f8336c819584985636c3bb2ce3ad596aeb3b57e43f7bef5af0bedfa50706e",
+      "sequence_id": "tgt_seq_01_horizontal",
+      "kind": "target",
+      "frame_sequence_index": 79,
+      "active_pixel_count": 305,
+      "event_count": 5987,
+      "target_xy": [
+        20,
+        44
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_01_horizontal/sample_000080.npz",
+      "size_bytes": 6209,
+      "sha256": "4f409a470ddf3ce90c4385cced8a3c7d4fe4db8a4d115ad47813c33c5a3a2e5d",
+      "sequence_id": "tgt_seq_01_horizontal",
+      "kind": "target",
+      "frame_sequence_index": 80,
+      "active_pixel_count": 392,
+      "event_count": 9821,
+      "target_xy": [
+        20,
+        44
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_01_horizontal/sample_000081.npz",
+      "size_bytes": 6316,
+      "sha256": "4067d9a699a0a0a584d1f79190127259fa4ef9d97d4dbece21e5023b11a91f79",
+      "sequence_id": "tgt_seq_01_horizontal",
+      "kind": "target",
+      "frame_sequence_index": 81,
+      "active_pixel_count": 458,
+      "event_count": 12831,
+      "target_xy": [
+        20,
+        44
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_01_horizontal/sample_000082.npz",
+      "size_bytes": 6416,
+      "sha256": "2a872164fb992b23568f27a9710850d8790714ae727e61d854f0858d53eda83d",
+      "sequence_id": "tgt_seq_01_horizontal",
+      "kind": "target",
+      "frame_sequence_index": 82,
+      "active_pixel_count": 539,
+      "event_count": 15769,
+      "target_xy": [
+        20,
+        44
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_01_horizontal/sample_000083.npz",
+      "size_bytes": 6517,
+      "sha256": "53d46a30fd98a3ae46668c697484ae606dac79dec24a1f5772da025767c469a3",
+      "sequence_id": "tgt_seq_01_horizontal",
+      "kind": "target",
+      "frame_sequence_index": 83,
+      "active_pixel_count": 609,
+      "event_count": 18296,
+      "target_xy": [
+        28,
+        44
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_01_horizontal/sample_000084.npz",
+      "size_bytes": 6575,
+      "sha256": "03ee01fd2a276662692d962c9cfe52796a5703af2e89394a71d987a3c4187b31",
+      "sequence_id": "tgt_seq_01_horizontal",
+      "kind": "target",
+      "frame_sequence_index": 84,
+      "active_pixel_count": 633,
+      "event_count": 19764,
+      "target_xy": [
+        28,
+        44
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_01_horizontal/sample_000085.npz",
+      "size_bytes": 6563,
+      "sha256": "f321143117892fdcd32a2f698038346315d3031c55ff8140ce1b6f33cf208da4",
+      "sequence_id": "tgt_seq_01_horizontal",
+      "kind": "target",
+      "frame_sequence_index": 85,
+      "active_pixel_count": 627,
+      "event_count": 20328,
+      "target_xy": [
+        28,
+        44
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_01_horizontal/sample_000086.npz",
+      "size_bytes": 6583,
+      "sha256": "6497ea2b8ab5f102f489c1fcfa2972d03bebb3f492884acb006eca787a8ee415",
+      "sequence_id": "tgt_seq_01_horizontal",
+      "kind": "target",
+      "frame_sequence_index": 86,
+      "active_pixel_count": 639,
+      "event_count": 20237,
+      "target_xy": [
+        28,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_01_horizontal/sample_000087.npz",
+      "size_bytes": 6545,
+      "sha256": "6fd71824bc62dc98da3c9ff566e9c70c075d9393b7e825bc6834bc5a587b4c95",
+      "sequence_id": "tgt_seq_01_horizontal",
+      "kind": "target",
+      "frame_sequence_index": 87,
+      "active_pixel_count": 620,
+      "event_count": 19267,
+      "target_xy": [
+        28,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_01_horizontal/sample_000088.npz",
+      "size_bytes": 6476,
+      "sha256": "2b4ae7ab10e397a7a31f6d281631a3c394571fe1908a81a60b827f5f01da4a8b",
+      "sequence_id": "tgt_seq_01_horizontal",
+      "kind": "target",
+      "frame_sequence_index": 88,
+      "active_pixel_count": 570,
+      "event_count": 17082,
+      "target_xy": [
+        36,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_01_horizontal/sample_000089.npz",
+      "size_bytes": 6418,
+      "sha256": "bc80a73f2a2406b665246b411676b84082b38609d93fd4548b6aeb6b4d720402",
+      "sequence_id": "tgt_seq_01_horizontal",
+      "kind": "target",
+      "frame_sequence_index": 89,
+      "active_pixel_count": 528,
+      "event_count": 14856,
+      "target_xy": [
+        36,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_01_horizontal/sample_000090.npz",
+      "size_bytes": 6316,
+      "sha256": "fece75fd65c1564b2b2de1c5e0ec13117bc6071a8c72da6fc5176c2a11be0876",
+      "sequence_id": "tgt_seq_01_horizontal",
+      "kind": "target",
+      "frame_sequence_index": 90,
+      "active_pixel_count": 456,
+      "event_count": 11931,
+      "target_xy": [
+        36,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_02_vertical_diagonal/sample_000001.npz",
+      "size_bytes": 5570,
+      "sha256": "0c573a4d52ea9ad62a2bb342439f61338c6d051d599bd8def942d011538f2ad6",
+      "sequence_id": "tgt_seq_02_vertical_diagonal",
+      "kind": "target",
+      "frame_sequence_index": 1,
+      "active_pixel_count": 20,
+      "event_count": 235,
+      "target_xy": [
+        36,
+        44
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_02_vertical_diagonal/sample_000002.npz",
+      "size_bytes": 5671,
+      "sha256": "6d3b69c9ff90f63a7c677d9b16db1e27dcf5113cacd262806086ad2fcf2ff259",
+      "sequence_id": "tgt_seq_02_vertical_diagonal",
+      "kind": "target",
+      "frame_sequence_index": 2,
+      "active_pixel_count": 69,
+      "event_count": 974,
+      "target_xy": [
+        36,
+        44
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_02_vertical_diagonal/sample_000003.npz",
+      "size_bytes": 5762,
+      "sha256": "52abfbf9fa9dbf59d96aec4f12eca9ce8c570da3e2dc3fc3894e0617a79987cd",
+      "sequence_id": "tgt_seq_02_vertical_diagonal",
+      "kind": "target",
+      "frame_sequence_index": 3,
+      "active_pixel_count": 128,
+      "event_count": 1973,
+      "target_xy": [
+        36,
+        44
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_02_vertical_diagonal/sample_000004.npz",
+      "size_bytes": 5816,
+      "sha256": "32583a034e1d1a69bf15028095331fe366987b45887e119cc205ccc3dedd421a",
+      "sequence_id": "tgt_seq_02_vertical_diagonal",
+      "kind": "target",
+      "frame_sequence_index": 4,
+      "active_pixel_count": 169,
+      "event_count": 2920,
+      "target_xy": [
+        36,
+        44
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_02_vertical_diagonal/sample_000005.npz",
+      "size_bytes": 5870,
+      "sha256": "89ec589896c2810931987e44023b36a1c78a4db6724baf6d327ff54e12c63ab1",
+      "sequence_id": "tgt_seq_02_vertical_diagonal",
+      "kind": "target",
+      "frame_sequence_index": 5,
+      "active_pixel_count": 206,
+      "event_count": 3844,
+      "target_xy": [
+        36,
+        44
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_02_vertical_diagonal/sample_000006.npz",
+      "size_bytes": 5924,
+      "sha256": "fb0ff74e32d9c1260f510faa94ba351817ff0e16992141ad486dc5fa888040c1",
+      "sequence_id": "tgt_seq_02_vertical_diagonal",
+      "kind": "target",
+      "frame_sequence_index": 6,
+      "active_pixel_count": 245,
+      "event_count": 5065,
+      "target_xy": [
+        36,
+        44
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_02_vertical_diagonal/sample_000007.npz",
+      "size_bytes": 5992,
+      "sha256": "16790feed9f9f9533cf4d5ae7ed32360a3dcec7190e5a8884fe5891b17c5800e",
+      "sequence_id": "tgt_seq_02_vertical_diagonal",
+      "kind": "target",
+      "frame_sequence_index": 7,
+      "active_pixel_count": 286,
+      "event_count": 6208,
+      "target_xy": [
+        36,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_02_vertical_diagonal/sample_000008.npz",
+      "size_bytes": 6037,
+      "sha256": "a18e6620143f8f71f49b09c78bf8ea5069f1677caae09d1c525545ab38ff807d",
+      "sequence_id": "tgt_seq_02_vertical_diagonal",
+      "kind": "target",
+      "frame_sequence_index": 8,
+      "active_pixel_count": 313,
+      "event_count": 7398,
+      "target_xy": [
+        36,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_02_vertical_diagonal/sample_000009.npz",
+      "size_bytes": 6092,
+      "sha256": "b55d0ce5d0a230c8be4a5c7c67e8b4eda9e751ed7514e541efb58e64f5eb773a",
+      "sequence_id": "tgt_seq_02_vertical_diagonal",
+      "kind": "target",
+      "frame_sequence_index": 9,
+      "active_pixel_count": 352,
+      "event_count": 8433,
+      "target_xy": [
+        36,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_02_vertical_diagonal/sample_000010.npz",
+      "size_bytes": 6110,
+      "sha256": "83a03c766a2dbd81950f74e7a4bd9a7548b77da2e73cad7b14ed844b2d890ab1",
+      "sequence_id": "tgt_seq_02_vertical_diagonal",
+      "kind": "target",
+      "frame_sequence_index": 10,
+      "active_pixel_count": 379,
+      "event_count": 9209,
+      "target_xy": [
+        36,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_02_vertical_diagonal/sample_000011.npz",
+      "size_bytes": 6144,
+      "sha256": "0da2a81d737a2ca81832b63fe24d1455e53f1d892d6e8c97ae2654b69108367d",
+      "sequence_id": "tgt_seq_02_vertical_diagonal",
+      "kind": "target",
+      "frame_sequence_index": 11,
+      "active_pixel_count": 390,
+      "event_count": 9795,
+      "target_xy": [
+        36,
+        28
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_02_vertical_diagonal/sample_000012.npz",
+      "size_bytes": 6202,
+      "sha256": "155580b09f021a2dbda6b9fac8761ff7e1dc07dce7ca730620c4e22a67b15978",
+      "sequence_id": "tgt_seq_02_vertical_diagonal",
+      "kind": "target",
+      "frame_sequence_index": 12,
+      "active_pixel_count": 433,
+      "event_count": 10500,
+      "target_xy": [
+        36,
+        28
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_02_vertical_diagonal/sample_000013.npz",
+      "size_bytes": 6227,
+      "sha256": "a85d8f64d88d630421256aeb68d2466dba3fbd8941c48d5f83c49020be6f8b4e",
+      "sequence_id": "tgt_seq_02_vertical_diagonal",
+      "kind": "target",
+      "frame_sequence_index": 13,
+      "active_pixel_count": 436,
+      "event_count": 10617,
+      "target_xy": [
+        36,
+        28
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_02_vertical_diagonal/sample_000014.npz",
+      "size_bytes": 6244,
+      "sha256": "93dd873478096857b459272a51674a92a7427f0a870e992fd3f3611dbd7318a9",
+      "sequence_id": "tgt_seq_02_vertical_diagonal",
+      "kind": "target",
+      "frame_sequence_index": 14,
+      "active_pixel_count": 443,
+      "event_count": 10816,
+      "target_xy": [
+        36,
+        20
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_02_vertical_diagonal/sample_000015.npz",
+      "size_bytes": 6237,
+      "sha256": "87085b166ac70595a22afc550e2521a150152f74afd3b23dd6a71e330a78d505",
+      "sequence_id": "tgt_seq_02_vertical_diagonal",
+      "kind": "target",
+      "frame_sequence_index": 15,
+      "active_pixel_count": 449,
+      "event_count": 10649,
+      "target_xy": [
+        36,
+        20
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_02_vertical_diagonal/sample_000016.npz",
+      "size_bytes": 6237,
+      "sha256": "d5984bd469f865797ff2abab1c881682c10d0af31dfe90fd43b3c75b70de9f07",
+      "sequence_id": "tgt_seq_02_vertical_diagonal",
+      "kind": "target",
+      "frame_sequence_index": 16,
+      "active_pixel_count": 438,
+      "event_count": 10096,
+      "target_xy": [
+        36,
+        20
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_02_vertical_diagonal/sample_000017.npz",
+      "size_bytes": 6212,
+      "sha256": "3ee4b62f84deb7c65ace7ff592c1dcb03e387474e6a05c59163e7c32fbb31abd",
+      "sequence_id": "tgt_seq_02_vertical_diagonal",
+      "kind": "target",
+      "frame_sequence_index": 17,
+      "active_pixel_count": 404,
+      "event_count": 9284,
+      "target_xy": [
+        36,
+        20
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_02_vertical_diagonal/sample_000018.npz",
+      "size_bytes": 6154,
+      "sha256": "5418281875b3c33c62462d763c600570d4987b837404adb68940a38d7e2a0935",
+      "sequence_id": "tgt_seq_02_vertical_diagonal",
+      "kind": "target",
+      "frame_sequence_index": 18,
+      "active_pixel_count": 373,
+      "event_count": 8429,
+      "target_xy": [
+        36,
+        12
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_02_vertical_diagonal/sample_000019.npz",
+      "size_bytes": 6097,
+      "sha256": "983f0dfe6a8eb7ea145429f8c1e44fb29abc421948b3e2bfb111dbe9f52beddc",
+      "sequence_id": "tgt_seq_02_vertical_diagonal",
+      "kind": "target",
+      "frame_sequence_index": 19,
+      "active_pixel_count": 332,
+      "event_count": 7162,
+      "target_xy": [
+        36,
+        12
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_02_vertical_diagonal/sample_000020.npz",
+      "size_bytes": 6027,
+      "sha256": "3263bb17711e3e2d7452bfe976a9362f757d00b3233fabdfd3716d12001cbe3d",
+      "sequence_id": "tgt_seq_02_vertical_diagonal",
+      "kind": "target",
+      "frame_sequence_index": 20,
+      "active_pixel_count": 281,
+      "event_count": 5747,
+      "target_xy": [
+        36,
+        12
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_02_vertical_diagonal/sample_000021.npz",
+      "size_bytes": 5978,
+      "sha256": "35e95ad846427b3bcad95299aa75736e2fb0de6328ea6e3a3a392ccc618f35a2",
+      "sequence_id": "tgt_seq_02_vertical_diagonal",
+      "kind": "target",
+      "frame_sequence_index": 21,
+      "active_pixel_count": 240,
+      "event_count": 4499,
+      "target_xy": [
+        36,
+        12
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_02_vertical_diagonal/sample_000022.npz",
+      "size_bytes": 5858,
+      "sha256": "b9d6c92e18c9fbbad0734fd6a621d46e6ecc505784d78ab54a4d660ac9d93c8d",
+      "sequence_id": "tgt_seq_02_vertical_diagonal",
+      "kind": "target",
+      "frame_sequence_index": 22,
+      "active_pixel_count": 171,
+      "event_count": 2826,
+      "target_xy": [
+        36,
+        12
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_02_vertical_diagonal/sample_000023.npz",
+      "size_bytes": 5748,
+      "sha256": "9632a806385e2a3ba5669b7ade787767256acc7fb1d4c6ab0dd792d109f35583",
+      "sequence_id": "tgt_seq_02_vertical_diagonal",
+      "kind": "target",
+      "frame_sequence_index": 23,
+      "active_pixel_count": 104,
+      "event_count": 1417,
+      "target_xy": [
+        36,
+        12
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_02_vertical_diagonal/sample_000024.npz",
+      "size_bytes": 5610,
+      "sha256": "ffb6e6a09f088e59f1f490b66da72709611fbb0b6ef001988c9fea30a62fb355",
+      "sequence_id": "tgt_seq_02_vertical_diagonal",
+      "kind": "target",
+      "frame_sequence_index": 24,
+      "active_pixel_count": 34,
+      "event_count": 420,
+      "target_xy": [
+        36,
+        12
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_02_vertical_diagonal/sample_000025.npz",
+      "size_bytes": 5566,
+      "sha256": "56fb41b543d689d870b40878c6fbebe581c278057541a5235fab39345ef04da3",
+      "sequence_id": "tgt_seq_02_vertical_diagonal",
+      "kind": "target",
+      "frame_sequence_index": 25,
+      "active_pixel_count": 18,
+      "event_count": 197,
+      "target_xy": [
+        36,
+        12
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_02_vertical_diagonal/sample_000026.npz",
+      "size_bytes": 5706,
+      "sha256": "ade4bfb5fe66314952ea3b2dd94de462c199e115bb7f572a3b573b5b9102d733",
+      "sequence_id": "tgt_seq_02_vertical_diagonal",
+      "kind": "target",
+      "frame_sequence_index": 26,
+      "active_pixel_count": 81,
+      "event_count": 1108,
+      "target_xy": [
+        36,
+        12
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_02_vertical_diagonal/sample_000027.npz",
+      "size_bytes": 5853,
+      "sha256": "133b4666b46b0d58706c30de2a211a072446f76a4616e6a9dcaa3a9a393ec40c",
+      "sequence_id": "tgt_seq_02_vertical_diagonal",
+      "kind": "target",
+      "frame_sequence_index": 27,
+      "active_pixel_count": 165,
+      "event_count": 2727,
+      "target_xy": [
+        36,
+        12
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_02_vertical_diagonal/sample_000028.npz",
+      "size_bytes": 5948,
+      "sha256": "88cb0deab61824334ee77b7de18bf256784bf147ea877be81a5e6098de2f7f6d",
+      "sequence_id": "tgt_seq_02_vertical_diagonal",
+      "kind": "target",
+      "frame_sequence_index": 28,
+      "active_pixel_count": 231,
+      "event_count": 4251,
+      "target_xy": [
+        36,
+        12
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_02_vertical_diagonal/sample_000029.npz",
+      "size_bytes": 6020,
+      "sha256": "7ec46709acadf94b289a8e666cb84a8466612a8d2eb4c1b81cded5ca13e5abeb",
+      "sequence_id": "tgt_seq_02_vertical_diagonal",
+      "kind": "target",
+      "frame_sequence_index": 29,
+      "active_pixel_count": 267,
+      "event_count": 5318,
+      "target_xy": [
+        36,
+        12
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_02_vertical_diagonal/sample_000030.npz",
+      "size_bytes": 6031,
+      "sha256": "4e28981d0c8ea1282f995dc6effa0998a97ea1490d62df94286185511830f001",
+      "sequence_id": "tgt_seq_02_vertical_diagonal",
+      "kind": "target",
+      "frame_sequence_index": 30,
+      "active_pixel_count": 274,
+      "event_count": 5563,
+      "target_xy": [
+        36,
+        12
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_02_vertical_diagonal/sample_000031.npz",
+      "size_bytes": 6051,
+      "sha256": "57434e083ba7a4d24a2c679fed4f292c65a1a918a178b34306090ffa2cf52d14",
+      "sequence_id": "tgt_seq_02_vertical_diagonal",
+      "kind": "target",
+      "frame_sequence_index": 31,
+      "active_pixel_count": 292,
+      "event_count": 5951,
+      "target_xy": [
+        36,
+        12
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_02_vertical_diagonal/sample_000032.npz",
+      "size_bytes": 6076,
+      "sha256": "658cb6d0a8e082e756e455f1b747c4184c3ef429a35668aa960f3833daa300b9",
+      "sequence_id": "tgt_seq_02_vertical_diagonal",
+      "kind": "target",
+      "frame_sequence_index": 32,
+      "active_pixel_count": 307,
+      "event_count": 6311,
+      "target_xy": [
+        36,
+        20
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_02_vertical_diagonal/sample_000033.npz",
+      "size_bytes": 6071,
+      "sha256": "a0d2a3e33045537315c77c1f374a478cbb2f35adc4e86232a0b079e364e99cc1",
+      "sequence_id": "tgt_seq_02_vertical_diagonal",
+      "kind": "target",
+      "frame_sequence_index": 33,
+      "active_pixel_count": 309,
+      "event_count": 6400,
+      "target_xy": [
+        36,
+        20
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_02_vertical_diagonal/sample_000034.npz",
+      "size_bytes": 6100,
+      "sha256": "5673047a2ea275d4b68967b8cf06e2289983e223368196b706c311d02942f079",
+      "sequence_id": "tgt_seq_02_vertical_diagonal",
+      "kind": "target",
+      "frame_sequence_index": 34,
+      "active_pixel_count": 322,
+      "event_count": 6649,
+      "target_xy": [
+        36,
+        20
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_02_vertical_diagonal/sample_000035.npz",
+      "size_bytes": 6095,
+      "sha256": "b31990c3ce3cd1e773351deb46859e32edbfc3070097786491bedb81fec99d40",
+      "sequence_id": "tgt_seq_02_vertical_diagonal",
+      "kind": "target",
+      "frame_sequence_index": 35,
+      "active_pixel_count": 327,
+      "event_count": 6742,
+      "target_xy": [
+        36,
+        20
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_02_vertical_diagonal/sample_000036.npz",
+      "size_bytes": 6108,
+      "sha256": "5cb9e32af1b8d118c983f30e128a9403c0cdf55ca579ff10eeb6d53ac8f502df",
+      "sequence_id": "tgt_seq_02_vertical_diagonal",
+      "kind": "target",
+      "frame_sequence_index": 36,
+      "active_pixel_count": 326,
+      "event_count": 6774,
+      "target_xy": [
+        36,
+        20
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_02_vertical_diagonal/sample_000037.npz",
+      "size_bytes": 6061,
+      "sha256": "5137cd4a5f508a24dd5e2af0cf0a24c17b4baccfd7887ba02ea3f6e8cf472ddb",
+      "sequence_id": "tgt_seq_02_vertical_diagonal",
+      "kind": "target",
+      "frame_sequence_index": 37,
+      "active_pixel_count": 295,
+      "event_count": 6291,
+      "target_xy": [
+        36,
+        28
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_02_vertical_diagonal/sample_000038.npz",
+      "size_bytes": 6035,
+      "sha256": "3e8bf379fdb292636133221493398228a621960a9178626610bf150323de6305",
+      "sequence_id": "tgt_seq_02_vertical_diagonal",
+      "kind": "target",
+      "frame_sequence_index": 38,
+      "active_pixel_count": 272,
+      "event_count": 5529,
+      "target_xy": [
+        36,
+        28
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_02_vertical_diagonal/sample_000039.npz",
+      "size_bytes": 6013,
+      "sha256": "c289d10979649f1193e98dd25f1827fb6e86a3e3832b10670f1e6abba7937b38",
+      "sequence_id": "tgt_seq_02_vertical_diagonal",
+      "kind": "target",
+      "frame_sequence_index": 39,
+      "active_pixel_count": 268,
+      "event_count": 5325,
+      "target_xy": [
+        36,
+        28
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_02_vertical_diagonal/sample_000040.npz",
+      "size_bytes": 5988,
+      "sha256": "4f515a74348727a343abc5051a42ea01b2877520cdcf32780e764413cd8a9e7c",
+      "sequence_id": "tgt_seq_02_vertical_diagonal",
+      "kind": "target",
+      "frame_sequence_index": 40,
+      "active_pixel_count": 245,
+      "event_count": 4955,
+      "target_xy": [
+        36,
+        28
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_02_vertical_diagonal/sample_000041.npz",
+      "size_bytes": 5929,
+      "sha256": "d661db7274a21b7c6223b769a5f06430e49c75b55325b72819c182fe01a0c537",
+      "sequence_id": "tgt_seq_02_vertical_diagonal",
+      "kind": "target",
+      "frame_sequence_index": 41,
+      "active_pixel_count": 218,
+      "event_count": 4327,
+      "target_xy": [
+        36,
+        28
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_02_vertical_diagonal/sample_000042.npz",
+      "size_bytes": 5955,
+      "sha256": "77a9556202ed6898b56853e124acbe5ef6ca9cc58c3c2c5a53ad6601f83e8cdb",
+      "sequence_id": "tgt_seq_02_vertical_diagonal",
+      "kind": "target",
+      "frame_sequence_index": 42,
+      "active_pixel_count": 222,
+      "event_count": 4266,
+      "target_xy": [
+        36,
+        28
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_02_vertical_diagonal/sample_000043.npz",
+      "size_bytes": 5916,
+      "sha256": "425e837264f7474d06b319b27d99af787046a2d9042dc27b985e10c8ed8604e9",
+      "sequence_id": "tgt_seq_02_vertical_diagonal",
+      "kind": "target",
+      "frame_sequence_index": 43,
+      "active_pixel_count": 208,
+      "event_count": 4147,
+      "target_xy": [
+        36,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_02_vertical_diagonal/sample_000044.npz",
+      "size_bytes": 5920,
+      "sha256": "636be29797174be0f1bf04d86ae12be12ad93560c65988c50d8d8f2e4db1d41b",
+      "sequence_id": "tgt_seq_02_vertical_diagonal",
+      "kind": "target",
+      "frame_sequence_index": 44,
+      "active_pixel_count": 208,
+      "event_count": 4139,
+      "target_xy": [
+        36,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_02_vertical_diagonal/sample_000045.npz",
+      "size_bytes": 5936,
+      "sha256": "714a49f2ae2a67090a2f8a53eee89efeae147b713a3b0196ba0d1fc0a6730eb7",
+      "sequence_id": "tgt_seq_02_vertical_diagonal",
+      "kind": "target",
+      "frame_sequence_index": 45,
+      "active_pixel_count": 220,
+      "event_count": 4470,
+      "target_xy": [
+        36,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_02_vertical_diagonal/sample_000046.npz",
+      "size_bytes": 5920,
+      "sha256": "ea012b8ec24bd33cfb4346a1ef40418517de77131a2624b2035ce106d737f0ad",
+      "sequence_id": "tgt_seq_02_vertical_diagonal",
+      "kind": "target",
+      "frame_sequence_index": 46,
+      "active_pixel_count": 213,
+      "event_count": 4418,
+      "target_xy": [
+        36,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_02_vertical_diagonal/sample_000047.npz",
+      "size_bytes": 5919,
+      "sha256": "264e591fb5b40750c56c4216e303104f617db2952ca9d7c48fc8f34eec9f912c",
+      "sequence_id": "tgt_seq_02_vertical_diagonal",
+      "kind": "target",
+      "frame_sequence_index": 47,
+      "active_pixel_count": 214,
+      "event_count": 4407,
+      "target_xy": [
+        36,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_02_vertical_diagonal/sample_000048.npz",
+      "size_bytes": 5901,
+      "sha256": "eeeddc2f1c9f84ff550850308b5d284e4cd39a9969d44dee1264ae73bdc63350",
+      "sequence_id": "tgt_seq_02_vertical_diagonal",
+      "kind": "target",
+      "frame_sequence_index": 48,
+      "active_pixel_count": 204,
+      "event_count": 4183,
+      "target_xy": [
+        36,
+        44
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_02_vertical_diagonal/sample_000049.npz",
+      "size_bytes": 5898,
+      "sha256": "cceac63e36fd236e0544c564479b8dbe568d922bf1ba3543be54f8bddbdb93dc",
+      "sequence_id": "tgt_seq_02_vertical_diagonal",
+      "kind": "target",
+      "frame_sequence_index": 49,
+      "active_pixel_count": 201,
+      "event_count": 4063,
+      "target_xy": [
+        36,
+        44
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_02_vertical_diagonal/sample_000050.npz",
+      "size_bytes": 5859,
+      "sha256": "136ef3c13e279a17bc07230f530eda2236f53d058cd95ebac3523406ebb3a607",
+      "sequence_id": "tgt_seq_02_vertical_diagonal",
+      "kind": "target",
+      "frame_sequence_index": 50,
+      "active_pixel_count": 179,
+      "event_count": 3375,
+      "target_xy": [
+        36,
+        44
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_02_vertical_diagonal/sample_000051.npz",
+      "size_bytes": 5828,
+      "sha256": "3b172ea1e706a28bc3c2abd34c536fa21819ca322800b91d9ebb94a641fa216f",
+      "sequence_id": "tgt_seq_02_vertical_diagonal",
+      "kind": "target",
+      "frame_sequence_index": 51,
+      "active_pixel_count": 159,
+      "event_count": 2764,
+      "target_xy": [
+        36,
+        44
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_02_vertical_diagonal/sample_000052.npz",
+      "size_bytes": 5806,
+      "sha256": "8b2f4e0ece06104fa51daebbe6c2b711bdad1087605eb6ebf480c7c4344c9acf",
+      "sequence_id": "tgt_seq_02_vertical_diagonal",
+      "kind": "target",
+      "frame_sequence_index": 52,
+      "active_pixel_count": 151,
+      "event_count": 2433,
+      "target_xy": [
+        36,
+        44
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_02_vertical_diagonal/sample_000053.npz",
+      "size_bytes": 5766,
+      "sha256": "0bace1233652178385036272e255ad045ede262cfbc5d478fd06380e7301231c",
+      "sequence_id": "tgt_seq_02_vertical_diagonal",
+      "kind": "target",
+      "frame_sequence_index": 53,
+      "active_pixel_count": 124,
+      "event_count": 1854,
+      "target_xy": [
+        36,
+        44
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_02_vertical_diagonal/sample_000054.npz",
+      "size_bytes": 5721,
+      "sha256": "d666570a3e58a46591c1bba9262d5a9988de6bcb3d1c93c4e86d92610408b11e",
+      "sequence_id": "tgt_seq_02_vertical_diagonal",
+      "kind": "target",
+      "frame_sequence_index": 54,
+      "active_pixel_count": 87,
+      "event_count": 1200,
+      "target_xy": [
+        36,
+        44
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_02_vertical_diagonal/sample_000055.npz",
+      "size_bytes": 5596,
+      "sha256": "a2dc549acdd73c0a1c871f60361cade244fedefe228ef84761a2f372b6be97cd",
+      "sequence_id": "tgt_seq_02_vertical_diagonal",
+      "kind": "target",
+      "frame_sequence_index": 55,
+      "active_pixel_count": 31,
+      "event_count": 354,
+      "target_xy": [
+        36,
+        44
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_02_vertical_diagonal/sample_000056.npz",
+      "size_bytes": 5552,
+      "sha256": "ac8e6c55bbc6da74a2b3a4dc14abee86dbc9c620fc7fceb06fe35c3aaec8007e",
+      "sequence_id": "tgt_seq_02_vertical_diagonal",
+      "kind": "target",
+      "frame_sequence_index": 56,
+      "active_pixel_count": 13,
+      "event_count": 138,
+      "target_xy": [
+        36,
+        44
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_02_vertical_diagonal/sample_000057.npz",
+      "size_bytes": 5731,
+      "sha256": "5f8c064af4a697369ff078e93867695d8c037ec17b40ea61c09d77cd48308373",
+      "sequence_id": "tgt_seq_02_vertical_diagonal",
+      "kind": "target",
+      "frame_sequence_index": 57,
+      "active_pixel_count": 103,
+      "event_count": 1469,
+      "target_xy": [
+        36,
+        44
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_02_vertical_diagonal/sample_000058.npz",
+      "size_bytes": 5826,
+      "sha256": "c0cd84791ad4684c370b6526ef8a4cebac9e5f575a7ead7d988dfea8c574f234",
+      "sequence_id": "tgt_seq_02_vertical_diagonal",
+      "kind": "target",
+      "frame_sequence_index": 58,
+      "active_pixel_count": 162,
+      "event_count": 2980,
+      "target_xy": [
+        36,
+        44
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_02_vertical_diagonal/sample_000059.npz",
+      "size_bytes": 5900,
+      "sha256": "d9d5095dce05c50441f35805f10ff0906ccc80e28ce7f0e3f587176d9619c419",
+      "sequence_id": "tgt_seq_02_vertical_diagonal",
+      "kind": "target",
+      "frame_sequence_index": 59,
+      "active_pixel_count": 201,
+      "event_count": 4360,
+      "target_xy": [
+        36,
+        44
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_02_vertical_diagonal/sample_000060.npz",
+      "size_bytes": 5973,
+      "sha256": "e35d6e836e9b640d862bb01b23d4c1ed0185c8fa591741704d3e64540cab2fd5",
+      "sequence_id": "tgt_seq_02_vertical_diagonal",
+      "kind": "target",
+      "frame_sequence_index": 60,
+      "active_pixel_count": 253,
+      "event_count": 5682,
+      "target_xy": [
+        36,
+        44
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_02_vertical_diagonal/sample_000061.npz",
+      "size_bytes": 6013,
+      "sha256": "bb5fc56160348ced03b3f31f31014865ab138d5a99fec16e9a29745723ea5d8d",
+      "sequence_id": "tgt_seq_02_vertical_diagonal",
+      "kind": "target",
+      "frame_sequence_index": 61,
+      "active_pixel_count": 278,
+      "event_count": 6573,
+      "target_xy": [
+        36,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_02_vertical_diagonal/sample_000062.npz",
+      "size_bytes": 6074,
+      "sha256": "c649dfdc65fc2b53b32a4ee33934c41c758e02cc8314f7479efc336a35835fd8",
+      "sequence_id": "tgt_seq_02_vertical_diagonal",
+      "kind": "target",
+      "frame_sequence_index": 62,
+      "active_pixel_count": 324,
+      "event_count": 7572,
+      "target_xy": [
+        36,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_02_vertical_diagonal/sample_000063.npz",
+      "size_bytes": 6107,
+      "sha256": "ef4ef3fd340fff185e1945242ee6abb871f0c79c5b835a0ecd899fe89640e3e2",
+      "sequence_id": "tgt_seq_02_vertical_diagonal",
+      "kind": "target",
+      "frame_sequence_index": 63,
+      "active_pixel_count": 349,
+      "event_count": 8302,
+      "target_xy": [
+        36,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_02_vertical_diagonal/sample_000064.npz",
+      "size_bytes": 6136,
+      "sha256": "847bca33789d251748921d69cbebfb264be14307411caad08a1d6285940769f9",
+      "sequence_id": "tgt_seq_02_vertical_diagonal",
+      "kind": "target",
+      "frame_sequence_index": 64,
+      "active_pixel_count": 365,
+      "event_count": 8806,
+      "target_xy": [
+        36,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_02_vertical_diagonal/sample_000065.npz",
+      "size_bytes": 6167,
+      "sha256": "4bb7f2b06125d1508507803d2519864c86ee02a82a436325066f7cb60ab18c46",
+      "sequence_id": "tgt_seq_02_vertical_diagonal",
+      "kind": "target",
+      "frame_sequence_index": 65,
+      "active_pixel_count": 372,
+      "event_count": 9219,
+      "target_xy": [
+        36,
+        28
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_02_vertical_diagonal/sample_000066.npz",
+      "size_bytes": 6165,
+      "sha256": "0632accee1218a58673739dca7697f4a8f9f8d0b70aa2ae860d9f32c3be450a6",
+      "sequence_id": "tgt_seq_02_vertical_diagonal",
+      "kind": "target",
+      "frame_sequence_index": 66,
+      "active_pixel_count": 373,
+      "event_count": 9293,
+      "target_xy": [
+        36,
+        28
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_02_vertical_diagonal/sample_000067.npz",
+      "size_bytes": 6169,
+      "sha256": "344a8ff3294d00a3332e2643711761e7dc6213057df771865601fa6eadaf433c",
+      "sequence_id": "tgt_seq_02_vertical_diagonal",
+      "kind": "target",
+      "frame_sequence_index": 67,
+      "active_pixel_count": 378,
+      "event_count": 9488,
+      "target_xy": [
+        36,
+        28
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_02_vertical_diagonal/sample_000068.npz",
+      "size_bytes": 6188,
+      "sha256": "122f665975e9f44c471f9fe0745d20810318e0461358fc1185c8bd77d3e3f78e",
+      "sequence_id": "tgt_seq_02_vertical_diagonal",
+      "kind": "target",
+      "frame_sequence_index": 68,
+      "active_pixel_count": 398,
+      "event_count": 10269,
+      "target_xy": [
+        36,
+        20
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_02_vertical_diagonal/sample_000069.npz",
+      "size_bytes": 6204,
+      "sha256": "461b08e2333c6fb79d5d1bef8d5d5a47f756e4178cfb8694c6492ea8c345b61b",
+      "sequence_id": "tgt_seq_02_vertical_diagonal",
+      "kind": "target",
+      "frame_sequence_index": 69,
+      "active_pixel_count": 389,
+      "event_count": 10104,
+      "target_xy": [
+        36,
+        20
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_02_vertical_diagonal/sample_000070.npz",
+      "size_bytes": 6186,
+      "sha256": "1c57b4e6827d2ccd8f5cfd4532ce6fa31b61b4504b7c8357f756a7511aa271fe",
+      "sequence_id": "tgt_seq_02_vertical_diagonal",
+      "kind": "target",
+      "frame_sequence_index": 70,
+      "active_pixel_count": 382,
+      "event_count": 9986,
+      "target_xy": [
+        36,
+        20
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_02_vertical_diagonal/sample_000071.npz",
+      "size_bytes": 6176,
+      "sha256": "1951c76f5cc4e4c1e5edafea3cba81dbdb448a2467bb89a5525f6ac60d8017ef",
+      "sequence_id": "tgt_seq_02_vertical_diagonal",
+      "kind": "target",
+      "frame_sequence_index": 71,
+      "active_pixel_count": 370,
+      "event_count": 9734,
+      "target_xy": [
+        36,
+        12
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_02_vertical_diagonal/sample_000072.npz",
+      "size_bytes": 6171,
+      "sha256": "64501b79f9e4628aa0cf015639e075b14d0f17d2e7acefda36f2e8e06396a8b9",
+      "sequence_id": "tgt_seq_02_vertical_diagonal",
+      "kind": "target",
+      "frame_sequence_index": 72,
+      "active_pixel_count": 376,
+      "event_count": 9466,
+      "target_xy": [
+        36,
+        12
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_02_vertical_diagonal/sample_000073.npz",
+      "size_bytes": 6180,
+      "sha256": "6cee59a2394a29e4b6ec6cc45d9a8208947cdde01892ada0db3a5d195f34e558",
+      "sequence_id": "tgt_seq_02_vertical_diagonal",
+      "kind": "target",
+      "frame_sequence_index": 73,
+      "active_pixel_count": 367,
+      "event_count": 9065,
+      "target_xy": [
+        44,
+        12
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_02_vertical_diagonal/sample_000074.npz",
+      "size_bytes": 6150,
+      "sha256": "398b7a0a9328b8ffa8267acceb1ec6515cf422a44b5d10455b23d02757251f62",
+      "sequence_id": "tgt_seq_02_vertical_diagonal",
+      "kind": "target",
+      "frame_sequence_index": 74,
+      "active_pixel_count": 351,
+      "event_count": 8556,
+      "target_xy": [
+        44,
+        12
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_02_vertical_diagonal/sample_000075.npz",
+      "size_bytes": 6134,
+      "sha256": "9cd5d2b7f29af5c9b71dc79585a0f52eaa75238537bbcd89b518def777ca2af3",
+      "sequence_id": "tgt_seq_02_vertical_diagonal",
+      "kind": "target",
+      "frame_sequence_index": 75,
+      "active_pixel_count": 326,
+      "event_count": 8021,
+      "target_xy": [
+        44,
+        4
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_02_vertical_diagonal/sample_000076.npz",
+      "size_bytes": 6123,
+      "sha256": "de58613ff44f008196add53d256be4297313558671ce0f94b86f3f190b46f3b1",
+      "sequence_id": "tgt_seq_02_vertical_diagonal",
+      "kind": "target",
+      "frame_sequence_index": 76,
+      "active_pixel_count": 324,
+      "event_count": 7548,
+      "target_xy": [
+        44,
+        4
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_02_vertical_diagonal/sample_000077.npz",
+      "size_bytes": 6077,
+      "sha256": "d2c35453831a5b81f8deb57657ecd0d3374e8ebeba7541a66a4619eb531069e5",
+      "sequence_id": "tgt_seq_02_vertical_diagonal",
+      "kind": "target",
+      "frame_sequence_index": 77,
+      "active_pixel_count": 299,
+      "event_count": 6615,
+      "target_xy": [
+        44,
+        4
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_02_vertical_diagonal/sample_000078.npz",
+      "size_bytes": 6041,
+      "sha256": "cededd5e89d84ccab81bcf0daaebd0a78b4677e2f78e9a2eb76c8a96ed96f07f",
+      "sequence_id": "tgt_seq_02_vertical_diagonal",
+      "kind": "target",
+      "frame_sequence_index": 78,
+      "active_pixel_count": 265,
+      "event_count": 5546,
+      "target_xy": [
+        44,
+        4
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_02_vertical_diagonal/sample_000079.npz",
+      "size_bytes": 5994,
+      "sha256": "a0ddc0e7d82b437661df3014881e5f487b12168f471cf7b82f099cb37fcbd191",
+      "sequence_id": "tgt_seq_02_vertical_diagonal",
+      "kind": "target",
+      "frame_sequence_index": 79,
+      "active_pixel_count": 230,
+      "event_count": 4364,
+      "target_xy": [
+        44,
+        4
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_02_vertical_diagonal/sample_000080.npz",
+      "size_bytes": 5910,
+      "sha256": "aef2237762862c6354bcbcfb77d1b0de64494d2b20015e122715265daca6abaa",
+      "sequence_id": "tgt_seq_02_vertical_diagonal",
+      "kind": "target",
+      "frame_sequence_index": 80,
+      "active_pixel_count": 178,
+      "event_count": 2805,
+      "target_xy": [
+        44,
+        4
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_02_vertical_diagonal/sample_000081.npz",
+      "size_bytes": 5706,
+      "sha256": "d4093051aeaf94ff1d844b975d1f3d2463f0dcca2f9e9e14be64c1ed33f665aa",
+      "sequence_id": "tgt_seq_02_vertical_diagonal",
+      "kind": "target",
+      "frame_sequence_index": 81,
+      "active_pixel_count": 71,
+      "event_count": 914,
+      "target_xy": [
+        44,
+        4
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_02_vertical_diagonal/sample_000082.npz",
+      "size_bytes": 5588,
+      "sha256": "78b6306edef9451ad9fbd8eecd457e6eebf74662df310c14b88e826ce00d3ab0",
+      "sequence_id": "tgt_seq_02_vertical_diagonal",
+      "kind": "target",
+      "frame_sequence_index": 82,
+      "active_pixel_count": 27,
+      "event_count": 305,
+      "target_xy": [
+        44,
+        4
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_02_vertical_diagonal/sample_000083.npz",
+      "size_bytes": 5786,
+      "sha256": "118e6289a26936cfe2a0ce0bd29e9b307c34429397813624e5b24719953f16a7",
+      "sequence_id": "tgt_seq_02_vertical_diagonal",
+      "kind": "target",
+      "frame_sequence_index": 83,
+      "active_pixel_count": 121,
+      "event_count": 1842,
+      "target_xy": [
+        44,
+        4
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_02_vertical_diagonal/sample_000084.npz",
+      "size_bytes": 5917,
+      "sha256": "04ac6a6a2f248c670cce291bcc6c45c885b253db2cc950b5c50bcfffbc2fc235",
+      "sequence_id": "tgt_seq_02_vertical_diagonal",
+      "kind": "target",
+      "frame_sequence_index": 84,
+      "active_pixel_count": 194,
+      "event_count": 3660,
+      "target_xy": [
+        44,
+        4
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_02_vertical_diagonal/sample_000085.npz",
+      "size_bytes": 6022,
+      "sha256": "ff9f45a733e960414783cf5276080ff7f66d257c2f0c4cb82c5b1e8ed9443a44",
+      "sequence_id": "tgt_seq_02_vertical_diagonal",
+      "kind": "target",
+      "frame_sequence_index": 85,
+      "active_pixel_count": 258,
+      "event_count": 5456,
+      "target_xy": [
+        44,
+        4
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_02_vertical_diagonal/sample_000086.npz",
+      "size_bytes": 6085,
+      "sha256": "1956a13407da4b5965fff5e648e7ce5725cca1d526d1c57c14b5950fae47ed98",
+      "sequence_id": "tgt_seq_02_vertical_diagonal",
+      "kind": "target",
+      "frame_sequence_index": 86,
+      "active_pixel_count": 303,
+      "event_count": 6995,
+      "target_xy": [
+        44,
+        4
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_02_vertical_diagonal/sample_000087.npz",
+      "size_bytes": 6170,
+      "sha256": "ece22c41898ed198b96012f12062de8b060ebe111b51b8cf612857569dbf14bf",
+      "sequence_id": "tgt_seq_02_vertical_diagonal",
+      "kind": "target",
+      "frame_sequence_index": 87,
+      "active_pixel_count": 370,
+      "event_count": 8655,
+      "target_xy": [
+        44,
+        4
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_02_vertical_diagonal/sample_000088.npz",
+      "size_bytes": 6192,
+      "sha256": "2d73a982245db4b87481ed594586447b3567e0bfd3940c819858d93a35e9e822",
+      "sequence_id": "tgt_seq_02_vertical_diagonal",
+      "kind": "target",
+      "frame_sequence_index": 88,
+      "active_pixel_count": 390,
+      "event_count": 9901,
+      "target_xy": [
+        44,
+        12
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_02_vertical_diagonal/sample_000089.npz",
+      "size_bytes": 6218,
+      "sha256": "4854de5a14d9afb3db72d2e36a190a0e37393626bf7f5824b0bcb3f71aecda7e",
+      "sequence_id": "tgt_seq_02_vertical_diagonal",
+      "kind": "target",
+      "frame_sequence_index": 89,
+      "active_pixel_count": 402,
+      "event_count": 10653,
+      "target_xy": [
+        44,
+        12
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_02_vertical_diagonal/sample_000090.npz",
+      "size_bytes": 6249,
+      "sha256": "a50385beca13ab5e9e6611d0703dd86b5c028fa29c5fa7c56aa373a0a113e484",
+      "sequence_id": "tgt_seq_02_vertical_diagonal",
+      "kind": "target",
+      "frame_sequence_index": 90,
+      "active_pixel_count": 430,
+      "event_count": 11481,
+      "target_xy": [
+        44,
+        12
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_03_speed_change/sample_000001.npz",
+      "size_bytes": 5769,
+      "sha256": "3c85fb34a7181eb3e1e8aaa008fc5051d01b2a6e5a8a276a534a9f71211e64b1",
+      "sequence_id": "tgt_seq_03_speed_change",
+      "kind": "target",
+      "frame_sequence_index": 1,
+      "active_pixel_count": 114,
+      "event_count": 1987,
+      "target_xy": [
+        60,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_03_speed_change/sample_000002.npz",
+      "size_bytes": 5802,
+      "sha256": "4ee6c6347cd53ea54ab824c827392e8ee4ca813a758722c1e4a0db9c6803b5bc",
+      "sequence_id": "tgt_seq_03_speed_change",
+      "kind": "target",
+      "frame_sequence_index": 2,
+      "active_pixel_count": 137,
+      "event_count": 2606,
+      "target_xy": [
+        52,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_03_speed_change/sample_000003.npz",
+      "size_bytes": 5836,
+      "sha256": "92679873c1b93874cb89117630a48c1f5999dc47475d1573011accc86b53a1c1",
+      "sequence_id": "tgt_seq_03_speed_change",
+      "kind": "target",
+      "frame_sequence_index": 3,
+      "active_pixel_count": 156,
+      "event_count": 3273,
+      "target_xy": [
+        52,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_03_speed_change/sample_000004.npz",
+      "size_bytes": 5902,
+      "sha256": "694d170fab47fa16158006fa9a9236e39c668f5f602f62b4f53a2b7b878e9d4d",
+      "sequence_id": "tgt_seq_03_speed_change",
+      "kind": "target",
+      "frame_sequence_index": 4,
+      "active_pixel_count": 196,
+      "event_count": 4290,
+      "target_xy": [
+        52,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_03_speed_change/sample_000005.npz",
+      "size_bytes": 5971,
+      "sha256": "8edb211b03d5812554a38ecc98dfd204f265d88837d12cbb748a1a685555de9d",
+      "sequence_id": "tgt_seq_03_speed_change",
+      "kind": "target",
+      "frame_sequence_index": 5,
+      "active_pixel_count": 239,
+      "event_count": 5970,
+      "target_xy": [
+        52,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_03_speed_change/sample_000006.npz",
+      "size_bytes": 6042,
+      "sha256": "d79182ec7a6b48b8361917c5acb166fe43dd95be781cdca7fd620b2a5048a6ec",
+      "sequence_id": "tgt_seq_03_speed_change",
+      "kind": "target",
+      "frame_sequence_index": 6,
+      "active_pixel_count": 290,
+      "event_count": 7846,
+      "target_xy": [
+        52,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_03_speed_change/sample_000007.npz",
+      "size_bytes": 6073,
+      "sha256": "2249044cddde0bdbadd9416cfbc86155940690e8e004b545f87ebadc076e89f1",
+      "sequence_id": "tgt_seq_03_speed_change",
+      "kind": "target",
+      "frame_sequence_index": 7,
+      "active_pixel_count": 308,
+      "event_count": 8875,
+      "target_xy": [
+        52,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_03_speed_change/sample_000008.npz",
+      "size_bytes": 6135,
+      "sha256": "e7ac836f91620fd62ecab498bb39787cd5ec6eb29dfa13b56e624677a899931c",
+      "sequence_id": "tgt_seq_03_speed_change",
+      "kind": "target",
+      "frame_sequence_index": 8,
+      "active_pixel_count": 356,
+      "event_count": 10393,
+      "target_xy": [
+        44,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_03_speed_change/sample_000009.npz",
+      "size_bytes": 6145,
+      "sha256": "e654907d346e93a7401109d0c4d52a5870b60aba67861df3f328f6da33a2ebb5",
+      "sequence_id": "tgt_seq_03_speed_change",
+      "kind": "target",
+      "frame_sequence_index": 9,
+      "active_pixel_count": 358,
+      "event_count": 10952,
+      "target_xy": [
+        44,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_03_speed_change/sample_000010.npz",
+      "size_bytes": 6177,
+      "sha256": "c2fe73d33eb288dca5ee385117ff0c698cd9ec6b5608b74c74eb91e7b397232f",
+      "sequence_id": "tgt_seq_03_speed_change",
+      "kind": "target",
+      "frame_sequence_index": 10,
+      "active_pixel_count": 393,
+      "event_count": 11617,
+      "target_xy": [
+        44,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_03_speed_change/sample_000011.npz",
+      "size_bytes": 6213,
+      "sha256": "581a5a8b24396922d175b5cba0b2def73a8983ad32d8ca63c39629e6c2105ab2",
+      "sequence_id": "tgt_seq_03_speed_change",
+      "kind": "target",
+      "frame_sequence_index": 11,
+      "active_pixel_count": 404,
+      "event_count": 12264,
+      "target_xy": [
+        44,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_03_speed_change/sample_000012.npz",
+      "size_bytes": 6225,
+      "sha256": "a2f7e167f207fcaac8247490bb67b4350bcc0eed06d596c8fafe801ec84a61da",
+      "sequence_id": "tgt_seq_03_speed_change",
+      "kind": "target",
+      "frame_sequence_index": 12,
+      "active_pixel_count": 423,
+      "event_count": 12301,
+      "target_xy": [
+        44,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_03_speed_change/sample_000013.npz",
+      "size_bytes": 6248,
+      "sha256": "64440fdf04eae1de0bb8835014f6146db1c57a52d0d183f783c23950e45a7427",
+      "sequence_id": "tgt_seq_03_speed_change",
+      "kind": "target",
+      "frame_sequence_index": 13,
+      "active_pixel_count": 444,
+      "event_count": 13255,
+      "target_xy": [
+        36,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_03_speed_change/sample_000014.npz",
+      "size_bytes": 6246,
+      "sha256": "faf677d27804dbfc8987bb9f6f2202af554c78c9a5827f39a2ca531e99dbf4b6",
+      "sequence_id": "tgt_seq_03_speed_change",
+      "kind": "target",
+      "frame_sequence_index": 14,
+      "active_pixel_count": 439,
+      "event_count": 13312,
+      "target_xy": [
+        36,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_03_speed_change/sample_000015.npz",
+      "size_bytes": 6247,
+      "sha256": "0ef6b25cabd32e9b380dff3f2f5a81cde3ca49541c1441164102b71d2ae3b8ef",
+      "sequence_id": "tgt_seq_03_speed_change",
+      "kind": "target",
+      "frame_sequence_index": 15,
+      "active_pixel_count": 446,
+      "event_count": 13160,
+      "target_xy": [
+        36,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_03_speed_change/sample_000016.npz",
+      "size_bytes": 6258,
+      "sha256": "ca3285bab7202cd2a3fef1fb8419dc872ad8d04154fcec1245b8cc928dc30078",
+      "sequence_id": "tgt_seq_03_speed_change",
+      "kind": "target",
+      "frame_sequence_index": 16,
+      "active_pixel_count": 455,
+      "event_count": 13614,
+      "target_xy": [
+        36,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_03_speed_change/sample_000017.npz",
+      "size_bytes": 6265,
+      "sha256": "84430b227bc3bf8d21d246e93d3ee0050d0a848f87595a0c9c8e9c604d927558",
+      "sequence_id": "tgt_seq_03_speed_change",
+      "kind": "target",
+      "frame_sequence_index": 17,
+      "active_pixel_count": 478,
+      "event_count": 14011,
+      "target_xy": [
+        28,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_03_speed_change/sample_000018.npz",
+      "size_bytes": 6268,
+      "sha256": "18a8b1553d0722a7a31eb700b9abf32038e13bdbf6e238f341ddce777685047a",
+      "sequence_id": "tgt_seq_03_speed_change",
+      "kind": "target",
+      "frame_sequence_index": 18,
+      "active_pixel_count": 478,
+      "event_count": 13956,
+      "target_xy": [
+        28,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_03_speed_change/sample_000019.npz",
+      "size_bytes": 6270,
+      "sha256": "3500c565f492f1cfb315c799a38789ab5d3a83a4b910d2398a6e2bb9946b4baa",
+      "sequence_id": "tgt_seq_03_speed_change",
+      "kind": "target",
+      "frame_sequence_index": 19,
+      "active_pixel_count": 478,
+      "event_count": 13802,
+      "target_xy": [
+        28,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_03_speed_change/sample_000020.npz",
+      "size_bytes": 6249,
+      "sha256": "af3647cedf1ea2a3da65b32f13e67734edbe877073aeba97ef6a0aad8605c365",
+      "sequence_id": "tgt_seq_03_speed_change",
+      "kind": "target",
+      "frame_sequence_index": 20,
+      "active_pixel_count": 476,
+      "event_count": 13349,
+      "target_xy": [
+        20,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_03_speed_change/sample_000021.npz",
+      "size_bytes": 6211,
+      "sha256": "d98f1ab0921eab5685db154b89d2c88efe781fd992d0c4340c32664dd32b4944",
+      "sequence_id": "tgt_seq_03_speed_change",
+      "kind": "target",
+      "frame_sequence_index": 21,
+      "active_pixel_count": 427,
+      "event_count": 12111,
+      "target_xy": [
+        20,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_03_speed_change/sample_000022.npz",
+      "size_bytes": 6170,
+      "sha256": "3a8b5fd494e10240ccea251974480019fc0eb217007ed4f6c78727f964752eb8",
+      "sequence_id": "tgt_seq_03_speed_change",
+      "kind": "target",
+      "frame_sequence_index": 22,
+      "active_pixel_count": 387,
+      "event_count": 10675,
+      "target_xy": [
+        20,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_03_speed_change/sample_000023.npz",
+      "size_bytes": 6101,
+      "sha256": "6932517c30b458764836e9b7ba5fe652746e6535936060e0986e1dd9bc30127b",
+      "sequence_id": "tgt_seq_03_speed_change",
+      "kind": "target",
+      "frame_sequence_index": 23,
+      "active_pixel_count": 337,
+      "event_count": 9049,
+      "target_xy": [
+        20,
+        44
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_03_speed_change/sample_000024.npz",
+      "size_bytes": 6048,
+      "sha256": "6fd3476f40e769c19ac9db9d14beea27d166f2e2106911b970ba6857d888856b",
+      "sequence_id": "tgt_seq_03_speed_change",
+      "kind": "target",
+      "frame_sequence_index": 24,
+      "active_pixel_count": 294,
+      "event_count": 7465,
+      "target_xy": [
+        20,
+        44
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_03_speed_change/sample_000025.npz",
+      "size_bytes": 5944,
+      "sha256": "288f43f74ee71b0e5c89bac7544d6f3bfe74d9e24d6cfe4854b4c3c62004992a",
+      "sequence_id": "tgt_seq_03_speed_change",
+      "kind": "target",
+      "frame_sequence_index": 25,
+      "active_pixel_count": 233,
+      "event_count": 4866,
+      "target_xy": [
+        20,
+        44
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_03_speed_change/sample_000026.npz",
+      "size_bytes": 5828,
+      "sha256": "e506bf1e6eebcd2b7478e0ca7f6d4b3966205e4864383d9c27d043a1d2eb325d",
+      "sequence_id": "tgt_seq_03_speed_change",
+      "kind": "target",
+      "frame_sequence_index": 26,
+      "active_pixel_count": 155,
+      "event_count": 2727,
+      "target_xy": [
+        12,
+        44
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_03_speed_change/sample_000027.npz",
+      "size_bytes": 5732,
+      "sha256": "403f9aca51080ea4c592b415e7a31a2f3520410fef5641f67be5fe20b393b9ad",
+      "sequence_id": "tgt_seq_03_speed_change",
+      "kind": "target",
+      "frame_sequence_index": 27,
+      "active_pixel_count": 105,
+      "event_count": 1467,
+      "target_xy": [
+        12,
+        44
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_03_speed_change/sample_000028.npz",
+      "size_bytes": 5624,
+      "sha256": "211a3db1a0c05f8f024f542f611b8dd038bcc6ead51d4bd2ed47906610eb0276",
+      "sequence_id": "tgt_seq_03_speed_change",
+      "kind": "target",
+      "frame_sequence_index": 28,
+      "active_pixel_count": 55,
+      "event_count": 735,
+      "target_xy": [
+        12,
+        44
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_03_speed_change/sample_000029.npz",
+      "size_bytes": 5774,
+      "sha256": "14b91f2dd5d3b01a60c1c2485136ae01cb7e662366ac11af612411225a2a33de",
+      "sequence_id": "tgt_seq_03_speed_change",
+      "kind": "target",
+      "frame_sequence_index": 29,
+      "active_pixel_count": 117,
+      "event_count": 2021,
+      "target_xy": [
+        20,
+        44
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_03_speed_change/sample_000030.npz",
+      "size_bytes": 5906,
+      "sha256": "7d48e57fc522aa73fc5257015b1deaed9c9f8d2e5d2a31172273ab7c2ffb2f2c",
+      "sequence_id": "tgt_seq_03_speed_change",
+      "kind": "target",
+      "frame_sequence_index": 30,
+      "active_pixel_count": 195,
+      "event_count": 4080,
+      "target_xy": [
+        20,
+        44
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_03_speed_change/sample_000031.npz",
+      "size_bytes": 6039,
+      "sha256": "3cfab8fbdbbabb0d85b6cfff2fa7d81d4c59da5a2cc67dfaf39af371083fe934",
+      "sequence_id": "tgt_seq_03_speed_change",
+      "kind": "target",
+      "frame_sequence_index": 31,
+      "active_pixel_count": 296,
+      "event_count": 6910,
+      "target_xy": [
+        20,
+        44
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_03_speed_change/sample_000032.npz",
+      "size_bytes": 6162,
+      "sha256": "e42f4d7753fa78e2f094e7b4005a70f3e8acd696c215a70c1747bef1e4c97277",
+      "sequence_id": "tgt_seq_03_speed_change",
+      "kind": "target",
+      "frame_sequence_index": 32,
+      "active_pixel_count": 395,
+      "event_count": 9856,
+      "target_xy": [
+        20,
+        44
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_03_speed_change/sample_000033.npz",
+      "size_bytes": 6191,
+      "sha256": "0acd73b77c2b96af72c7975369081f569fea337a417ebf955d47bbca23868436",
+      "sequence_id": "tgt_seq_03_speed_change",
+      "kind": "target",
+      "frame_sequence_index": 33,
+      "active_pixel_count": 426,
+      "event_count": 11244,
+      "target_xy": [
+        20,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_03_speed_change/sample_000034.npz",
+      "size_bytes": 6269,
+      "sha256": "f50acb21150ae3401f1044ba3e9bda3626e8d5cb6936daefed91eae6e6666b12",
+      "sequence_id": "tgt_seq_03_speed_change",
+      "kind": "target",
+      "frame_sequence_index": 34,
+      "active_pixel_count": 469,
+      "event_count": 12415,
+      "target_xy": [
+        20,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_03_speed_change/sample_000035.npz",
+      "size_bytes": 6298,
+      "sha256": "3a37e1881ef908fbb7c2d23d95fccaaa2804c77dc770c3a9d014f0d30257c1c3",
+      "sequence_id": "tgt_seq_03_speed_change",
+      "kind": "target",
+      "frame_sequence_index": 35,
+      "active_pixel_count": 501,
+      "event_count": 13898,
+      "target_xy": [
+        28,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_03_speed_change/sample_000036.npz",
+      "size_bytes": 6354,
+      "sha256": "274be5e8abe98081f864e539ac44b79be016bf178a373f1dd04ad9f1b580617f",
+      "sequence_id": "tgt_seq_03_speed_change",
+      "kind": "target",
+      "frame_sequence_index": 36,
+      "active_pixel_count": 530,
+      "event_count": 15806,
+      "target_xy": [
+        28,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_03_speed_change/sample_000037.npz",
+      "size_bytes": 6403,
+      "sha256": "fd696cc33093999064479f49bfb5a5fcd7bd9f889d4e33c328b8a1abb93a768b",
+      "sequence_id": "tgt_seq_03_speed_change",
+      "kind": "target",
+      "frame_sequence_index": 37,
+      "active_pixel_count": 569,
+      "event_count": 17751,
+      "target_xy": [
+        28,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_03_speed_change/sample_000038.npz",
+      "size_bytes": 6427,
+      "sha256": "2fa94cd670f36f53422a7ec7c577f5f3905ef4bb23200fb8b6f4366982339573",
+      "sequence_id": "tgt_seq_03_speed_change",
+      "kind": "target",
+      "frame_sequence_index": 38,
+      "active_pixel_count": 583,
+      "event_count": 19287,
+      "target_xy": [
+        36,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_03_speed_change/sample_000039.npz",
+      "size_bytes": 6448,
+      "sha256": "9d6c7567db9ceeafe4c24dc4d4fa97b90d586d6eb394a29a89b6add1057fbda0",
+      "sequence_id": "tgt_seq_03_speed_change",
+      "kind": "target",
+      "frame_sequence_index": 39,
+      "active_pixel_count": 601,
+      "event_count": 20053,
+      "target_xy": [
+        36,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_03_speed_change/sample_000040.npz",
+      "size_bytes": 6479,
+      "sha256": "9b83210f5803f531e9c7d67295289a786152d6b1ed4f75837763d76ad7dff33a",
+      "sequence_id": "tgt_seq_03_speed_change",
+      "kind": "target",
+      "frame_sequence_index": 40,
+      "active_pixel_count": 612,
+      "event_count": 20967,
+      "target_xy": [
+        36,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_03_speed_change/sample_000041.npz",
+      "size_bytes": 6425,
+      "sha256": "e000e1143ba7a8876e12383b942f5724ba9f8525037cccc2cb54fc3e78fc6524",
+      "sequence_id": "tgt_seq_03_speed_change",
+      "kind": "target",
+      "frame_sequence_index": 41,
+      "active_pixel_count": 574,
+      "event_count": 19969,
+      "target_xy": [
+        36,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_03_speed_change/sample_000042.npz",
+      "size_bytes": 6351,
+      "sha256": "a28ae23164183919373b172143020bfe8b94193a51b2bc95dfed56571260e78c",
+      "sequence_id": "tgt_seq_03_speed_change",
+      "kind": "target",
+      "frame_sequence_index": 42,
+      "active_pixel_count": 516,
+      "event_count": 17962,
+      "target_xy": [
+        44,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_03_speed_change/sample_000043.npz",
+      "size_bytes": 6305,
+      "sha256": "66a91340a5b404dbcc3e198105df20c5f0e62c7740d2a53a218e6d466415675e",
+      "sequence_id": "tgt_seq_03_speed_change",
+      "kind": "target",
+      "frame_sequence_index": 43,
+      "active_pixel_count": 477,
+      "event_count": 15800,
+      "target_xy": [
+        44,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_03_speed_change/sample_000044.npz",
+      "size_bytes": 6209,
+      "sha256": "e425874b1872c341a3fac66010b28267a40a90e57e7bddacb69ff51917994654",
+      "sequence_id": "tgt_seq_03_speed_change",
+      "kind": "target",
+      "frame_sequence_index": 44,
+      "active_pixel_count": 416,
+      "event_count": 13390,
+      "target_xy": [
+        44,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_03_speed_change/sample_000045.npz",
+      "size_bytes": 6149,
+      "sha256": "312e4e1df4a6c0dd856113e56dde57cac6f3527596c4df61b40787197b5f36ac",
+      "sequence_id": "tgt_seq_03_speed_change",
+      "kind": "target",
+      "frame_sequence_index": 45,
+      "active_pixel_count": 365,
+      "event_count": 11788,
+      "target_xy": [
+        52,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_03_speed_change/sample_000046.npz",
+      "size_bytes": 6111,
+      "sha256": "cd1e709379b8019b853240c959bcba3e154875f39748ad028902c64256788e23",
+      "sequence_id": "tgt_seq_03_speed_change",
+      "kind": "target",
+      "frame_sequence_index": 46,
+      "active_pixel_count": 334,
+      "event_count": 10604,
+      "target_xy": [
+        52,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_03_speed_change/sample_000047.npz",
+      "size_bytes": 6035,
+      "sha256": "997daafcd949a4daad239b7d44312fffb5ebee64d587eaaa131cfc72f6be422f",
+      "sequence_id": "tgt_seq_03_speed_change",
+      "kind": "target",
+      "frame_sequence_index": 47,
+      "active_pixel_count": 279,
+      "event_count": 8443,
+      "target_xy": [
+        52,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_03_speed_change/sample_000048.npz",
+      "size_bytes": 5952,
+      "sha256": "9fc5b3ba7ed8a890b5cfc92728183edce4ad69cf04a6910fc4566938b9594fd1",
+      "sequence_id": "tgt_seq_03_speed_change",
+      "kind": "target",
+      "frame_sequence_index": 48,
+      "active_pixel_count": 236,
+      "event_count": 6758,
+      "target_xy": [
+        52,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_03_speed_change/sample_000049.npz",
+      "size_bytes": 5945,
+      "sha256": "b2f0319213f0aec0068049bc10bca4f5677eb334be50e701d6e2ff833e4cb4d6",
+      "sequence_id": "tgt_seq_03_speed_change",
+      "kind": "target",
+      "frame_sequence_index": 49,
+      "active_pixel_count": 229,
+      "event_count": 6165,
+      "target_xy": [
+        60,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_03_speed_change/sample_000050.npz",
+      "size_bytes": 5879,
+      "sha256": "fa47c2bee9ed9261fae682fe9f8ac09daec3ae249c5ab3cc02dd605569249d2a",
+      "sequence_id": "tgt_seq_03_speed_change",
+      "kind": "target",
+      "frame_sequence_index": 50,
+      "active_pixel_count": 197,
+      "event_count": 5207,
+      "target_xy": [
+        60,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_03_speed_change/sample_000051.npz",
+      "size_bytes": 5800,
+      "sha256": "c6315dc384d63643f6e35f4f61ea64e44b72f3d492a333c2b3af835a6475beda",
+      "sequence_id": "tgt_seq_03_speed_change",
+      "kind": "target",
+      "frame_sequence_index": 51,
+      "active_pixel_count": 154,
+      "event_count": 3537,
+      "target_xy": [
+        60,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_03_speed_change/sample_000052.npz",
+      "size_bytes": 5739,
+      "sha256": "ba829f755a6300534a0462a00b84af1c6589b09fd409202f77f385ac434c8d59",
+      "sequence_id": "tgt_seq_03_speed_change",
+      "kind": "target",
+      "frame_sequence_index": 52,
+      "active_pixel_count": 106,
+      "event_count": 1975,
+      "target_xy": [
+        60,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_03_speed_change/sample_000053.npz",
+      "size_bytes": 5632,
+      "sha256": "06526f316ed22dd8a1c7b194f225141c4af93fa8b6324b358a63f1710789108a",
+      "sequence_id": "tgt_seq_03_speed_change",
+      "kind": "target",
+      "frame_sequence_index": 53,
+      "active_pixel_count": 53,
+      "event_count": 747,
+      "target_xy": [
+        60,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_03_speed_change/sample_000054.npz",
+      "size_bytes": 5557,
+      "sha256": "f3a7783dc00dfc7764d215dd6fa718f4c27dfe3dc01cc09df5b78a1e86afe17c",
+      "sequence_id": "tgt_seq_03_speed_change",
+      "kind": "target",
+      "frame_sequence_index": 54,
+      "active_pixel_count": 23,
+      "event_count": 300,
+      "target_xy": [
+        60,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_03_speed_change/sample_000055.npz",
+      "size_bytes": 5696,
+      "sha256": "47391a66b619d22cfbd7fa571c5ab9b027fabea0ed55a99af222d05edf4cf92c",
+      "sequence_id": "tgt_seq_03_speed_change",
+      "kind": "target",
+      "frame_sequence_index": 55,
+      "active_pixel_count": 93,
+      "event_count": 1405,
+      "target_xy": [
+        60,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_03_speed_change/sample_000056.npz",
+      "size_bytes": 5747,
+      "sha256": "78ca316f91fbe4e6e9d6590cf0d60eb2cb4bc2737914d9e4a1ae20f2f48b00c5",
+      "sequence_id": "tgt_seq_03_speed_change",
+      "kind": "target",
+      "frame_sequence_index": 56,
+      "active_pixel_count": 118,
+      "event_count": 2350,
+      "target_xy": [
+        60,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_03_speed_change/sample_000057.npz",
+      "size_bytes": 5799,
+      "sha256": "3cd445ec6f814fb1d1a431f5594bad518375346e18321f9bc4e9fe2ef308f8af",
+      "sequence_id": "tgt_seq_03_speed_change",
+      "kind": "target",
+      "frame_sequence_index": 57,
+      "active_pixel_count": 157,
+      "event_count": 3369,
+      "target_xy": [
+        60,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_03_speed_change/sample_000058.npz",
+      "size_bytes": 5826,
+      "sha256": "3a41728324c814e3973885c246e273f6c370ea23124e1dde746f87fce96d2df6",
+      "sequence_id": "tgt_seq_03_speed_change",
+      "kind": "target",
+      "frame_sequence_index": 58,
+      "active_pixel_count": 174,
+      "event_count": 4124,
+      "target_xy": [
+        60,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_03_speed_change/sample_000059.npz",
+      "size_bytes": 5854,
+      "sha256": "1626d8db0d4b828129847dd67e9c066b87f5b20477781235b913693c5f31ef53",
+      "sequence_id": "tgt_seq_03_speed_change",
+      "kind": "target",
+      "frame_sequence_index": 59,
+      "active_pixel_count": 187,
+      "event_count": 4736,
+      "target_xy": [
+        52,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_03_speed_change/sample_000060.npz",
+      "size_bytes": 5868,
+      "sha256": "0eaf602c7d2d92ab30935628d5c0b082c826723631b1096aabe015ed64d47a54",
+      "sequence_id": "tgt_seq_03_speed_change",
+      "kind": "target",
+      "frame_sequence_index": 60,
+      "active_pixel_count": 192,
+      "event_count": 4682,
+      "target_xy": [
+        52,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_03_speed_change/sample_000061.npz",
+      "size_bytes": 5873,
+      "sha256": "5633d469e67ad79c0b04789f52ee850716c709dc6f74aabd9e3153d0644efbbd",
+      "sequence_id": "tgt_seq_03_speed_change",
+      "kind": "target",
+      "frame_sequence_index": 61,
+      "active_pixel_count": 189,
+      "event_count": 4742,
+      "target_xy": [
+        52,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_03_speed_change/sample_000062.npz",
+      "size_bytes": 5965,
+      "sha256": "bcb9a670d7ccda67cc9e48feeebb325c8ecfe1e9851bd6983d08b4fed6863703",
+      "sequence_id": "tgt_seq_03_speed_change",
+      "kind": "target",
+      "frame_sequence_index": 62,
+      "active_pixel_count": 240,
+      "event_count": 6834,
+      "target_xy": [
+        52,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_03_speed_change/sample_000063.npz",
+      "size_bytes": 6004,
+      "sha256": "031e02983f2a6c8f5a8d17e25e92285254f2ba0461f19c7c4bde3a5595d2d652",
+      "sequence_id": "tgt_seq_03_speed_change",
+      "kind": "target",
+      "frame_sequence_index": 63,
+      "active_pixel_count": 268,
+      "event_count": 7832,
+      "target_xy": [
+        52,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_03_speed_change/sample_000064.npz",
+      "size_bytes": 6028,
+      "sha256": "922bd646d35c4b6d1aac0b3a3678d9d2f2935c1bb8243dd981efb706ca3e4b9c",
+      "sequence_id": "tgt_seq_03_speed_change",
+      "kind": "target",
+      "frame_sequence_index": 64,
+      "active_pixel_count": 281,
+      "event_count": 8339,
+      "target_xy": [
+        52,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_03_speed_change/sample_000065.npz",
+      "size_bytes": 6089,
+      "sha256": "d01ddfdb6db713eaf91c1389a9f5d5ed8217ff10c48d2214629f04a87c842088",
+      "sequence_id": "tgt_seq_03_speed_change",
+      "kind": "target",
+      "frame_sequence_index": 65,
+      "active_pixel_count": 329,
+      "event_count": 10080,
+      "target_xy": [
+        44,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_03_speed_change/sample_000066.npz",
+      "size_bytes": 6127,
+      "sha256": "2a56abecca2b86a3c384e192631f9d9d72c3ed94033e13f28c7eabac2a56ef27",
+      "sequence_id": "tgt_seq_03_speed_change",
+      "kind": "target",
+      "frame_sequence_index": 66,
+      "active_pixel_count": 366,
+      "event_count": 11133,
+      "target_xy": [
+        44,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_03_speed_change/sample_000067.npz",
+      "size_bytes": 6158,
+      "sha256": "857ff429069d1d015889f7f96335037bc54afd2ab3985d1ce338ad6648070f0e",
+      "sequence_id": "tgt_seq_03_speed_change",
+      "kind": "target",
+      "frame_sequence_index": 67,
+      "active_pixel_count": 400,
+      "event_count": 11889,
+      "target_xy": [
+        44,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_03_speed_change/sample_000068.npz",
+      "size_bytes": 6179,
+      "sha256": "5d03b5f5d483f394ee6a759ac93842d8b03aedf30f2abc88c3253f2588eb7d4e",
+      "sequence_id": "tgt_seq_03_speed_change",
+      "kind": "target",
+      "frame_sequence_index": 68,
+      "active_pixel_count": 414,
+      "event_count": 12286,
+      "target_xy": [
+        44,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_03_speed_change/sample_000069.npz",
+      "size_bytes": 6202,
+      "sha256": "7180fddcd735e0d3cffe251e82fc86c0124c41a18c24ad9cb4f92df68dc5ab0f",
+      "sequence_id": "tgt_seq_03_speed_change",
+      "kind": "target",
+      "frame_sequence_index": 69,
+      "active_pixel_count": 427,
+      "event_count": 12287,
+      "target_xy": [
+        36,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_03_speed_change/sample_000070.npz",
+      "size_bytes": 6183,
+      "sha256": "95c9b3c71f90853284bfa2a784f8fcc612917cfdbc6dbba8b8a4e62d661430da",
+      "sequence_id": "tgt_seq_03_speed_change",
+      "kind": "target",
+      "frame_sequence_index": 70,
+      "active_pixel_count": 434,
+      "event_count": 11850,
+      "target_xy": [
+        36,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_03_speed_change/sample_000071.npz",
+      "size_bytes": 6167,
+      "sha256": "0244714e9caf18a31e99f5496b1fbafd0acf1e2af11941d3eda67c324b4a09fb",
+      "sequence_id": "tgt_seq_03_speed_change",
+      "kind": "target",
+      "frame_sequence_index": 71,
+      "active_pixel_count": 411,
+      "event_count": 11237,
+      "target_xy": [
+        36,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_03_speed_change/sample_000072.npz",
+      "size_bytes": 6175,
+      "sha256": "7ec90fe7a14049ae535bfa47d5c4ec7063de6b2cf39c2f9a4a5d19992a91b516",
+      "sequence_id": "tgt_seq_03_speed_change",
+      "kind": "target",
+      "frame_sequence_index": 72,
+      "active_pixel_count": 417,
+      "event_count": 11065,
+      "target_xy": [
+        36,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_03_speed_change/sample_000073.npz",
+      "size_bytes": 6161,
+      "sha256": "c1af7c37cc31c2df9162a9464e83b2d0092fd7b88256eebce1e73b9547fe3958",
+      "sequence_id": "tgt_seq_03_speed_change",
+      "kind": "target",
+      "frame_sequence_index": 73,
+      "active_pixel_count": 417,
+      "event_count": 10909,
+      "target_xy": [
+        28,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_03_speed_change/sample_000074.npz",
+      "size_bytes": 6181,
+      "sha256": "ea79eed68fc14ba7238770113c882b968d219481b7b1b023c990735fd5f7d9ac",
+      "sequence_id": "tgt_seq_03_speed_change",
+      "kind": "target",
+      "frame_sequence_index": 74,
+      "active_pixel_count": 421,
+      "event_count": 11113,
+      "target_xy": [
+        28,
+        36
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_03_speed_change/sample_000075.npz",
+      "size_bytes": 6200,
+      "sha256": "3b2a2946ede91325cd9bf7b3d25f9dffbeabcef31e1851f9f5be882f26b0e8fb",
+      "sequence_id": "tgt_seq_03_speed_change",
+      "kind": "target",
+      "frame_sequence_index": 75,
+      "active_pixel_count": 437,
+      "event_count": 11672,
+      "target_xy": [
+        28,
+        44
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_03_speed_change/sample_000076.npz",
+      "size_bytes": 6214,
+      "sha256": "70846a3b8926a2e714b447330082e65e87ad31e32eb6328aac702c3a0a0dc7f1",
+      "sequence_id": "tgt_seq_03_speed_change",
+      "kind": "target",
+      "frame_sequence_index": 76,
+      "active_pixel_count": 457,
+      "event_count": 12089,
+      "target_xy": [
+        28,
+        44
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_03_speed_change/sample_000077.npz",
+      "size_bytes": 6224,
+      "sha256": "f368c38859d9ec68d282526cebf5b26f43abb90282fdaa1ef6f04c2a661b553c",
+      "sequence_id": "tgt_seq_03_speed_change",
+      "kind": "target",
+      "frame_sequence_index": 77,
+      "active_pixel_count": 467,
+      "event_count": 11911,
+      "target_xy": [
+        28,
+        44
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_03_speed_change/sample_000078.npz",
+      "size_bytes": 6207,
+      "sha256": "2c36e48aa03e908c3aa6bc0074fa145bada8ddea2f326538c41ce5b6cb8f4a5d",
+      "sequence_id": "tgt_seq_03_speed_change",
+      "kind": "target",
+      "frame_sequence_index": 78,
+      "active_pixel_count": 453,
+      "event_count": 11284,
+      "target_xy": [
+        20,
+        44
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_03_speed_change/sample_000079.npz",
+      "size_bytes": 6181,
+      "sha256": "dc37eae7ab0fd18aa8dd32cc4741a26120dbb6b5082115bf2bce0ba4ea111059",
+      "sequence_id": "tgt_seq_03_speed_change",
+      "kind": "target",
+      "frame_sequence_index": 79,
+      "active_pixel_count": 414,
+      "event_count": 10697,
+      "target_xy": [
+        20,
+        44
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_03_speed_change/sample_000080.npz",
+      "size_bytes": 6141,
+      "sha256": "b6e01a78a6ee5ecacd438d4acb303a1ce0b482d3b054b4ca907ce8be6f842933",
+      "sequence_id": "tgt_seq_03_speed_change",
+      "kind": "target",
+      "frame_sequence_index": 80,
+      "active_pixel_count": 398,
+      "event_count": 10032,
+      "target_xy": [
+        20,
+        44
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_03_speed_change/sample_000081.npz",
+      "size_bytes": 6106,
+      "sha256": "bc776bffa0a79f6b5f5dbe3b93efd9f661c3bb79f72f613257d63c223ea7e58d",
+      "sequence_id": "tgt_seq_03_speed_change",
+      "kind": "target",
+      "frame_sequence_index": 81,
+      "active_pixel_count": 356,
+      "event_count": 8832,
+      "target_xy": [
+        20,
+        44
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_03_speed_change/sample_000082.npz",
+      "size_bytes": 6089,
+      "sha256": "1ee93c4820c749357d2d41ed15ec5090a14d34c20e9a16c860971da609f07b1a",
+      "sequence_id": "tgt_seq_03_speed_change",
+      "kind": "target",
+      "frame_sequence_index": 82,
+      "active_pixel_count": 354,
+      "event_count": 8373,
+      "target_xy": [
+        20,
+        44
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_03_speed_change/sample_000083.npz",
+      "size_bytes": 6064,
+      "sha256": "2bc288d155e0e0be359a0879a89dd80cfbdf4129bce43864091b10b5ce6178af",
+      "sequence_id": "tgt_seq_03_speed_change",
+      "kind": "target",
+      "frame_sequence_index": 83,
+      "active_pixel_count": 331,
+      "event_count": 7574,
+      "target_xy": [
+        12,
+        44
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_03_speed_change/sample_000084.npz",
+      "size_bytes": 6062,
+      "sha256": "064332c3fd6b32c092cf8ea23cfcdc12f572cdad0e86b01e3a2ae52fe1de6011",
+      "sequence_id": "tgt_seq_03_speed_change",
+      "kind": "target",
+      "frame_sequence_index": 84,
+      "active_pixel_count": 347,
+      "event_count": 8023,
+      "target_xy": [
+        12,
+        44
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_03_speed_change/sample_000085.npz",
+      "size_bytes": 6089,
+      "sha256": "60161132b650edf51c1fe8c153e8d7e83869b1efc84980530f511e36b1deb5da",
+      "sequence_id": "tgt_seq_03_speed_change",
+      "kind": "target",
+      "frame_sequence_index": 85,
+      "active_pixel_count": 353,
+      "event_count": 8169,
+      "target_xy": [
+        12,
+        44
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_03_speed_change/sample_000086.npz",
+      "size_bytes": 6010,
+      "sha256": "881475767bff5379ec928925fb7747821e7eeb84f7f09e5fc51f1758c44cd316",
+      "sequence_id": "tgt_seq_03_speed_change",
+      "kind": "target",
+      "frame_sequence_index": 86,
+      "active_pixel_count": 302,
+      "event_count": 6827,
+      "target_xy": [
+        12,
+        44
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_03_speed_change/sample_000087.npz",
+      "size_bytes": 5908,
+      "sha256": "91e54c109252188a57931f581ead18459c436219d7cec46825ec13f269289533",
+      "sequence_id": "tgt_seq_03_speed_change",
+      "kind": "target",
+      "frame_sequence_index": 87,
+      "active_pixel_count": 219,
+      "event_count": 4366,
+      "target_xy": [
+        12,
+        44
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_03_speed_change/sample_000088.npz",
+      "size_bytes": 5744,
+      "sha256": "ec5fd3294c3c19f23e4cc61ea312ad6158941d193c144b9e9670bf7e05b8a1bc",
+      "sequence_id": "tgt_seq_03_speed_change",
+      "kind": "target",
+      "frame_sequence_index": 88,
+      "active_pixel_count": 109,
+      "event_count": 1780,
+      "target_xy": [
+        12,
+        44
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_03_speed_change/sample_000089.npz",
+      "size_bytes": 5538,
+      "sha256": "b5e6c6fc6313014ec885fd5617758833d7c40e2a40641f72072821a39821b721",
+      "sequence_id": "tgt_seq_03_speed_change",
+      "kind": "target",
+      "frame_sequence_index": 89,
+      "active_pixel_count": 12,
+      "event_count": 130,
+      "target_xy": [
+        12,
+        44
+      ]
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/tgt_seq_03_speed_change/sample_000090.npz",
+      "size_bytes": 5570,
+      "sha256": "1ed5f4c6cb15c93adab420e554b6a4a1a6a9512a124dc382c2aade79c7eec4b1",
+      "sequence_id": "tgt_seq_03_speed_change",
+      "kind": "target",
+      "frame_sequence_index": 90,
+      "active_pixel_count": 26,
+      "event_count": 287,
+      "target_xy": [
+        12,
+        44
+      ]
+    }
+  ],
+  "validation": {
+    "npz_format_errors": 0,
+    "frame_sequence_index_gaps": 0,
+    "mixed_session_errors": 0,
+    "target_presence_contract_errors": 0
+  }
+}

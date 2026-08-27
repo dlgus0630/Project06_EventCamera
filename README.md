@@ -22,6 +22,25 @@ CNN 학습, 대칭 INT8 양자화, Integer Golden 생성 및 전달물 검증 �
 - A 요청 무표적 보충 ZIP(별도 비공개 전달): `results/b_to_a_no_target_v03_001.zip`
 - 보충 ZIP SHA-256: `070e9029088772817b4a63d5a7a39a3d0aa66daa7a6f01750bf6e9b2d77b6523`
 
+## v04 시간축 게이트 지원 전달
+
+A의 v04 요청은 재학습이 아니므로 model_v03 Version Lock을 그대로 유지한다.
+PS의 N프레임 연속·위치 반경 R 게이트 튜닝을 위해 무표적 motion 3개와 표적 3개,
+각 90프레임의 연속 시퀀스를 추가로 촬영했다.
+
+- 전체 연속 NPZ: 540개
+- frame_sequence_index: 각 Session 1..90, step 1
+- Event Window: 인접 두 프레임 차분 1회, nominal 33.333 ms @ 30 FPS
+- 통합 Manifest: results/temporal_sequences_v03_manifest.json
+- A 요청 형식 분리 Manifest: results/no_target_seq_v03_manifest.json,
+  results/target_seq_v03_manifest.json
+- 비공개 전달 ZIP: results/b_to_a_temporal_sequences_v03_001.zip
+- ZIP SHA-256: 27623a2641b7746c9da8cabc1241a7af30f8c28c32b3d056c38ac5bf92a00cf1
+- A 회신: handoff/B_TO_A_V04_RESPONSE_001.md
+
+원본 시퀀스와 ZIP은 공개 Git에서 제외하며, Manifest·수집/검증 코드·회신 문서만
+버전 관리한다. 이 시퀀스는 시간축 게이트 평가 전용이며 재학습에 사용하지 않는다.
+
 ## 저장소 구성
 
 ```text

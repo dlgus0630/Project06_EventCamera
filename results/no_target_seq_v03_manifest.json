@@ -1,0 +1,2885 @@
+{
+  "document_id": "B_TO_A_NO_TARGET_SEQ_V03_MANIFEST_001",
+  "request_document": "A_TO_B_V04_REQUEST_001",
+  "model_version": "model_v03",
+  "base_spec_version": "common_v1.5",
+  "dataset_version": "v03_temporal_sequences_1",
+  "purpose": "A PS temporal gate N/R tuning; no-target contiguous sequences; not a retraining dataset",
+  "source_directory": "ai/temporal_sequences_v03_private",
+  "tensor_contract": {
+    "shape": [
+      64,
+      64,
+      2
+    ],
+    "storage_layout": "HWC_LOGICAL_ONLY",
+    "channel_order": "POSITIVE_NEGATIVE",
+    "dtype": "int8",
+    "event_noise_threshold": 8,
+    "camera_fps": 30,
+    "event_tensor_time_model": "single_adjacent_frame_difference",
+    "nominal_frame_period_ms": 33.333333333333336
+  },
+  "sequence_contract": {
+    "frame_sequence_index_start": 1,
+    "frame_sequence_index_step": 1,
+    "frames_per_sequence_minimum": 60,
+    "frames_per_sequence_maximum": 120
+  },
+  "session_count": 3,
+  "sample_count": 270,
+  "split_counts": {
+    "test": 270
+  },
+  "session_metadata_file_count": 6,
+  "dataset_content_sha256": "f545c22a83b8db13fc37784b150cdb369b7ad267eb1985cf7c6f7017bb5d52bc",
+  "audit_images_included": false,
+  "session_summaries": {
+    "nt_seq_01_hand_motion": {
+      "kind": "no-target",
+      "frame_count": 90,
+      "frame_sequence_index": {
+        "start": 1,
+        "end": 90,
+        "step": 1
+      },
+      "active_pixel_count": {
+        "minimum": 0,
+        "mean": 127.87777777777778,
+        "median": 98.5,
+        "p90": 232.3,
+        "maximum": 615
+      },
+      "event_count": {
+        "minimum": 0,
+        "mean": 2222.277777777778,
+        "median": 1419.5,
+        "p90": 4141.300000000002,
+        "maximum": 14802
+      },
+      "target_xy_first": null,
+      "target_xy_last": null
+    },
+    "nt_seq_02_white_object_motion": {
+      "kind": "no-target",
+      "frame_count": 90,
+      "frame_sequence_index": {
+        "start": 1,
+        "end": 90,
+        "step": 1
+      },
+      "active_pixel_count": {
+        "minimum": 0,
+        "mean": 350.03333333333336,
+        "median": 341.0,
+        "p90": 618.1,
+        "maximum": 703
+      },
+      "event_count": {
+        "minimum": 0,
+        "mean": 8646.455555555556,
+        "median": 7514.5,
+        "p90": 18113.0,
+        "maximum": 21285
+      },
+      "target_xy_first": null,
+      "target_xy_last": null
+    },
+    "nt_seq_03_shadow_background_motion": {
+      "kind": "no-target",
+      "frame_count": 90,
+      "frame_sequence_index": {
+        "start": 1,
+        "end": 90,
+        "step": 1
+      },
+      "active_pixel_count": {
+        "minimum": 0,
+        "mean": 189.4,
+        "median": 159.5,
+        "p90": 413.3000000000001,
+        "maximum": 573
+      },
+      "event_count": {
+        "minimum": 0,
+        "mean": 3720.4444444444443,
+        "median": 2616.5,
+        "p90": 8820.300000000003,
+        "maximum": 13674
+      },
+      "target_xy_first": null,
+      "target_xy_last": null
+    }
+  },
+  "split_summaries": {
+    "test": {
+      "sample_count": 270,
+      "active_pixel_count": {
+        "minimum": 0,
+        "mean": 222.43703703703704,
+        "median": 176.5,
+        "p90": 547.0,
+        "maximum": 703
+      },
+      "event_count": {
+        "minimum": 0,
+        "mean": 4863.059259259259,
+        "median": 2794.5,
+        "p90": 13373.399999999998,
+        "maximum": 21285
+      }
+    }
+  },
+  "session_metadata_files": [
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_01_hand_motion/session_nt_seq_01_hand_motion.json",
+      "size_bytes": 1418,
+      "sha256": "d50af4730dc88cab0c860f25a9b047328f8b4afe29b67befaa2109042e494212",
+      "sequence_id": "nt_seq_01_hand_motion",
+      "kind": "no-target"
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_01_hand_motion/sequence_summary.json",
+      "size_bytes": 1064,
+      "sha256": "2d32eb8436ae5805bd35740d3a1d1e14298ce67101c68eb482e5d1e8fe38250f",
+      "sequence_id": "nt_seq_01_hand_motion",
+      "kind": "no-target"
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_02_white_object_motion/session_nt_seq_02_white_object_motion.json",
+      "size_bytes": 1434,
+      "sha256": "a95f1eb3ec716617c79af5fe60a0a601d997c88f1c93af9a46d26eefc0fa35da",
+      "sequence_id": "nt_seq_02_white_object_motion",
+      "kind": "no-target"
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_02_white_object_motion/sequence_summary.json",
+      "size_bytes": 1072,
+      "sha256": "6ddafd0adf0de28228e472181171e97d68c17f1b5dbf43ec8b48887def806c13",
+      "sequence_id": "nt_seq_02_white_object_motion",
+      "kind": "no-target"
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_03_shadow_background_motion/session_nt_seq_03_shadow_background_motion.json",
+      "size_bytes": 1448,
+      "sha256": "0938a2f84b3946bbec0839c20a2b050080ef7f0bf58863ece2836cb406720c94",
+      "sequence_id": "nt_seq_03_shadow_background_motion",
+      "kind": "no-target"
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_03_shadow_background_motion/sequence_summary.json",
+      "size_bytes": 1092,
+      "sha256": "dde29597bdc2a57dbf05f234b77e92bc23265e1e602dde4aeb1de26bd9c58cd9",
+      "sequence_id": "nt_seq_03_shadow_background_motion",
+      "kind": "no-target"
+    }
+  ],
+  "files": [
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_01_hand_motion/sample_000001.npz",
+      "size_bytes": 4096,
+      "sha256": "3f94bd0f9ce0fd236cdcd11dede140e33d20b44fb9267ecebbd506dad4ee1914",
+      "sequence_id": "nt_seq_01_hand_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 1,
+      "active_pixel_count": 0,
+      "event_count": 0
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_01_hand_motion/sample_000002.npz",
+      "size_bytes": 4099,
+      "sha256": "e9e766bdf78c00fb5f2b2033d3a06cad27591bbc6c35559737d7e9cfe524b7cc",
+      "sequence_id": "nt_seq_01_hand_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 2,
+      "active_pixel_count": 0,
+      "event_count": 0
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_01_hand_motion/sample_000003.npz",
+      "size_bytes": 4105,
+      "sha256": "17f5702a53b55e58db7edf0315af9fd20735faf57a6bd65927349bcbbd2aa7b4",
+      "sequence_id": "nt_seq_01_hand_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 3,
+      "active_pixel_count": 1,
+      "event_count": 9
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_01_hand_motion/sample_000004.npz",
+      "size_bytes": 4117,
+      "sha256": "ea6878b67db81eff9d37b3c9a95d8ddacfffc050a8deb291ae441ad28828d26d",
+      "sequence_id": "nt_seq_01_hand_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 4,
+      "active_pixel_count": 7,
+      "event_count": 69
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_01_hand_motion/sample_000005.npz",
+      "size_bytes": 4161,
+      "sha256": "e8e5e339959a2a431d7066467755620ad10e73b98e5466c307cab6c7a95d52c5",
+      "sequence_id": "nt_seq_01_hand_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 5,
+      "active_pixel_count": 35,
+      "event_count": 399
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_01_hand_motion/sample_000006.npz",
+      "size_bytes": 4190,
+      "sha256": "f5c49db0af87683da181862787f6fe5515bc481bb0139b392bd15beb76a64de2",
+      "sequence_id": "nt_seq_01_hand_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 6,
+      "active_pixel_count": 46,
+      "event_count": 669
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_01_hand_motion/sample_000007.npz",
+      "size_bytes": 4189,
+      "sha256": "fab886cd04894aaed167462a9244e929f0083f7fa05d4f48f0c6e9cafc1f89f6",
+      "sequence_id": "nt_seq_01_hand_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 7,
+      "active_pixel_count": 39,
+      "event_count": 583
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_01_hand_motion/sample_000008.npz",
+      "size_bytes": 4183,
+      "sha256": "5d7d9e853b165db28f6b03978d98cda914c4b272ecb1690b64a47291e7aaf191",
+      "sequence_id": "nt_seq_01_hand_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 8,
+      "active_pixel_count": 40,
+      "event_count": 481
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_01_hand_motion/sample_000009.npz",
+      "size_bytes": 4235,
+      "sha256": "d54cbc9be9c575426e8f7d4b1d7b5ba5db10d2fab5f466a70ef2ff24975ba984",
+      "sequence_id": "nt_seq_01_hand_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 9,
+      "active_pixel_count": 72,
+      "event_count": 735
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_01_hand_motion/sample_000010.npz",
+      "size_bytes": 4333,
+      "sha256": "3cb421336267cab62b77763c7ba1dbb7bc6090d3bf5e58805c6f40ac2158da01",
+      "sequence_id": "nt_seq_01_hand_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 10,
+      "active_pixel_count": 125,
+      "event_count": 1350
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_01_hand_motion/sample_000011.npz",
+      "size_bytes": 4879,
+      "sha256": "46bd1a0d54bca7692973d8c742efaa47743bdc33652a96d82ae2bd75c7a129aa",
+      "sequence_id": "nt_seq_01_hand_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 11,
+      "active_pixel_count": 491,
+      "event_count": 10758
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_01_hand_motion/sample_000012.npz",
+      "size_bytes": 5042,
+      "sha256": "a27da05e60aa36bb14df504a0792a75816d46d65827baaa2cb09ddcb1d745a46",
+      "sequence_id": "nt_seq_01_hand_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 12,
+      "active_pixel_count": 615,
+      "event_count": 14802
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_01_hand_motion/sample_000013.npz",
+      "size_bytes": 4937,
+      "sha256": "f300adb436554dd53ba4dfea4c1ff23e125c1a178d4638ffa580400d1ca9b2c4",
+      "sequence_id": "nt_seq_01_hand_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 13,
+      "active_pixel_count": 503,
+      "event_count": 13092
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_01_hand_motion/sample_000014.npz",
+      "size_bytes": 4841,
+      "sha256": "fd9a2e4df481554aba3d4cc31ad9817d163290d111ace009b062b72c88ecfc98",
+      "sequence_id": "nt_seq_01_hand_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 14,
+      "active_pixel_count": 426,
+      "event_count": 10801
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_01_hand_motion/sample_000015.npz",
+      "size_bytes": 4606,
+      "sha256": "55250cf0073241e45f7e35e70fcbffa44bd226e17498764245051b14c45d4434",
+      "sequence_id": "nt_seq_01_hand_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 15,
+      "active_pixel_count": 272,
+      "event_count": 5298
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_01_hand_motion/sample_000016.npz",
+      "size_bytes": 4322,
+      "sha256": "c406766ef6205d2058cf1a2b1e35defe5eaed9eb176da90f7dea42c8f8292a2c",
+      "sequence_id": "nt_seq_01_hand_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 16,
+      "active_pixel_count": 94,
+      "event_count": 1187
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_01_hand_motion/sample_000017.npz",
+      "size_bytes": 4153,
+      "sha256": "9494a9d105a6446802aa19a68e2336901b204a2667143fb36c6ae913d9d843c2",
+      "sequence_id": "nt_seq_01_hand_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 17,
+      "active_pixel_count": 15,
+      "event_count": 160
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_01_hand_motion/sample_000018.npz",
+      "size_bytes": 4196,
+      "sha256": "38ea4469cf0f68c832d394d99fd26b6de47a956156bd43fed65be5d4e2302b47",
+      "sequence_id": "nt_seq_01_hand_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 18,
+      "active_pixel_count": 35,
+      "event_count": 409
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_01_hand_motion/sample_000019.npz",
+      "size_bytes": 4219,
+      "sha256": "ed8dcddf148b79ac221b235558c5b70d244e7cdd2928032a0a15057c19777138",
+      "sequence_id": "nt_seq_01_hand_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 19,
+      "active_pixel_count": 49,
+      "event_count": 687
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_01_hand_motion/sample_000020.npz",
+      "size_bytes": 4376,
+      "sha256": "ce74aebc5b126e3763807c82d7c7d62ea138fbf8bb7534964012032d1c88a8a6",
+      "sequence_id": "nt_seq_01_hand_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 20,
+      "active_pixel_count": 128,
+      "event_count": 2195
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_01_hand_motion/sample_000021.npz",
+      "size_bytes": 4478,
+      "sha256": "23b82b06b1e738b64bf916c6117bdbe00a6be2d901e51e1bbbcd3bbe734664e7",
+      "sequence_id": "nt_seq_01_hand_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 21,
+      "active_pixel_count": 192,
+      "event_count": 3709
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_01_hand_motion/sample_000022.npz",
+      "size_bytes": 4513,
+      "sha256": "f040fb74f9641d0a964e7fadb5501a9000b359c1d010efbdf418e7a00dc134b5",
+      "sequence_id": "nt_seq_01_hand_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 22,
+      "active_pixel_count": 227,
+      "event_count": 4473
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_01_hand_motion/sample_000023.npz",
+      "size_bytes": 4522,
+      "sha256": "5f851c3bd42afa091fa2506e32d09129c759266c541fdd34adb6cf372933ef46",
+      "sequence_id": "nt_seq_01_hand_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 23,
+      "active_pixel_count": 235,
+      "event_count": 4672
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_01_hand_motion/sample_000024.npz",
+      "size_bytes": 4497,
+      "sha256": "384aef6695262341833ceeba81a7433a1c88df346f444a421a4924b4c5dbd2cd",
+      "sequence_id": "nt_seq_01_hand_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 24,
+      "active_pixel_count": 194,
+      "event_count": 3123
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_01_hand_motion/sample_000025.npz",
+      "size_bytes": 4335,
+      "sha256": "20c540aaacf746f8b5aaa7b3b53494fb471f426165191bc0cd1ca1244fe010af",
+      "sequence_id": "nt_seq_01_hand_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 25,
+      "active_pixel_count": 98,
+      "event_count": 1330
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_01_hand_motion/sample_000026.npz",
+      "size_bytes": 4223,
+      "sha256": "33b93a22839a1a11b29c1e3055396495a7486d6f725e125fb4c0cd944fd9c045",
+      "sequence_id": "nt_seq_01_hand_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 26,
+      "active_pixel_count": 46,
+      "event_count": 573
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_01_hand_motion/sample_000027.npz",
+      "size_bytes": 4422,
+      "sha256": "165b905eb0c0a6021085b0d991280489fef70fcb6ec32dd0a57ef2ed7de0285a",
+      "sequence_id": "nt_seq_01_hand_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 27,
+      "active_pixel_count": 175,
+      "event_count": 3005
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_01_hand_motion/sample_000028.npz",
+      "size_bytes": 4546,
+      "sha256": "89019dc7ffa90ad49249497b255387cb014e22d88d5dd1c83858fcf7acdfd1c2",
+      "sequence_id": "nt_seq_01_hand_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 28,
+      "active_pixel_count": 245,
+      "event_count": 5173
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_01_hand_motion/sample_000029.npz",
+      "size_bytes": 4491,
+      "sha256": "8c94f34a04cf362695ac62f5757926cd0811c3b5ba5d0a7cb47d33fe03fdac72",
+      "sequence_id": "nt_seq_01_hand_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 29,
+      "active_pixel_count": 200,
+      "event_count": 3302
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_01_hand_motion/sample_000030.npz",
+      "size_bytes": 4264,
+      "sha256": "aa888e9ec44a969cbd2071951666797a717ffeafd89f2eb49240bd243dac0cd4",
+      "sequence_id": "nt_seq_01_hand_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 30,
+      "active_pixel_count": 64,
+      "event_count": 809
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_01_hand_motion/sample_000031.npz",
+      "size_bytes": 4330,
+      "sha256": "1eda25f452c43f560e18b35ae441bfc44c18dfc65fd244f9f98ae8d231782fae",
+      "sequence_id": "nt_seq_01_hand_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 31,
+      "active_pixel_count": 99,
+      "event_count": 1307
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_01_hand_motion/sample_000032.npz",
+      "size_bytes": 4385,
+      "sha256": "0f98b7d83c415f029cab6cf2460a3bb41f60a3fa2bb3bc10f20da3065b30c058",
+      "sequence_id": "nt_seq_01_hand_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 32,
+      "active_pixel_count": 122,
+      "event_count": 1690
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_01_hand_motion/sample_000033.npz",
+      "size_bytes": 4412,
+      "sha256": "88132a112290d40de5529c0a723bb25e708c0784595446149ca3aff2fec9e020",
+      "sequence_id": "nt_seq_01_hand_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 33,
+      "active_pixel_count": 132,
+      "event_count": 1891
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_01_hand_motion/sample_000034.npz",
+      "size_bytes": 4506,
+      "sha256": "a414fb89fb62bc24c809b829c254b6b9ee573f7d60be03fda532dd757ca9fc4a",
+      "sequence_id": "nt_seq_01_hand_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 34,
+      "active_pixel_count": 178,
+      "event_count": 2588
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_01_hand_motion/sample_000035.npz",
+      "size_bytes": 4508,
+      "sha256": "1c2c6ecacff03c0dbc929d09e70ae47c286c6cf0725a7a2ffaac91d91e6bbb1e",
+      "sequence_id": "nt_seq_01_hand_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 35,
+      "active_pixel_count": 178,
+      "event_count": 2659
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_01_hand_motion/sample_000036.npz",
+      "size_bytes": 4528,
+      "sha256": "6f2516bfa6340685afb9614650aeaf61d296d12bc626b2465984c3a6be323b60",
+      "sequence_id": "nt_seq_01_hand_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 36,
+      "active_pixel_count": 188,
+      "event_count": 2679
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_01_hand_motion/sample_000037.npz",
+      "size_bytes": 4519,
+      "sha256": "ff21c9f7ef4d40cd8c89c33d1bcaa59eecb03387248f58cff4300734f8747470",
+      "sequence_id": "nt_seq_01_hand_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 37,
+      "active_pixel_count": 189,
+      "event_count": 2668
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_01_hand_motion/sample_000038.npz",
+      "size_bytes": 4515,
+      "sha256": "6f0a5318f194639c0f9c6e44ac0ae11f8a1130f5cad1e61d056b1f1db56b63f2",
+      "sequence_id": "nt_seq_01_hand_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 38,
+      "active_pixel_count": 197,
+      "event_count": 3409
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_01_hand_motion/sample_000039.npz",
+      "size_bytes": 4549,
+      "sha256": "3a5a99561ee99a45391860c3289e61c17b92cd59dbfe3c8215e91deb1ce52e72",
+      "sequence_id": "nt_seq_01_hand_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 39,
+      "active_pixel_count": 195,
+      "event_count": 3341
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_01_hand_motion/sample_000040.npz",
+      "size_bytes": 4479,
+      "sha256": "3f573c3bfee8edd62b0a0787ab6669d491dad8249ee1e16206743af71d00df3e",
+      "sequence_id": "nt_seq_01_hand_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 40,
+      "active_pixel_count": 163,
+      "event_count": 2756
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_01_hand_motion/sample_000041.npz",
+      "size_bytes": 4419,
+      "sha256": "ba3ff7fefbd2910bfaa5041d95084c188bf09245f954691e54de8028195938f6",
+      "sequence_id": "nt_seq_01_hand_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 41,
+      "active_pixel_count": 126,
+      "event_count": 1968
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_01_hand_motion/sample_000042.npz",
+      "size_bytes": 4482,
+      "sha256": "c8405b7c230ba198da09c0b85c788e3e447ece6f31102c0f7e75961f864d4502",
+      "sequence_id": "nt_seq_01_hand_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 42,
+      "active_pixel_count": 169,
+      "event_count": 2738
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_01_hand_motion/sample_000043.npz",
+      "size_bytes": 4479,
+      "sha256": "8d2024e4febb31f2ebeb5365bf0d71a28a78b1cf5b2b62d154c7174cc780e01c",
+      "sequence_id": "nt_seq_01_hand_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 43,
+      "active_pixel_count": 175,
+      "event_count": 3046
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_01_hand_motion/sample_000044.npz",
+      "size_bytes": 4478,
+      "sha256": "7634917b9d75ba529028f23b11136cf10579c7ae8d47bf908bc6ca4a456cc201",
+      "sequence_id": "nt_seq_01_hand_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 44,
+      "active_pixel_count": 170,
+      "event_count": 2795
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_01_hand_motion/sample_000045.npz",
+      "size_bytes": 4427,
+      "sha256": "2259d0ea8232803fa49565fe7bc49dcb46cb5a09ada67ebacac7d23640c7df0a",
+      "sequence_id": "nt_seq_01_hand_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 45,
+      "active_pixel_count": 140,
+      "event_count": 2266
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_01_hand_motion/sample_000046.npz",
+      "size_bytes": 4470,
+      "sha256": "1e1ce79cc407070ca45c1f2ec0d2d9696f47482d86cdebea41aa1ba694202034",
+      "sequence_id": "nt_seq_01_hand_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 46,
+      "active_pixel_count": 158,
+      "event_count": 2533
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_01_hand_motion/sample_000047.npz",
+      "size_bytes": 4536,
+      "sha256": "34f402f1760e54ff8f227d6fb70e134e9dd74643fd19b8c160ae48dd21870f37",
+      "sequence_id": "nt_seq_01_hand_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 47,
+      "active_pixel_count": 202,
+      "event_count": 3308
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_01_hand_motion/sample_000048.npz",
+      "size_bytes": 4508,
+      "sha256": "89a24a81f556c31d22369c65ca75b3f37473b9cbcb08ed2a9727029c927d0782",
+      "sequence_id": "nt_seq_01_hand_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 48,
+      "active_pixel_count": 183,
+      "event_count": 2870
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_01_hand_motion/sample_000049.npz",
+      "size_bytes": 4402,
+      "sha256": "0746f9ac018547dbc7ac836eee93f21a220b5076d863cae11cbd2be7c6b0b311",
+      "sequence_id": "nt_seq_01_hand_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 49,
+      "active_pixel_count": 134,
+      "event_count": 1899
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_01_hand_motion/sample_000050.npz",
+      "size_bytes": 4297,
+      "sha256": "7bdf342ee8ff7a46156ded2f0fa52863217429e8423bc5d2a2405ebe1320194c",
+      "sequence_id": "nt_seq_01_hand_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 50,
+      "active_pixel_count": 76,
+      "event_count": 1005
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_01_hand_motion/sample_000051.npz",
+      "size_bytes": 4205,
+      "sha256": "1af40bbe063269bad0a83b1ecf8835cf852577d747b9e9b1c606b4bfbe2bc0de",
+      "sequence_id": "nt_seq_01_hand_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 51,
+      "active_pixel_count": 38,
+      "event_count": 434
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_01_hand_motion/sample_000052.npz",
+      "size_bytes": 4235,
+      "sha256": "fcb6de41c7321aa1c0be5dff13dd071218e8e7436403810ec425fe1491c859ac",
+      "sequence_id": "nt_seq_01_hand_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 52,
+      "active_pixel_count": 53,
+      "event_count": 651
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_01_hand_motion/sample_000053.npz",
+      "size_bytes": 4308,
+      "sha256": "3a065d9038f3e7c0df329abc98837aedc44fff20d7716540e75a95bb4400bc37",
+      "sequence_id": "nt_seq_01_hand_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 53,
+      "active_pixel_count": 92,
+      "event_count": 1376
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_01_hand_motion/sample_000054.npz",
+      "size_bytes": 4257,
+      "sha256": "1113afdef53c28b45e6f73a6164f17c2a03c7762ddf1ef5fadc4bf4637f3cca6",
+      "sequence_id": "nt_seq_01_hand_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 54,
+      "active_pixel_count": 70,
+      "event_count": 947
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_01_hand_motion/sample_000055.npz",
+      "size_bytes": 4185,
+      "sha256": "88b5071de8ee84888ecbc3bb766899993cc2534780143ed2df80204c985fc3d1",
+      "sequence_id": "nt_seq_01_hand_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 55,
+      "active_pixel_count": 26,
+      "event_count": 292
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_01_hand_motion/sample_000056.npz",
+      "size_bytes": 4171,
+      "sha256": "fc2988707961cbb294c8d9bd528d72678bffc0fc012da016841e919710fcce57",
+      "sequence_id": "nt_seq_01_hand_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 56,
+      "active_pixel_count": 22,
+      "event_count": 258
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_01_hand_motion/sample_000057.npz",
+      "size_bytes": 4162,
+      "sha256": "700288fe6592f15c010929ccc8c765b90859f247505a9f68bbaadf5e77ddc77c",
+      "sequence_id": "nt_seq_01_hand_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 57,
+      "active_pixel_count": 18,
+      "event_count": 202
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_01_hand_motion/sample_000058.npz",
+      "size_bytes": 4130,
+      "sha256": "b120281ce60ed4a4683a8b84f195af004ec94edf44a0eb4058ee173a31d3a827",
+      "sequence_id": "nt_seq_01_hand_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 58,
+      "active_pixel_count": 8,
+      "event_count": 90
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_01_hand_motion/sample_000059.npz",
+      "size_bytes": 4122,
+      "sha256": "aa62faa32e16573ec35a292838ebebaedc5bc25636fdf38de5dd1fa9a2f242f9",
+      "sequence_id": "nt_seq_01_hand_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 59,
+      "active_pixel_count": 4,
+      "event_count": 41
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_01_hand_motion/sample_000060.npz",
+      "size_bytes": 4126,
+      "sha256": "6fea6efd2cb1bd0db51f259a3e6811d607f221243d94bd1107690196f3b18253",
+      "sequence_id": "nt_seq_01_hand_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 60,
+      "active_pixel_count": 9,
+      "event_count": 93
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_01_hand_motion/sample_000061.npz",
+      "size_bytes": 4190,
+      "sha256": "22ebf3e7b89a02f2a564d5afef1ddc2c717e9d91365f8fee301dd3e32fd5c9b9",
+      "sequence_id": "nt_seq_01_hand_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 61,
+      "active_pixel_count": 36,
+      "event_count": 452
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_01_hand_motion/sample_000062.npz",
+      "size_bytes": 4202,
+      "sha256": "3892e48358c0ebba4a6d024a89b9f94082c2e34c10e1a280ec43b83e310fc875",
+      "sequence_id": "nt_seq_01_hand_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 62,
+      "active_pixel_count": 37,
+      "event_count": 550
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_01_hand_motion/sample_000063.npz",
+      "size_bytes": 4218,
+      "sha256": "a423ecdfe4018bd6191555575f28e5656a1fa15647bb59aff0e70a77c6da8733",
+      "sequence_id": "nt_seq_01_hand_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 63,
+      "active_pixel_count": 41,
+      "event_count": 513
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_01_hand_motion/sample_000064.npz",
+      "size_bytes": 4235,
+      "sha256": "12788f5fe9bc01fb2285b4117bdd5fa4623b65b9676ce8291feb723304e29628",
+      "sequence_id": "nt_seq_01_hand_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 64,
+      "active_pixel_count": 51,
+      "event_count": 643
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_01_hand_motion/sample_000065.npz",
+      "size_bytes": 4238,
+      "sha256": "38d709db9b49a74f97b46c73f8f08fd7e6b907ab8855599b82b320177ad1e7b1",
+      "sequence_id": "nt_seq_01_hand_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 65,
+      "active_pixel_count": 48,
+      "event_count": 746
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_01_hand_motion/sample_000066.npz",
+      "size_bytes": 4286,
+      "sha256": "45d75eac15e71b91443f3da556b5626358b55e554e216c5890d163e11faaa5a3",
+      "sequence_id": "nt_seq_01_hand_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 66,
+      "active_pixel_count": 77,
+      "event_count": 1086
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_01_hand_motion/sample_000067.npz",
+      "size_bytes": 4292,
+      "sha256": "cff9e4203df584da2d83d9ad210ad9f9f3726f12c12c9b96514198b926ba9f0c",
+      "sequence_id": "nt_seq_01_hand_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 67,
+      "active_pixel_count": 74,
+      "event_count": 1074
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_01_hand_motion/sample_000068.npz",
+      "size_bytes": 4332,
+      "sha256": "5afd0f8195570a077d405cf1166fecb12bdc1ef09180d222e6d76237a813417a",
+      "sequence_id": "nt_seq_01_hand_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 68,
+      "active_pixel_count": 90,
+      "event_count": 1256
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_01_hand_motion/sample_000069.npz",
+      "size_bytes": 4323,
+      "sha256": "f5f541579ab242501a60ec12e2f648a3a83a5c24f7815fdd963749a00416050e",
+      "sequence_id": "nt_seq_01_hand_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 69,
+      "active_pixel_count": 89,
+      "event_count": 1272
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_01_hand_motion/sample_000070.npz",
+      "size_bytes": 4333,
+      "sha256": "9c7dca4f559a80f46228a350d99cc7a6a8ace143d0e820253da4806e3df3e2f6",
+      "sequence_id": "nt_seq_01_hand_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 70,
+      "active_pixel_count": 98,
+      "event_count": 1539
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_01_hand_motion/sample_000071.npz",
+      "size_bytes": 4416,
+      "sha256": "62a209e49ff20c4275adc439ab7d748808d699bedf2d6aaaf42fcbfddfecea4e",
+      "sequence_id": "nt_seq_01_hand_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 71,
+      "active_pixel_count": 140,
+      "event_count": 2130
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_01_hand_motion/sample_000072.npz",
+      "size_bytes": 4494,
+      "sha256": "3ca251e855f0eb349883f8264d0c93dacf97f64f7da588cfbf3b7eb6998dfe67",
+      "sequence_id": "nt_seq_01_hand_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 72,
+      "active_pixel_count": 186,
+      "event_count": 2775
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_01_hand_motion/sample_000073.npz",
+      "size_bytes": 4543,
+      "sha256": "d4d9f6747d8c06498278fd8c808e46e934abbc326aa2975c84713e266873b527",
+      "sequence_id": "nt_seq_01_hand_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 73,
+      "active_pixel_count": 220,
+      "event_count": 3476
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_01_hand_motion/sample_000074.npz",
+      "size_bytes": 4626,
+      "sha256": "9b3a1f52088e474abbddcfec4989a764a051b5310880422c4a457dcf21fbb44c",
+      "sequence_id": "nt_seq_01_hand_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 74,
+      "active_pixel_count": 249,
+      "event_count": 4123
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_01_hand_motion/sample_000075.npz",
+      "size_bytes": 4576,
+      "sha256": "fa91ac767255e362ac8d11a8e73b6ab8f2863c3a8feb971e573a28b6c1e8cef3",
+      "sequence_id": "nt_seq_01_hand_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 75,
+      "active_pixel_count": 232,
+      "event_count": 3870
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_01_hand_motion/sample_000076.npz",
+      "size_bytes": 4386,
+      "sha256": "58d469dab2379bc1b0942c2d6bed6c62e901667ce49dad006a5e2e5c0ea69628",
+      "sequence_id": "nt_seq_01_hand_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 76,
+      "active_pixel_count": 123,
+      "event_count": 1980
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_01_hand_motion/sample_000077.npz",
+      "size_bytes": 4404,
+      "sha256": "ba3428bfc5db64db37e0a689a43de0b9019b41e8e66e30e121872aecf5f02e81",
+      "sequence_id": "nt_seq_01_hand_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 77,
+      "active_pixel_count": 130,
+      "event_count": 1911
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_01_hand_motion/sample_000078.npz",
+      "size_bytes": 4326,
+      "sha256": "1caec8c6ac45e4fa80850fbaa98c123acb16fa3786be3217d07c675840b86352",
+      "sequence_id": "nt_seq_01_hand_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 78,
+      "active_pixel_count": 84,
+      "event_count": 1291
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_01_hand_motion/sample_000079.npz",
+      "size_bytes": 4497,
+      "sha256": "de2680aa89455312f752a70e6d9bb7652683217f125fe948cb06189e1890ee7b",
+      "sequence_id": "nt_seq_01_hand_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 79,
+      "active_pixel_count": 164,
+      "event_count": 2794
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_01_hand_motion/sample_000080.npz",
+      "size_bytes": 4611,
+      "sha256": "c09ccae19588fda874ea3053c6429716aa08dc77624d855bd59fd20e8b30edb2",
+      "sequence_id": "nt_seq_01_hand_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 80,
+      "active_pixel_count": 237,
+      "event_count": 4306
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_01_hand_motion/sample_000081.npz",
+      "size_bytes": 4513,
+      "sha256": "1e93c01822db90f3c6d5c6fb3a9343e13a74dfaba25f0edad368feaffd24fbb2",
+      "sequence_id": "nt_seq_01_hand_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 81,
+      "active_pixel_count": 186,
+      "event_count": 3102
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_01_hand_motion/sample_000082.npz",
+      "size_bytes": 4411,
+      "sha256": "c74b7f31471d1c75148d6d454bdf7d5a2ea23caa14399d4b01567e1a81ce0edb",
+      "sequence_id": "nt_seq_01_hand_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 82,
+      "active_pixel_count": 125,
+      "event_count": 2101
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_01_hand_motion/sample_000083.npz",
+      "size_bytes": 4348,
+      "sha256": "5f1d722325a74e45a0d0228d3c59bffc4818382bef389d8be2051d2a5bbc7928",
+      "sequence_id": "nt_seq_01_hand_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 83,
+      "active_pixel_count": 102,
+      "event_count": 1789
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_01_hand_motion/sample_000084.npz",
+      "size_bytes": 4312,
+      "sha256": "30758140248334281fb45ce24bfc6c4e8a1179b878cee65d85d1d82ee21dff3c",
+      "sequence_id": "nt_seq_01_hand_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 84,
+      "active_pixel_count": 83,
+      "event_count": 1461
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_01_hand_motion/sample_000085.npz",
+      "size_bytes": 4319,
+      "sha256": "a1db182b1acc02ad711b13c36a967cf3011ba52a1d31a7a1af8ab26c5be9b667",
+      "sequence_id": "nt_seq_01_hand_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 85,
+      "active_pixel_count": 84,
+      "event_count": 1378
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_01_hand_motion/sample_000086.npz",
+      "size_bytes": 4314,
+      "sha256": "3de90e487c6e7846d5a7d78395696c013a24ae688fad6154d47061f2f69630c3",
+      "sequence_id": "nt_seq_01_hand_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 86,
+      "active_pixel_count": 82,
+      "event_count": 1187
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_01_hand_motion/sample_000087.npz",
+      "size_bytes": 4274,
+      "sha256": "37b4af410a9c984cdf039865c78005ca41c96fe7b0263aecf70ee040d7fca26d",
+      "sequence_id": "nt_seq_01_hand_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 87,
+      "active_pixel_count": 70,
+      "event_count": 984
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_01_hand_motion/sample_000088.npz",
+      "size_bytes": 4248,
+      "sha256": "764d1d5e6461b7e5aef121707ae9ccae2f9ef4063576c33bac7022c2c0df40c6",
+      "sequence_id": "nt_seq_01_hand_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 88,
+      "active_pixel_count": 56,
+      "event_count": 729
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_01_hand_motion/sample_000089.npz",
+      "size_bytes": 4264,
+      "sha256": "88cbebb6d3468b8e9db5d5f28d42c5e20454e843c11d6da16b4d36a05e123ece",
+      "sequence_id": "nt_seq_01_hand_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 89,
+      "active_pixel_count": 58,
+      "event_count": 792
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_01_hand_motion/sample_000090.npz",
+      "size_bytes": 4294,
+      "sha256": "ef0e9bab62992cab4d495beb183ea1dc3830d42f08025336c90e38cbc1f1ea37",
+      "sequence_id": "nt_seq_01_hand_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 90,
+      "active_pixel_count": 74,
+      "event_count": 1042
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_02_white_object_motion/sample_000001.npz",
+      "size_bytes": 4118,
+      "sha256": "41ef1690a5c21bf13fda7b996b420f475a12820c9de0295fab2471fc575fc80f",
+      "sequence_id": "nt_seq_02_white_object_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 1,
+      "active_pixel_count": 0,
+      "event_count": 0
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_02_white_object_motion/sample_000002.npz",
+      "size_bytes": 4119,
+      "sha256": "eb9b3ddb5a03de0f59905f0a48707d94495381baa015d2353c1864a0e81d6acc",
+      "sequence_id": "nt_seq_02_white_object_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 2,
+      "active_pixel_count": 0,
+      "event_count": 0
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_02_white_object_motion/sample_000003.npz",
+      "size_bytes": 4118,
+      "sha256": "d9e9591a5b1d94bc026f0f6eb6d2136e82b295dabc2a11b73424352e3a246f5c",
+      "sequence_id": "nt_seq_02_white_object_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 3,
+      "active_pixel_count": 0,
+      "event_count": 0
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_02_white_object_motion/sample_000004.npz",
+      "size_bytes": 4119,
+      "sha256": "26f26281600452486bc5e81fb705f6e7e0b73e7678abf410b4c57bfe1a64ca4b",
+      "sequence_id": "nt_seq_02_white_object_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 4,
+      "active_pixel_count": 0,
+      "event_count": 0
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_02_white_object_motion/sample_000005.npz",
+      "size_bytes": 4117,
+      "sha256": "fc5d250c01df85ebec1a4f3668080c6a72fcb758933140bdaf4549a2bc74067b",
+      "sequence_id": "nt_seq_02_white_object_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 5,
+      "active_pixel_count": 0,
+      "event_count": 0
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_02_white_object_motion/sample_000006.npz",
+      "size_bytes": 4116,
+      "sha256": "c1425e685e312418b1f58c69309cdedf95c88467a62d645a933d2d020a22e791",
+      "sequence_id": "nt_seq_02_white_object_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 6,
+      "active_pixel_count": 0,
+      "event_count": 0
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_02_white_object_motion/sample_000007.npz",
+      "size_bytes": 4119,
+      "sha256": "b43a5ebe5e4bc4441ecf76deadbbcc409b9b5172a5364f36f242a66d151be461",
+      "sequence_id": "nt_seq_02_white_object_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 7,
+      "active_pixel_count": 0,
+      "event_count": 0
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_02_white_object_motion/sample_000008.npz",
+      "size_bytes": 4117,
+      "sha256": "a5a8c2626b998da570f876a23b66e04e95362479aa76035fd8d377c8ba5c4ab8",
+      "sequence_id": "nt_seq_02_white_object_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 8,
+      "active_pixel_count": 0,
+      "event_count": 0
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_02_white_object_motion/sample_000009.npz",
+      "size_bytes": 4116,
+      "sha256": "6b152b97bbb00fbaced160f81473129536735a112a9e508159165151c94eb7f2",
+      "sequence_id": "nt_seq_02_white_object_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 9,
+      "active_pixel_count": 0,
+      "event_count": 0
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_02_white_object_motion/sample_000010.npz",
+      "size_bytes": 4117,
+      "sha256": "725ecd7a089bf4d487db7759d8180fa5c5d300aa1cdd728867c3bdfe460ee0ac",
+      "sequence_id": "nt_seq_02_white_object_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 10,
+      "active_pixel_count": 0,
+      "event_count": 0
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_02_white_object_motion/sample_000011.npz",
+      "size_bytes": 4125,
+      "sha256": "6e4368df858648aa5ef32134006f5ea2516baeb590574ae0fa4e35616f20b991",
+      "sequence_id": "nt_seq_02_white_object_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 11,
+      "active_pixel_count": 1,
+      "event_count": 11
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_02_white_object_motion/sample_000012.npz",
+      "size_bytes": 4136,
+      "sha256": "33dd9d9a4c0e9f8d8ace7b1f5d2736851efec0a843e1dd787569685c894e13ab",
+      "sequence_id": "nt_seq_02_white_object_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 12,
+      "active_pixel_count": 4,
+      "event_count": 38
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_02_white_object_motion/sample_000013.npz",
+      "size_bytes": 4214,
+      "sha256": "254120045df57336c6e775a29f001d303abe3fb7598b7f716a60aff1f7d76bc9",
+      "sequence_id": "nt_seq_02_white_object_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 13,
+      "active_pixel_count": 40,
+      "event_count": 437
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_02_white_object_motion/sample_000014.npz",
+      "size_bytes": 4279,
+      "sha256": "f60f43ea1f980b2533dd56cd3957e56a1a5be1c75804ea28712153c3906d6346",
+      "sequence_id": "nt_seq_02_white_object_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 14,
+      "active_pixel_count": 70,
+      "event_count": 882
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_02_white_object_motion/sample_000015.npz",
+      "size_bytes": 4344,
+      "sha256": "8799e0a5cfbb115af9d62d37e68282c2bc22fef3ee1fb686d60abeed3f5877be",
+      "sequence_id": "nt_seq_02_white_object_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 15,
+      "active_pixel_count": 114,
+      "event_count": 1703
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_02_white_object_motion/sample_000016.npz",
+      "size_bytes": 4412,
+      "sha256": "18aa698db19d5dfa370117414807860fb7e8eeb7b5824e14edc6500d099ccbd2",
+      "sequence_id": "nt_seq_02_white_object_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 16,
+      "active_pixel_count": 150,
+      "event_count": 2472
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_02_white_object_motion/sample_000017.npz",
+      "size_bytes": 4450,
+      "sha256": "0ee447a1a437d14ced6203f8373760ff6ca9f28026a48d4ba42fb804338d92cb",
+      "sequence_id": "nt_seq_02_white_object_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 17,
+      "active_pixel_count": 179,
+      "event_count": 3023
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_02_white_object_motion/sample_000018.npz",
+      "size_bytes": 4520,
+      "sha256": "cf2f21aace77fd5f548ee4aa479b75088186d679d24354a207a353e78ee57428",
+      "sequence_id": "nt_seq_02_white_object_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 18,
+      "active_pixel_count": 215,
+      "event_count": 4128
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_02_white_object_motion/sample_000019.npz",
+      "size_bytes": 4582,
+      "sha256": "6c057273133de2f5e0b9db0a2c4138d302635ac92d24f311411c2437ef88790f",
+      "sequence_id": "nt_seq_02_white_object_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 19,
+      "active_pixel_count": 267,
+      "event_count": 5492
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_02_white_object_motion/sample_000020.npz",
+      "size_bytes": 4625,
+      "sha256": "da3f0be1be833e617928d317ef7c1cfc7e32eea35257f27a1efa321f52daf28b",
+      "sequence_id": "nt_seq_02_white_object_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 20,
+      "active_pixel_count": 307,
+      "event_count": 7048
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_02_white_object_motion/sample_000021.npz",
+      "size_bytes": 4697,
+      "sha256": "eb3e30f0a4ee825f6170bd704568fa076b4615a150af7e14bc50dd6cfb83535c",
+      "sequence_id": "nt_seq_02_white_object_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 21,
+      "active_pixel_count": 346,
+      "event_count": 8029
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_02_white_object_motion/sample_000022.npz",
+      "size_bytes": 4691,
+      "sha256": "c6daaa900b353336a844bf38f850ad9fb225bfcec52b4d52fc37f42090f75557",
+      "sequence_id": "nt_seq_02_white_object_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 22,
+      "active_pixel_count": 336,
+      "event_count": 7790
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_02_white_object_motion/sample_000023.npz",
+      "size_bytes": 4638,
+      "sha256": "fcd4568de89403f37254b2240feb0a53385de4befcfaeb42dac1504209b8aba6",
+      "sequence_id": "nt_seq_02_white_object_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 23,
+      "active_pixel_count": 304,
+      "event_count": 6917
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_02_white_object_motion/sample_000024.npz",
+      "size_bytes": 4618,
+      "sha256": "0a40e6e064ef83903e6d72372b9334002f949ab271dd7deeedb4823f09dcfab7",
+      "sequence_id": "nt_seq_02_white_object_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 24,
+      "active_pixel_count": 296,
+      "event_count": 6155
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_02_white_object_motion/sample_000025.npz",
+      "size_bytes": 4599,
+      "sha256": "5b5c6681d09f5aaf9bddf82e318208b80d5d68c7f4a22efe5f12f53e703d2fe3",
+      "sequence_id": "nt_seq_02_white_object_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 25,
+      "active_pixel_count": 277,
+      "event_count": 5431
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_02_white_object_motion/sample_000026.npz",
+      "size_bytes": 4540,
+      "sha256": "e61fdf063b3cdab9c815d9e88f403f4a468dc221f7e161a9f53e3277eaeab2a7",
+      "sequence_id": "nt_seq_02_white_object_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 26,
+      "active_pixel_count": 236,
+      "event_count": 4832
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_02_white_object_motion/sample_000027.npz",
+      "size_bytes": 4509,
+      "sha256": "ab6bb40a54043fd623561dd5a3a4056d2becb9303bf1ca2efb0599be8eb6164b",
+      "sequence_id": "nt_seq_02_white_object_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 27,
+      "active_pixel_count": 215,
+      "event_count": 4282
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_02_white_object_motion/sample_000028.npz",
+      "size_bytes": 4520,
+      "sha256": "80d8d33d4f525c23ba656158de1021f58d36580dd4cce5598ddcd0de2ea31321",
+      "sequence_id": "nt_seq_02_white_object_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 28,
+      "active_pixel_count": 221,
+      "event_count": 4177
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_02_white_object_motion/sample_000029.npz",
+      "size_bytes": 4553,
+      "sha256": "08db6d79cc3d5f5e6aa3b8e6a573679202c3522093f5d8b67c83d707e50e9898",
+      "sequence_id": "nt_seq_02_white_object_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 29,
+      "active_pixel_count": 236,
+      "event_count": 4676
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_02_white_object_motion/sample_000030.npz",
+      "size_bytes": 4590,
+      "sha256": "a2cdb02f2002de7e3c98404d16f7ad57a521eea06e881f7515a79ba2ef19747f",
+      "sequence_id": "nt_seq_02_white_object_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 30,
+      "active_pixel_count": 261,
+      "event_count": 5496
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_02_white_object_motion/sample_000031.npz",
+      "size_bytes": 4614,
+      "sha256": "841f63b1643a78d91269b730253a332506d0872e0363bfa94f50ed1065020c7f",
+      "sequence_id": "nt_seq_02_white_object_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 31,
+      "active_pixel_count": 286,
+      "event_count": 5870
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_02_white_object_motion/sample_000032.npz",
+      "size_bytes": 4616,
+      "sha256": "ee72e80a713e9848b7418a1b05927e7a002d2e2d0904d24ab0af3c19b50192bc",
+      "sequence_id": "nt_seq_02_white_object_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 32,
+      "active_pixel_count": 280,
+      "event_count": 5997
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_02_white_object_motion/sample_000033.npz",
+      "size_bytes": 4665,
+      "sha256": "f5f858540d9300a9905a4f8d26a3c65cd9d1c6cb27b466df4d3918f44333f7c7",
+      "sequence_id": "nt_seq_02_white_object_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 33,
+      "active_pixel_count": 316,
+      "event_count": 6688
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_02_white_object_motion/sample_000034.npz",
+      "size_bytes": 4751,
+      "sha256": "c47bfee8a0991138c4a8a5782e27955d5f4b1451bec3051cb6e2ddc337334bfe",
+      "sequence_id": "nt_seq_02_white_object_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 34,
+      "active_pixel_count": 357,
+      "event_count": 7239
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_02_white_object_motion/sample_000035.npz",
+      "size_bytes": 4705,
+      "sha256": "8cb772c0af48536b7ae7b973237715b4c92d1700877b0763e8f2535ab0ab7c40",
+      "sequence_id": "nt_seq_02_white_object_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 35,
+      "active_pixel_count": 333,
+      "event_count": 7010
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_02_white_object_motion/sample_000036.npz",
+      "size_bytes": 4675,
+      "sha256": "45bdf87fc950342e35a0a855973ab3a92ec79d842a356c75eef86c02f035a8d7",
+      "sequence_id": "nt_seq_02_white_object_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 36,
+      "active_pixel_count": 301,
+      "event_count": 6466
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_02_white_object_motion/sample_000037.npz",
+      "size_bytes": 4535,
+      "sha256": "cc8a72e45fe89b4c538f92cd70e7196e82f49d542ef041f80202ef592cff0e3e",
+      "sequence_id": "nt_seq_02_white_object_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 37,
+      "active_pixel_count": 212,
+      "event_count": 4391
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_02_white_object_motion/sample_000038.npz",
+      "size_bytes": 4339,
+      "sha256": "c24641790e0de7bdbad8715b64611861e8416680891c3eb94956b876bd04f3f1",
+      "sequence_id": "nt_seq_02_white_object_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 38,
+      "active_pixel_count": 99,
+      "event_count": 1642
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_02_white_object_motion/sample_000039.npz",
+      "size_bytes": 4171,
+      "sha256": "a071f1b13c6d5c59420ef1117bd798c8e2ac709ed569f098794261d44f598ac5",
+      "sequence_id": "nt_seq_02_white_object_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 39,
+      "active_pixel_count": 16,
+      "event_count": 167
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_02_white_object_motion/sample_000040.npz",
+      "size_bytes": 4487,
+      "sha256": "7f014c4b5f53c9e038fbfc00ca2c1450e613dc6a87c94a98b4c9247f30aa60ff",
+      "sequence_id": "nt_seq_02_white_object_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 40,
+      "active_pixel_count": 179,
+      "event_count": 3225
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_02_white_object_motion/sample_000041.npz",
+      "size_bytes": 4661,
+      "sha256": "2e748a8e85817d998855786c544edac903f9ab3f3fde32a654abba0870d316cb",
+      "sequence_id": "nt_seq_02_white_object_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 41,
+      "active_pixel_count": 305,
+      "event_count": 6331
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_02_white_object_motion/sample_000042.npz",
+      "size_bytes": 4813,
+      "sha256": "aa8d0d311282e6af93d852ca4d35b316fb4e8b966db1a15e67a385aee7b3fdfa",
+      "sequence_id": "nt_seq_02_white_object_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 42,
+      "active_pixel_count": 396,
+      "event_count": 9116
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_02_white_object_motion/sample_000043.npz",
+      "size_bytes": 4907,
+      "sha256": "5abcf5fd270a05d71cfc9e1ca0a461fe16da9d203c34d56e591ea271ea5d2a89",
+      "sequence_id": "nt_seq_02_white_object_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 43,
+      "active_pixel_count": 464,
+      "event_count": 11425
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_02_white_object_motion/sample_000044.npz",
+      "size_bytes": 4961,
+      "sha256": "ab9bbd3c212dffbf46168d4c13d962f1c3f51e54a087599463fe4dd26b662daa",
+      "sequence_id": "nt_seq_02_white_object_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 44,
+      "active_pixel_count": 498,
+      "event_count": 13819
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_02_white_object_motion/sample_000045.npz",
+      "size_bytes": 5047,
+      "sha256": "3eef8a95e2c559236a862d7824f3a4e10bcd7487312e142a8d0ac4b0a8d05f90",
+      "sequence_id": "nt_seq_02_white_object_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 45,
+      "active_pixel_count": 556,
+      "event_count": 16253
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_02_white_object_motion/sample_000046.npz",
+      "size_bytes": 5086,
+      "sha256": "d31c3db25e87052db00d779d48c2120047c66e4cf68390e66a48675d0ee92bb2",
+      "sequence_id": "nt_seq_02_white_object_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 46,
+      "active_pixel_count": 592,
+      "event_count": 18113
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_02_white_object_motion/sample_000047.npz",
+      "size_bytes": 5118,
+      "sha256": "f299d73e01d97f8137900c28e2497e546d510f4ba68e4dee75d4e5ad677bbc7c",
+      "sequence_id": "nt_seq_02_white_object_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 47,
+      "active_pixel_count": 619,
+      "event_count": 19480
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_02_white_object_motion/sample_000048.npz",
+      "size_bytes": 5127,
+      "sha256": "7aa28aa223e97c866a9e7eae2cf0c99e9c770e6d60a4a82488ffc998a96d0655",
+      "sequence_id": "nt_seq_02_white_object_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 48,
+      "active_pixel_count": 628,
+      "event_count": 20318
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_02_white_object_motion/sample_000049.npz",
+      "size_bytes": 5158,
+      "sha256": "8bb19e87e833162353f220a212aacd2c2195dbec1f4bbb182de93f3643e960e9",
+      "sequence_id": "nt_seq_02_white_object_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 49,
+      "active_pixel_count": 667,
+      "event_count": 21024
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_02_white_object_motion/sample_000050.npz",
+      "size_bytes": 5164,
+      "sha256": "c76b97b4496c0211c46cbba5c9916cd3ddc919719c65f5b25f7dabcac8495c63",
+      "sequence_id": "nt_seq_02_white_object_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 50,
+      "active_pixel_count": 666,
+      "event_count": 21102
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_02_white_object_motion/sample_000051.npz",
+      "size_bytes": 5162,
+      "sha256": "35685ae2bac3e0aa5ba9e89b6461895362e3c26022eda41baab255fdc6fc26d5",
+      "sequence_id": "nt_seq_02_white_object_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 51,
+      "active_pixel_count": 666,
+      "event_count": 20938
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_02_white_object_motion/sample_000052.npz",
+      "size_bytes": 5216,
+      "sha256": "d2e64b5871df3687b6d12f3ccef6e4f36083deb28e47fb5eabcac105347e1a56",
+      "sequence_id": "nt_seq_02_white_object_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 52,
+      "active_pixel_count": 703,
+      "event_count": 21285
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_02_white_object_motion/sample_000053.npz",
+      "size_bytes": 5176,
+      "sha256": "05b2921309e0b5ec30931df586731abb475478042ebf08493b66bdbd31afbf44",
+      "sequence_id": "nt_seq_02_white_object_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 53,
+      "active_pixel_count": 663,
+      "event_count": 20434
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_02_white_object_motion/sample_000054.npz",
+      "size_bytes": 5176,
+      "sha256": "117186c592a88d2c63acfec48705bc0c924518bdbdddb7d5c1c9924b3df0013c",
+      "sequence_id": "nt_seq_02_white_object_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 54,
+      "active_pixel_count": 657,
+      "event_count": 19637
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_02_white_object_motion/sample_000055.npz",
+      "size_bytes": 5122,
+      "sha256": "6f1c8a282b554fd75d1e631050b0966ce977a0b2f58df9fa438cd9f365edece5",
+      "sequence_id": "nt_seq_02_white_object_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 55,
+      "active_pixel_count": 635,
+      "event_count": 18113
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_02_white_object_motion/sample_000056.npz",
+      "size_bytes": 5035,
+      "sha256": "6bb0a92a2cdc2c9a10776d51d7b268a04330af532553a970f4ed0e2633adaf6b",
+      "sequence_id": "nt_seq_02_white_object_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 56,
+      "active_pixel_count": 570,
+      "event_count": 15298
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_02_white_object_motion/sample_000057.npz",
+      "size_bytes": 4929,
+      "sha256": "9edcc281da01b800855331a3dd33f896a7ab74d59b80cec991e79d34e385eaf4",
+      "sequence_id": "nt_seq_02_white_object_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 57,
+      "active_pixel_count": 491,
+      "event_count": 11436
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_02_white_object_motion/sample_000058.npz",
+      "size_bytes": 4674,
+      "sha256": "1526404bdbea7fbcbd678a1b060ed3fe4b2045a4012bffbda12e03d38869babc",
+      "sequence_id": "nt_seq_02_white_object_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 58,
+      "active_pixel_count": 320,
+      "event_count": 5749
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_02_white_object_motion/sample_000059.npz",
+      "size_bytes": 4159,
+      "sha256": "d8c05a2ec22e766d38b3ec15442d2bf54665755e8a6d27b1610dc218c31f8641",
+      "sequence_id": "nt_seq_02_white_object_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 59,
+      "active_pixel_count": 12,
+      "event_count": 124
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_02_white_object_motion/sample_000060.npz",
+      "size_bytes": 4598,
+      "sha256": "b5d98ac47a61cc02b0af5a2b952b1755188bd1597a290bf56a6744a02bbd9fb6",
+      "sequence_id": "nt_seq_02_white_object_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 60,
+      "active_pixel_count": 267,
+      "event_count": 4342
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_02_white_object_motion/sample_000061.npz",
+      "size_bytes": 4896,
+      "sha256": "211a183febb7f055a9a6096e818ce55c000c386fa416b07d9c421c17650ee8fb",
+      "sequence_id": "nt_seq_02_white_object_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 61,
+      "active_pixel_count": 468,
+      "event_count": 10004
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_02_white_object_motion/sample_000062.npz",
+      "size_bytes": 4945,
+      "sha256": "2481b9fb3ac5b71d3171ebb93864bc3b04da0ed508f77ff2803e004870a88bc7",
+      "sequence_id": "nt_seq_02_white_object_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 62,
+      "active_pixel_count": 502,
+      "event_count": 11900
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_02_white_object_motion/sample_000063.npz",
+      "size_bytes": 4944,
+      "sha256": "f6059e18d8c1ec63cfc955396f5b82a4c7bb4ee37419b0541179cf858a5c8e71",
+      "sequence_id": "nt_seq_02_white_object_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 63,
+      "active_pixel_count": 506,
+      "event_count": 11587
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_02_white_object_motion/sample_000064.npz",
+      "size_bytes": 4896,
+      "sha256": "c12dd742b7543f0c2d2639c3df77f31deff9cb9efcab851db901bf00ba86bf8e",
+      "sequence_id": "nt_seq_02_white_object_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 64,
+      "active_pixel_count": 452,
+      "event_count": 10217
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_02_white_object_motion/sample_000065.npz",
+      "size_bytes": 4867,
+      "sha256": "a9e8543c2b38d7510fd842a96dc1bec41eb507c4b06f2973d1940b97afae7fd1",
+      "sequence_id": "nt_seq_02_white_object_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 65,
+      "active_pixel_count": 447,
+      "event_count": 9610
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_02_white_object_motion/sample_000066.npz",
+      "size_bytes": 4917,
+      "sha256": "674864af62ece83306f5ac8427ad3c604da961fc4237a259346a420887c85ba8",
+      "sequence_id": "nt_seq_02_white_object_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 66,
+      "active_pixel_count": 479,
+      "event_count": 11050
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_02_white_object_motion/sample_000067.npz",
+      "size_bytes": 4965,
+      "sha256": "e2d2faacd072a6b61f418e7572ff8983dcab84cac92d0a279665313c09b8c4b6",
+      "sequence_id": "nt_seq_02_white_object_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 67,
+      "active_pixel_count": 523,
+      "event_count": 12533
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_02_white_object_motion/sample_000068.npz",
+      "size_bytes": 4980,
+      "sha256": "9e32e766eaecf0fb592395b5d78d64c2360892103ed441c7a3889a7d971056e7",
+      "sequence_id": "nt_seq_02_white_object_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 68,
+      "active_pixel_count": 532,
+      "event_count": 13242
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_02_white_object_motion/sample_000069.npz",
+      "size_bytes": 5005,
+      "sha256": "19d5aba82633676cbdbcac2c8087d9bbc7d12b34aed1414d610bb1b3f4f6d072",
+      "sequence_id": "nt_seq_02_white_object_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 69,
+      "active_pixel_count": 547,
+      "event_count": 13825
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_02_white_object_motion/sample_000070.npz",
+      "size_bytes": 5010,
+      "sha256": "809d1e5b8cd39d026414f657dbba4cb25c057533a0b97298b3368edbfad0da4b",
+      "sequence_id": "nt_seq_02_white_object_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 70,
+      "active_pixel_count": 547,
+      "event_count": 13704
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_02_white_object_motion/sample_000071.npz",
+      "size_bytes": 4975,
+      "sha256": "4db6af5ad48eec323d59347dfd6b692a75c39c8b444e323526d8fa4bb00d31d5",
+      "sequence_id": "nt_seq_02_white_object_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 71,
+      "active_pixel_count": 522,
+      "event_count": 12623
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_02_white_object_motion/sample_000072.npz",
+      "size_bytes": 4897,
+      "sha256": "0a9fc481ae9ee7d8d94b0c33e7b7c999a673eeef63de976bbd8a2b3d2cedfde0",
+      "sequence_id": "nt_seq_02_white_object_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 72,
+      "active_pixel_count": 468,
+      "event_count": 10639
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_02_white_object_motion/sample_000073.npz",
+      "size_bytes": 4853,
+      "sha256": "ac973783ed5edf0d8a5f8ed31bf62da83f29b89fd9c7802db387fbd23428bcfc",
+      "sequence_id": "nt_seq_02_white_object_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 73,
+      "active_pixel_count": 426,
+      "event_count": 9542
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_02_white_object_motion/sample_000074.npz",
+      "size_bytes": 4850,
+      "sha256": "94e7e9d008e024e9aa66d57cd58e26cab2a55dd485c9adf678c8564e301e0c3c",
+      "sequence_id": "nt_seq_02_white_object_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 74,
+      "active_pixel_count": 439,
+      "event_count": 9468
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_02_white_object_motion/sample_000075.npz",
+      "size_bytes": 4765,
+      "sha256": "3588f0eca12d76d47b4ef6420c2bc0571b152e8fbca58375359afba8c6301265",
+      "sequence_id": "nt_seq_02_white_object_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 75,
+      "active_pixel_count": 377,
+      "event_count": 8020
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_02_white_object_motion/sample_000076.npz",
+      "size_bytes": 4521,
+      "sha256": "2c8633f47f3400fdcb04a6e4183011639ab3a2f1894d0ee122ddf5c8d1061336",
+      "sequence_id": "nt_seq_02_white_object_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 76,
+      "active_pixel_count": 229,
+      "event_count": 4207
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_02_white_object_motion/sample_000077.npz",
+      "size_bytes": 4124,
+      "sha256": "225acbeaaacb7d394f4d5aa3936c14c91ca777ad87a1ce90a71645822bf57959",
+      "sequence_id": "nt_seq_02_white_object_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 77,
+      "active_pixel_count": 1,
+      "event_count": 9
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_02_white_object_motion/sample_000078.npz",
+      "size_bytes": 4572,
+      "sha256": "329d295551a9e7522104ed098a194da35be1fcc9785f85ef7ad62693a523fdd4",
+      "sequence_id": "nt_seq_02_white_object_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 78,
+      "active_pixel_count": 262,
+      "event_count": 4783
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_02_white_object_motion/sample_000079.npz",
+      "size_bytes": 4876,
+      "sha256": "9637f3a0c0ae75712126f62762100f794db134fba188f3789a82d4040c502c07",
+      "sequence_id": "nt_seq_02_white_object_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 79,
+      "active_pixel_count": 491,
+      "event_count": 11111
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_02_white_object_motion/sample_000080.npz",
+      "size_bytes": 5013,
+      "sha256": "4b50f1ba2730d2510adfd10d91c1dc45aaddd831c75d96b58a508d13d2b5e32b",
+      "sequence_id": "nt_seq_02_white_object_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 80,
+      "active_pixel_count": 562,
+      "event_count": 14134
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_02_white_object_motion/sample_000081.npz",
+      "size_bytes": 5090,
+      "sha256": "f2f3a0d16e3f85ed6db43b8a1b20f52146277af9f652b6ba3febcdbb464261db",
+      "sequence_id": "nt_seq_02_white_object_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 81,
+      "active_pixel_count": 606,
+      "event_count": 15919
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_02_white_object_motion/sample_000082.npz",
+      "size_bytes": 5109,
+      "sha256": "3f8afe251a55d934e18b700654acb204724c6dc69f3f79fd348eb7490ce66195",
+      "sequence_id": "nt_seq_02_white_object_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 82,
+      "active_pixel_count": 618,
+      "event_count": 16423
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_02_white_object_motion/sample_000083.npz",
+      "size_bytes": 5092,
+      "sha256": "090ecced1a63a51ada349bda03b44b2636f332532867f9ad9c70b1c184ea9e31",
+      "sequence_id": "nt_seq_02_white_object_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 83,
+      "active_pixel_count": 609,
+      "event_count": 16000
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_02_white_object_motion/sample_000084.npz",
+      "size_bytes": 5062,
+      "sha256": "1facd86e9eac177eac81c56599afbd0a9be558521cc261bb8842f2dfec629229",
+      "sequence_id": "nt_seq_02_white_object_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 84,
+      "active_pixel_count": 583,
+      "event_count": 15092
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_02_white_object_motion/sample_000085.npz",
+      "size_bytes": 5053,
+      "sha256": "31f50084bab30144246798e4133a8618e016752a36c38336b5963cbe65789aeb",
+      "sequence_id": "nt_seq_02_white_object_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 85,
+      "active_pixel_count": 575,
+      "event_count": 14394
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_02_white_object_motion/sample_000086.npz",
+      "size_bytes": 5090,
+      "sha256": "9947e33b19825e48d2379ad5cd944b25cdae3f3a39ff09651156170e4dbeb3ae",
+      "sequence_id": "nt_seq_02_white_object_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 86,
+      "active_pixel_count": 597,
+      "event_count": 14907
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_02_white_object_motion/sample_000087.npz",
+      "size_bytes": 5084,
+      "sha256": "a94b8bd2dba87ebcfbd94fc6fcbb7040241248bb563f8c620bb8e3bb08af3c9c",
+      "sequence_id": "nt_seq_02_white_object_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 87,
+      "active_pixel_count": 590,
+      "event_count": 15047
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_02_white_object_motion/sample_000088.npz",
+      "size_bytes": 5063,
+      "sha256": "5f645e041460cb841411b8b299773d234c64215ef9844f042bb11b72b4e53e10",
+      "sequence_id": "nt_seq_02_white_object_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 88,
+      "active_pixel_count": 589,
+      "event_count": 14753
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_02_white_object_motion/sample_000089.npz",
+      "size_bytes": 5040,
+      "sha256": "58c7b7914c93ad84cd19c74d7f1b0b683a1bb2096d662593281f7ea7be9032fb",
+      "sequence_id": "nt_seq_02_white_object_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 89,
+      "active_pixel_count": 570,
+      "event_count": 14047
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_02_white_object_motion/sample_000090.npz",
+      "size_bytes": 5023,
+      "sha256": "829e119efec4eeb0f620dce27ef7b4d3885ee1eeb9d3d281ad69b177c2f5e54f",
+      "sequence_id": "nt_seq_02_white_object_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 90,
+      "active_pixel_count": 557,
+      "event_count": 13340
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_03_shadow_background_motion/sample_000001.npz",
+      "size_bytes": 4137,
+      "sha256": "6f23e017ac94318182aa809daec3f10b5ff8fc5aa720fda2cd4d8a925eef848e",
+      "sequence_id": "nt_seq_03_shadow_background_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 1,
+      "active_pixel_count": 0,
+      "event_count": 0
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_03_shadow_background_motion/sample_000002.npz",
+      "size_bytes": 4202,
+      "sha256": "1605a79d59081782cd1c7550f93fd0601d0d5c6e642ce72c9fa8493e434583ae",
+      "sequence_id": "nt_seq_03_shadow_background_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 2,
+      "active_pixel_count": 21,
+      "event_count": 224
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_03_shadow_background_motion/sample_000003.npz",
+      "size_bytes": 4220,
+      "sha256": "9b0daf9ce24171fce0bd5b32357270ab6dd698a783a7e8997f29adf11e99bb50",
+      "sequence_id": "nt_seq_03_shadow_background_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 3,
+      "active_pixel_count": 28,
+      "event_count": 300
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_03_shadow_background_motion/sample_000004.npz",
+      "size_bytes": 4139,
+      "sha256": "b73a187d683adc0914b6922f5cef57cf9b081a607aa982a80e854ce4e87cce61",
+      "sequence_id": "nt_seq_03_shadow_background_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 4,
+      "active_pixel_count": 0,
+      "event_count": 0
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_03_shadow_background_motion/sample_000005.npz",
+      "size_bytes": 4138,
+      "sha256": "30e25544e653cd4d91a8ed5201bfffd45c844ef6c96bfe69a9d9b7fc4ccca631",
+      "sequence_id": "nt_seq_03_shadow_background_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 5,
+      "active_pixel_count": 0,
+      "event_count": 0
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_03_shadow_background_motion/sample_000006.npz",
+      "size_bytes": 4139,
+      "sha256": "d8754dee87945fa91616f37249c3088da38acff4826e2590500f0cdc77cc7f39",
+      "sequence_id": "nt_seq_03_shadow_background_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 6,
+      "active_pixel_count": 0,
+      "event_count": 0
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_03_shadow_background_motion/sample_000007.npz",
+      "size_bytes": 4210,
+      "sha256": "f1b43e2f6d9bac57fbe59aea24feb921ca9868c575347a801bd755abc5708581",
+      "sequence_id": "nt_seq_03_shadow_background_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 7,
+      "active_pixel_count": 30,
+      "event_count": 309
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_03_shadow_background_motion/sample_000008.npz",
+      "size_bytes": 4243,
+      "sha256": "f64b644c9d6ed523d186d6c569c73961ad0cce4e0ef0f2af3561c4536ddc6be2",
+      "sequence_id": "nt_seq_03_shadow_background_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 8,
+      "active_pixel_count": 42,
+      "event_count": 483
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_03_shadow_background_motion/sample_000009.npz",
+      "size_bytes": 4141,
+      "sha256": "c0151ace0a8374aba3039adef761682c1a6c8afad93fd03084cb4ba78fc45915",
+      "sequence_id": "nt_seq_03_shadow_background_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 9,
+      "active_pixel_count": 0,
+      "event_count": 0
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_03_shadow_background_motion/sample_000010.npz",
+      "size_bytes": 4139,
+      "sha256": "ae00ca48d14f59f2f5fba7f17e15003c474f1de1a338f0587892fa38b0a47b3a",
+      "sequence_id": "nt_seq_03_shadow_background_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 10,
+      "active_pixel_count": 0,
+      "event_count": 0
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_03_shadow_background_motion/sample_000011.npz",
+      "size_bytes": 4139,
+      "sha256": "629b391400c75cd6d7545a98513fdc5caa5f601ad0fe01a3319933c4b8cebd4a",
+      "sequence_id": "nt_seq_03_shadow_background_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 11,
+      "active_pixel_count": 0,
+      "event_count": 0
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_03_shadow_background_motion/sample_000012.npz",
+      "size_bytes": 4142,
+      "sha256": "6cfaa95157f7d076454d947db90b2cd9de827307e01c136b3714aafab665b9af",
+      "sequence_id": "nt_seq_03_shadow_background_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 12,
+      "active_pixel_count": 0,
+      "event_count": 0
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_03_shadow_background_motion/sample_000013.npz",
+      "size_bytes": 4140,
+      "sha256": "a0231b5425dc04e02269f18543d003bd12c434bdba7a0e62bd1b4d38e6c6fe8c",
+      "sequence_id": "nt_seq_03_shadow_background_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 13,
+      "active_pixel_count": 0,
+      "event_count": 0
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_03_shadow_background_motion/sample_000014.npz",
+      "size_bytes": 4154,
+      "sha256": "b34a1b74fd775b7349a25f4b288a39f21297271e518389d895460cc9d0f1201e",
+      "sequence_id": "nt_seq_03_shadow_background_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 14,
+      "active_pixel_count": 2,
+      "event_count": 19
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_03_shadow_background_motion/sample_000015.npz",
+      "size_bytes": 4142,
+      "sha256": "bf7bba6e9bd7393535c6bdee5e5f0c14ec3098f2a0ccfe8fae4ad53d397c3c76",
+      "sequence_id": "nt_seq_03_shadow_background_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 15,
+      "active_pixel_count": 0,
+      "event_count": 0
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_03_shadow_background_motion/sample_000016.npz",
+      "size_bytes": 4289,
+      "sha256": "cac8279182dc43cdd4cb29b74b9c2172bff339cb004e70dbe810a3e7498dbbb2",
+      "sequence_id": "nt_seq_03_shadow_background_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 16,
+      "active_pixel_count": 62,
+      "event_count": 797
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_03_shadow_background_motion/sample_000017.npz",
+      "size_bytes": 4295,
+      "sha256": "abb74ad3bd8bf44cb7266662f8678332a2e1066ac03770eabf119ebbbd9a49e9",
+      "sequence_id": "nt_seq_03_shadow_background_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 17,
+      "active_pixel_count": 70,
+      "event_count": 894
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_03_shadow_background_motion/sample_000018.npz",
+      "size_bytes": 4224,
+      "sha256": "a735947335d8bcaec9633e0741655d9fb2562dcee5afc137de2e8e2949a8f010",
+      "sequence_id": "nt_seq_03_shadow_background_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 18,
+      "active_pixel_count": 36,
+      "event_count": 388
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_03_shadow_background_motion/sample_000019.npz",
+      "size_bytes": 4153,
+      "sha256": "b29b8ad89bcb754966b00d4c124f6d31e5a7c27a57c1230685412d51c304361d",
+      "sequence_id": "nt_seq_03_shadow_background_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 19,
+      "active_pixel_count": 1,
+      "event_count": 9
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_03_shadow_background_motion/sample_000020.npz",
+      "size_bytes": 4257,
+      "sha256": "ab6c9584d0e893b774f7f93644014487e9d9117d7fa87997fae7259c81e9dfa3",
+      "sequence_id": "nt_seq_03_shadow_background_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 20,
+      "active_pixel_count": 43,
+      "event_count": 517
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_03_shadow_background_motion/sample_000021.npz",
+      "size_bytes": 4345,
+      "sha256": "88cafb0cd23020ce3ce1f2cdccae4b90a199cd693f52fe7c2f24447f3d9d40fb",
+      "sequence_id": "nt_seq_03_shadow_background_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 21,
+      "active_pixel_count": 88,
+      "event_count": 1192
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_03_shadow_background_motion/sample_000022.npz",
+      "size_bytes": 4395,
+      "sha256": "7e77b7c651323b98ec82b745a476f9f962158de956ce80d9f9b1c2d1d7c5605a",
+      "sequence_id": "nt_seq_03_shadow_background_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 22,
+      "active_pixel_count": 130,
+      "event_count": 1811
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_03_shadow_background_motion/sample_000023.npz",
+      "size_bytes": 4365,
+      "sha256": "2dbb587422b89d4a67663ecfb0863708a7dac4b5b6a59a7dad8c7638f7cdbbd7",
+      "sequence_id": "nt_seq_03_shadow_background_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 23,
+      "active_pixel_count": 96,
+      "event_count": 1395
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_03_shadow_background_motion/sample_000024.npz",
+      "size_bytes": 4389,
+      "sha256": "e277955b880aee454105966a8c778194e5424b2465c85d22c730476e5d530c98",
+      "sequence_id": "nt_seq_03_shadow_background_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 24,
+      "active_pixel_count": 139,
+      "event_count": 2053
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_03_shadow_background_motion/sample_000025.npz",
+      "size_bytes": 4762,
+      "sha256": "8fb8921c704ca01c50c12b8f1d706e9f217d180aad2ead38ddda916acacef270",
+      "sequence_id": "nt_seq_03_shadow_background_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 25,
+      "active_pixel_count": 368,
+      "event_count": 8207
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_03_shadow_background_motion/sample_000026.npz",
+      "size_bytes": 4732,
+      "sha256": "83126721c5b9ef5641060096157d51bf4d826ab54d10dd362efa64b6ca09c34e",
+      "sequence_id": "nt_seq_03_shadow_background_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 26,
+      "active_pixel_count": 325,
+      "event_count": 8566
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_03_shadow_background_motion/sample_000027.npz",
+      "size_bytes": 4625,
+      "sha256": "d742620df4eb1c992655d2932f60652bd9d4f87c2e1789b3f191789a3bd3240a",
+      "sequence_id": "nt_seq_03_shadow_background_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 27,
+      "active_pixel_count": 256,
+      "event_count": 6569
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_03_shadow_background_motion/sample_000028.npz",
+      "size_bytes": 4646,
+      "sha256": "2137ec3559a7ea962e0d2a0d32889451ccaf96c15ccfe3a36149106a42992aaf",
+      "sequence_id": "nt_seq_03_shadow_background_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 28,
+      "active_pixel_count": 271,
+      "event_count": 5145
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_03_shadow_background_motion/sample_000029.npz",
+      "size_bytes": 4641,
+      "sha256": "4a9d19e009bda77ef49fa731e02dff292b62fc39de7f61d13b5d4efe28ca6c35",
+      "sequence_id": "nt_seq_03_shadow_background_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 29,
+      "active_pixel_count": 283,
+      "event_count": 5481
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_03_shadow_background_motion/sample_000030.npz",
+      "size_bytes": 4752,
+      "sha256": "1c4770f65dead9e794d24e57fe1b027c05cdddf03c0e08f8398c1fa19abc7bb4",
+      "sequence_id": "nt_seq_03_shadow_background_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 30,
+      "active_pixel_count": 333,
+      "event_count": 7412
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_03_shadow_background_motion/sample_000031.npz",
+      "size_bytes": 4640,
+      "sha256": "9040ea0e298a3fd1cad17b875599d1323ae7d4617570ae3a22263a1a52ec8eaf",
+      "sequence_id": "nt_seq_03_shadow_background_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 31,
+      "active_pixel_count": 247,
+      "event_count": 4071
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_03_shadow_background_motion/sample_000032.npz",
+      "size_bytes": 4779,
+      "sha256": "6b63120085b854f94fc6c8dbe49b105d2b47c16a1b138af255c81b2c3dbdad9e",
+      "sequence_id": "nt_seq_03_shadow_background_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 32,
+      "active_pixel_count": 357,
+      "event_count": 6452
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_03_shadow_background_motion/sample_000033.npz",
+      "size_bytes": 4866,
+      "sha256": "b1b78f0e3f1f2d55085c65e9fb76ec403de01c829689f45f8899fcaff8657d9b",
+      "sequence_id": "nt_seq_03_shadow_background_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 33,
+      "active_pixel_count": 412,
+      "event_count": 7724
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_03_shadow_background_motion/sample_000034.npz",
+      "size_bytes": 4834,
+      "sha256": "7d2934f68ed01861d614a2c4059c10b7d3672dcca36aa89eac9dc4a7e0963e15",
+      "sequence_id": "nt_seq_03_shadow_background_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 34,
+      "active_pixel_count": 394,
+      "event_count": 7387
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_03_shadow_background_motion/sample_000035.npz",
+      "size_bytes": 4790,
+      "sha256": "1a383b919c236ecb001b83eef54790effa3e265e82c3920da96ddf2bb31cf60e",
+      "sequence_id": "nt_seq_03_shadow_background_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 35,
+      "active_pixel_count": 340,
+      "event_count": 7056
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_03_shadow_background_motion/sample_000036.npz",
+      "size_bytes": 4790,
+      "sha256": "7a97040a306f3e73c4d91488692d60619b667cdabf1e34b977c666deb11459a2",
+      "sequence_id": "nt_seq_03_shadow_background_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 36,
+      "active_pixel_count": 351,
+      "event_count": 6824
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_03_shadow_background_motion/sample_000037.npz",
+      "size_bytes": 4647,
+      "sha256": "3879cfa1f2d65a51124fd0e5b6105b5f4d09428d749731109f5202307614ac49",
+      "sequence_id": "nt_seq_03_shadow_background_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 37,
+      "active_pixel_count": 255,
+      "event_count": 4259
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_03_shadow_background_motion/sample_000038.npz",
+      "size_bytes": 4506,
+      "sha256": "6d71436493d9907c1ce23feecaac0f41768d166ade9cc6bb31903ce390047334",
+      "sequence_id": "nt_seq_03_shadow_background_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 38,
+      "active_pixel_count": 173,
+      "event_count": 2568
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_03_shadow_background_motion/sample_000039.npz",
+      "size_bytes": 4574,
+      "sha256": "5714f67df72ce2bd7dfb8c81f09cd77e5fd75e92dfa09166c9d3105809517e57",
+      "sequence_id": "nt_seq_03_shadow_background_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 39,
+      "active_pixel_count": 214,
+      "event_count": 3945
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_03_shadow_background_motion/sample_000040.npz",
+      "size_bytes": 4506,
+      "sha256": "905cb0f1d5e3880e30dd14db1f3a608ad7cee93b9201396287bc9b6c330d7d51",
+      "sequence_id": "nt_seq_03_shadow_background_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 40,
+      "active_pixel_count": 175,
+      "event_count": 4107
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_03_shadow_background_motion/sample_000041.npz",
+      "size_bytes": 4615,
+      "sha256": "3ec366b93950c0a2d5db282671ed2f15e4ebda666243a736f82c8961a419dfff",
+      "sequence_id": "nt_seq_03_shadow_background_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 41,
+      "active_pixel_count": 231,
+      "event_count": 4706
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_03_shadow_background_motion/sample_000042.npz",
+      "size_bytes": 4659,
+      "sha256": "d14d628f16820eb7c069cdf0ddaceb22eba34e0c66206662a78a04d5c04544e0",
+      "sequence_id": "nt_seq_03_shadow_background_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 42,
+      "active_pixel_count": 274,
+      "event_count": 4564
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_03_shadow_background_motion/sample_000043.npz",
+      "size_bytes": 4543,
+      "sha256": "9a1e67fc834eb758c1e47d01d711aa96c524d7cf93b7de08b56bbaa66f3701b5",
+      "sequence_id": "nt_seq_03_shadow_background_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 43,
+      "active_pixel_count": 201,
+      "event_count": 2946
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_03_shadow_background_motion/sample_000044.npz",
+      "size_bytes": 4427,
+      "sha256": "079d9ceacca090b0295905f7f8a8e073fc87c68367d95d694c0c1de3556a0fa1",
+      "sequence_id": "nt_seq_03_shadow_background_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 44,
+      "active_pixel_count": 129,
+      "event_count": 1740
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_03_shadow_background_motion/sample_000045.npz",
+      "size_bytes": 4389,
+      "sha256": "f0dc714423fee647218915339c603ac04647476b286ddf89b48f31f802d249ca",
+      "sequence_id": "nt_seq_03_shadow_background_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 45,
+      "active_pixel_count": 106,
+      "event_count": 1461
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_03_shadow_background_motion/sample_000046.npz",
+      "size_bytes": 4347,
+      "sha256": "8d41f173288f7a4c0cce04d03965a941e9744732509b5073ef6cff5f0849f87a",
+      "sequence_id": "nt_seq_03_shadow_background_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 46,
+      "active_pixel_count": 88,
+      "event_count": 1310
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_03_shadow_background_motion/sample_000047.npz",
+      "size_bytes": 4348,
+      "sha256": "8f52bc835c60b60c14f03139609d8b376eebf0ee8fca73464d3854438f09802a",
+      "sequence_id": "nt_seq_03_shadow_background_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 47,
+      "active_pixel_count": 93,
+      "event_count": 1207
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_03_shadow_background_motion/sample_000048.npz",
+      "size_bytes": 4535,
+      "sha256": "d742cee92a90aa62f8baef924c249bed8e87c18aa80d887c394b50124fd8e711",
+      "sequence_id": "nt_seq_03_shadow_background_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 48,
+      "active_pixel_count": 181,
+      "event_count": 3417
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_03_shadow_background_motion/sample_000049.npz",
+      "size_bytes": 4720,
+      "sha256": "828055a0874432e18e08fdc11dceb825a1b3a61a230011393173aa7de96ef8a6",
+      "sequence_id": "nt_seq_03_shadow_background_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 49,
+      "active_pixel_count": 300,
+      "event_count": 6300
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_03_shadow_background_motion/sample_000050.npz",
+      "size_bytes": 4759,
+      "sha256": "9b6047666ceb7e999568cb2350a824798b8ad97a34bf0dc674d5bd3cf426a07a",
+      "sequence_id": "nt_seq_03_shadow_background_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 50,
+      "active_pixel_count": 326,
+      "event_count": 7197
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_03_shadow_background_motion/sample_000051.npz",
+      "size_bytes": 4779,
+      "sha256": "1ba106f9f86e5e4853ab8ba34f051aa895e5b6d65ab4dbca8dac0d802546569c",
+      "sequence_id": "nt_seq_03_shadow_background_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 51,
+      "active_pixel_count": 359,
+      "event_count": 7638
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_03_shadow_background_motion/sample_000052.npz",
+      "size_bytes": 4866,
+      "sha256": "61391461c1a43e41d3d79e423e745430100f72832b047ad49ebaa1baeca902eb",
+      "sequence_id": "nt_seq_03_shadow_background_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 52,
+      "active_pixel_count": 425,
+      "event_count": 9111
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_03_shadow_background_motion/sample_000053.npz",
+      "size_bytes": 4834,
+      "sha256": "37fb781bc3a356da4bb50cd2440ebf452b8774ba7f2e4abb5df2b92c820461ff",
+      "sequence_id": "nt_seq_03_shadow_background_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 53,
+      "active_pixel_count": 407,
+      "event_count": 8788
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_03_shadow_background_motion/sample_000054.npz",
+      "size_bytes": 4648,
+      "sha256": "8fb454afca8194c7a341541ad07628ecbcefbf2c5c1a204796694029d791f359",
+      "sequence_id": "nt_seq_03_shadow_background_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 54,
+      "active_pixel_count": 277,
+      "event_count": 5163
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_03_shadow_background_motion/sample_000055.npz",
+      "size_bytes": 4301,
+      "sha256": "75fde9a2ad5f225c90884a247c1b7e01c6b80a6e1a01a1f58927fdd18fc36a67",
+      "sequence_id": "nt_seq_03_shadow_background_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 55,
+      "active_pixel_count": 62,
+      "event_count": 1064
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_03_shadow_background_motion/sample_000056.npz",
+      "size_bytes": 4650,
+      "sha256": "1cab8953be11ade2b807d907dc2d55eac1c47841b5ce2e723d81fc4477152d48",
+      "sequence_id": "nt_seq_03_shadow_background_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 56,
+      "active_pixel_count": 283,
+      "event_count": 5075
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_03_shadow_background_motion/sample_000057.npz",
+      "size_bytes": 4915,
+      "sha256": "e12f9a575ab7531100cafa554679958a376abe60707e2b0f1bef43dcf88c956a",
+      "sequence_id": "nt_seq_03_shadow_background_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 57,
+      "active_pixel_count": 500,
+      "event_count": 11228
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_03_shadow_background_motion/sample_000058.npz",
+      "size_bytes": 4985,
+      "sha256": "580f6f35bc7bbd2c73eb405c416eb36501cd40e70a8a3ae6fe936b4bd589f997",
+      "sequence_id": "nt_seq_03_shadow_background_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 58,
+      "active_pixel_count": 573,
+      "event_count": 13674
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_03_shadow_background_motion/sample_000059.npz",
+      "size_bytes": 4966,
+      "sha256": "096ef5c413c31fa66b3de55c31155d7a6934a1ceb54b9ec2f4a3e851ed526fee",
+      "sequence_id": "nt_seq_03_shadow_background_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 59,
+      "active_pixel_count": 562,
+      "event_count": 13161
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_03_shadow_background_motion/sample_000060.npz",
+      "size_bytes": 4832,
+      "sha256": "671abd90f2e602c4bf877289c3aebb087d5426a7fc01258367488da4214ed32b",
+      "sequence_id": "nt_seq_03_shadow_background_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 60,
+      "active_pixel_count": 446,
+      "event_count": 9681
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_03_shadow_background_motion/sample_000061.npz",
+      "size_bytes": 4670,
+      "sha256": "6fd897718c2bfb1a11679bfc66a4f88ea521d0b9ab8664a518b74daf339907a6",
+      "sequence_id": "nt_seq_03_shadow_background_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 61,
+      "active_pixel_count": 309,
+      "event_count": 6062
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_03_shadow_background_motion/sample_000062.npz",
+      "size_bytes": 4474,
+      "sha256": "9fd202cd33b2311ed2f32f9e971d7d690f20974f982d718c9d3c990b1f132b89",
+      "sequence_id": "nt_seq_03_shadow_background_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 62,
+      "active_pixel_count": 160,
+      "event_count": 3041
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_03_shadow_background_motion/sample_000063.npz",
+      "size_bytes": 4290,
+      "sha256": "c9a5e2b1db8348329027d6bddbee4e2b054bf47739d5dba09203646d5bc0228c",
+      "sequence_id": "nt_seq_03_shadow_background_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 63,
+      "active_pixel_count": 57,
+      "event_count": 1578
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_03_shadow_background_motion/sample_000064.npz",
+      "size_bytes": 4300,
+      "sha256": "72604945e5b8a98e32010b199e989dca81722b66e68e34773cfdf1562bbf5efe",
+      "sequence_id": "nt_seq_03_shadow_background_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 64,
+      "active_pixel_count": 62,
+      "event_count": 1513
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_03_shadow_background_motion/sample_000065.npz",
+      "size_bytes": 4317,
+      "sha256": "e93d1b877220672c82f39310b2da6575f20248cd3e93990b993642b2ded90b33",
+      "sequence_id": "nt_seq_03_shadow_background_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 65,
+      "active_pixel_count": 72,
+      "event_count": 1484
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_03_shadow_background_motion/sample_000066.npz",
+      "size_bytes": 4250,
+      "sha256": "791bdbdb6d882245fe93b8ffe810a62c1c8053115e464fb1238598ad30372124",
+      "sequence_id": "nt_seq_03_shadow_background_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 66,
+      "active_pixel_count": 43,
+      "event_count": 922
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_03_shadow_background_motion/sample_000067.npz",
+      "size_bytes": 4276,
+      "sha256": "cf1061e2c5691e8ffb1ad65a866267f4b694f236255319611fdb94ddb2a28e67",
+      "sequence_id": "nt_seq_03_shadow_background_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 67,
+      "active_pixel_count": 55,
+      "event_count": 1036
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_03_shadow_background_motion/sample_000068.npz",
+      "size_bytes": 4298,
+      "sha256": "b1ae1bbe3a6f19875b16397be2ba123dab38f66b521a05b76454e376ba6a87f8",
+      "sequence_id": "nt_seq_03_shadow_background_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 68,
+      "active_pixel_count": 60,
+      "event_count": 1219
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_03_shadow_background_motion/sample_000069.npz",
+      "size_bytes": 4366,
+      "sha256": "f0c64680422f7f8bf89e865cd8682d0284f18f687ba087f23444939ca12a9fcb",
+      "sequence_id": "nt_seq_03_shadow_background_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 69,
+      "active_pixel_count": 104,
+      "event_count": 1854
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_03_shadow_background_motion/sample_000070.npz",
+      "size_bytes": 4437,
+      "sha256": "481b8f9a269a96dbbef38ef5a9e45dcb64d5ac75289e090811c20cd2102053a0",
+      "sequence_id": "nt_seq_03_shadow_background_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 70,
+      "active_pixel_count": 151,
+      "event_count": 2712
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_03_shadow_background_motion/sample_000071.npz",
+      "size_bytes": 4476,
+      "sha256": "3155b7041db71cc925f2633a921ff366ea9dee99df106e75a42402caa0c80f33",
+      "sequence_id": "nt_seq_03_shadow_background_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 71,
+      "active_pixel_count": 173,
+      "event_count": 2947
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_03_shadow_background_motion/sample_000072.npz",
+      "size_bytes": 4449,
+      "sha256": "6341029a9ba49e4f32ab91bd203b94762af0f24b87af26bb249e65e9c057f91d",
+      "sequence_id": "nt_seq_03_shadow_background_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 72,
+      "active_pixel_count": 159,
+      "event_count": 2545
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_03_shadow_background_motion/sample_000073.npz",
+      "size_bytes": 4456,
+      "sha256": "16d8e6f68a6a91c0e1434c3b820c90b3723f892259ca786b7fc3d1d1aaa2245a",
+      "sequence_id": "nt_seq_03_shadow_background_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 73,
+      "active_pixel_count": 172,
+      "event_count": 2665
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_03_shadow_background_motion/sample_000074.npz",
+      "size_bytes": 4527,
+      "sha256": "7e2a3962de39604e4d8004671dcccaee2f11ef622f9646e43ed7fab953b6a12e",
+      "sequence_id": "nt_seq_03_shadow_background_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 74,
+      "active_pixel_count": 224,
+      "event_count": 3744
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_03_shadow_background_motion/sample_000075.npz",
+      "size_bytes": 4482,
+      "sha256": "f09bc644c93399e918e5faffad22b473a6cfb85294d4e591e58570e4b034e3e9",
+      "sequence_id": "nt_seq_03_shadow_background_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 75,
+      "active_pixel_count": 186,
+      "event_count": 3028
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_03_shadow_background_motion/sample_000076.npz",
+      "size_bytes": 4449,
+      "sha256": "649ab26ad715e99ad2e11332a3f0a8b3f28178f4a25eb5e79fe8fb9ff890f6d1",
+      "sequence_id": "nt_seq_03_shadow_background_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 76,
+      "active_pixel_count": 156,
+      "event_count": 2323
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_03_shadow_background_motion/sample_000077.npz",
+      "size_bytes": 4424,
+      "sha256": "4b90700e963cc725cf16e756dfbee8a8f9702dbebc9dcfb7b67d5703ba9400cc",
+      "sequence_id": "nt_seq_03_shadow_background_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 77,
+      "active_pixel_count": 140,
+      "event_count": 2324
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_03_shadow_background_motion/sample_000078.npz",
+      "size_bytes": 4347,
+      "sha256": "7855ab9fbd8761037c0cd3e683049764daeb546c65888e4e67efba4bab4fe10e",
+      "sequence_id": "nt_seq_03_shadow_background_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 78,
+      "active_pixel_count": 92,
+      "event_count": 1604
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_03_shadow_background_motion/sample_000079.npz",
+      "size_bytes": 4294,
+      "sha256": "8e8115bf8e8f81af9d03da092a81bbb1e791e3a72c7d10d6d0dcce0c6437ca62",
+      "sequence_id": "nt_seq_03_shadow_background_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 79,
+      "active_pixel_count": 57,
+      "event_count": 1063
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_03_shadow_background_motion/sample_000080.npz",
+      "size_bytes": 4258,
+      "sha256": "014bdcd2eae71f7c0dd419ee4b496656eab44b0359aafedd25bcfceb522e04eb",
+      "sequence_id": "nt_seq_03_shadow_background_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 80,
+      "active_pixel_count": 47,
+      "event_count": 736
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_03_shadow_background_motion/sample_000081.npz",
+      "size_bytes": 4285,
+      "sha256": "6f76ae4239233859d5e03c9a104b83f0daeb7a9f933891037aaeb30e7b85b493",
+      "sequence_id": "nt_seq_03_shadow_background_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 81,
+      "active_pixel_count": 52,
+      "event_count": 629
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_03_shadow_background_motion/sample_000082.npz",
+      "size_bytes": 4475,
+      "sha256": "cc8971432a04db519dd6fd40fec462d71678c6155efecfef37ab253c086e2eb0",
+      "sequence_id": "nt_seq_03_shadow_background_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 82,
+      "active_pixel_count": 182,
+      "event_count": 2706
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_03_shadow_background_motion/sample_000083.npz",
+      "size_bytes": 4715,
+      "sha256": "0bcaa75c5a3dcda7a8afcf100abc8e518da79600d83690a393e65628e057d57f",
+      "sequence_id": "nt_seq_03_shadow_background_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 83,
+      "active_pixel_count": 360,
+      "event_count": 7334
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_03_shadow_background_motion/sample_000084.npz",
+      "size_bytes": 4821,
+      "sha256": "2a94c1cb3b3496c8267242a646a4d9bb8c6ba63316a42ce22e46eb9db953d9fa",
+      "sequence_id": "nt_seq_03_shadow_background_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 84,
+      "active_pixel_count": 461,
+      "event_count": 9835
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_03_shadow_background_motion/sample_000085.npz",
+      "size_bytes": 4888,
+      "sha256": "91d01a82122b49698d63dd254bae481989a9f997ae7da7d8b1cab7f968140991",
+      "sequence_id": "nt_seq_03_shadow_background_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 85,
+      "active_pixel_count": 508,
+      "event_count": 10884
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_03_shadow_background_motion/sample_000086.npz",
+      "size_bytes": 4881,
+      "sha256": "c354b68a95de1b2680749c62a3a0d1c778f014df4c438c7e58e7342a2a966722",
+      "sequence_id": "nt_seq_03_shadow_background_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 86,
+      "active_pixel_count": 501,
+      "event_count": 10955
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_03_shadow_background_motion/sample_000087.npz",
+      "size_bytes": 4823,
+      "sha256": "a4d479f1b58e7d09890434bb3ad71110e594408ee17713edddbf4266714e66ce",
+      "sequence_id": "nt_seq_03_shadow_background_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 87,
+      "active_pixel_count": 458,
+      "event_count": 9622
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_03_shadow_background_motion/sample_000088.npz",
+      "size_bytes": 4716,
+      "sha256": "9750c475fe527b68b49bf9eb9636bc0688d76fb7f48f3c3d691debb21aa1e669",
+      "sequence_id": "nt_seq_03_shadow_background_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 88,
+      "active_pixel_count": 364,
+      "event_count": 7387
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_03_shadow_background_motion/sample_000089.npz",
+      "size_bytes": 4562,
+      "sha256": "3ea8b1f400f6132dd04e18700e102f19ee6e72350a14ebc88305ad31d82f6910",
+      "sequence_id": "nt_seq_03_shadow_background_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 89,
+      "active_pixel_count": 252,
+      "event_count": 4572
+    },
+    {
+      "path": "b_to_a_temporal_sequences_v03_001/sequences/nt_seq_03_shadow_background_motion/sample_000090.npz",
+      "size_bytes": 4291,
+      "sha256": "5c7771a2dd9e580c5a53d85e2c2779f79ab5c9e5c84aa84f55b2494378e083a8",
+      "sequence_id": "nt_seq_03_shadow_background_motion",
+      "kind": "no-target",
+      "frame_sequence_index": 90,
+      "active_pixel_count": 64,
+      "event_count": 921
+    }
+  ],
+  "validation": {
+    "npz_format_errors": 0,
+    "frame_sequence_index_gaps": 0,
+    "mixed_session_errors": 0,
+    "target_presence_contract_errors": 0
+  }
+}
