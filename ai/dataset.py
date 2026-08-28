@@ -56,6 +56,35 @@ LEGACY_CAPTURE_SPLIT = "unspecified"
 SESSION_ID_PATTERN = re.compile(r"^[a-z0-9][a-z0-9_-]{0,63}$")
 
 
+# A_TO_B_V05_TRAINING_GATE_APPROVAL_001 §2가 승인한 학습 Gate는 strict_d0(d=0)와
+# training-only relaxed_d1(d=1)까지다. preapproval_d3(d=2~3)은 A 승인 요청의
+# 근거를 만들기 위한 사전 실험 전용 표식이며, 승인 전에는 납품 후보 학습이나
+# model_v04 정본 weight 승격에 사용하지 않는다. 별도 gate_profile 이름을 쓰는
+# 이유는 기존 납품 검증기(verify_v04_relaxed_d1.py 등)가 이 Sample을 자동으로
+# 받아들이지 못하게 막기 위해서다.
+GATE_PROFILE_DISTANCE_RANGES: dict[str, tuple[int, int]] = {
+    "strict_d0": (0, 0),
+    "relaxed_d1": (1, 1),
+    "preapproval_d3": (2, 3),
+}
+
+
+def gate_profile_for_distance(distance: int) -> str:
+    """Positive Argmax Chebyshev 거리에 대응하는 gate_profile을 돌려준다."""
+    for profile, (low, high) in GATE_PROFILE_DISTANCE_RANGES.items():
+        if low <= distance <= high:
+            return profile
+    raise ValueError(f"지원하지 않는 Positive Argmax 거리: {distance}")
+
+
+def gate_profile_allows_distance(gate_profile: str, distance: int) -> bool:
+    """gate_profile이 해당 거리를 허용하는지 확인한다."""
+    if gate_profile not in GATE_PROFILE_DISTANCE_RANGES:
+        raise ValueError(f"지원하지 않는 gate_profile: {gate_profile}")
+    low, high = GATE_PROFILE_DISTANCE_RANGES[gate_profile]
+    return low <= distance <= high
+
+
 @dataclass(frozen=True)
 class CameraConfig:
     device: int = 2
@@ -153,6 +182,13 @@ class DatasetSampleInfo:
     captured_at_utc: str = ""
     audit_image_relative_path: str = ""
     collection_version: str = ""
+    gate_profile: str = ""
+    positive_argmax_cell_x: int = -1
+    positive_argmax_cell_y: int = -1
+    positive_argmax_distance: int = -1
+    target_event_ratio: float = 0.0
+    motion_speed_bin: str = ""
+    motion_speed_px_per_frame: float = 0.0
 
 
 @dataclass(frozen=True)
@@ -959,6 +995,27 @@ def measure_event_label_alignment(
     )
 
 
+def positive_argmax_distance(
+    alignment: EventLabelAlignment,
+    heatmap_x: int,
+    heatmap_y: int,
+) -> int:
+    """Chebyshev Cell distance used by A's relaxed-d1 approval."""
+    return max(
+        abs(alignment.positive_energy_argmax_x - heatmap_x),
+        abs(alignment.positive_energy_argmax_y - heatmap_y),
+    )
+
+
+def motion_speed_bin(speed_px_per_frame: float) -> str:
+    """Bin adjacent-frame motion in 64x64 tensor pixels at nominal 30 FPS."""
+    if speed_px_per_frame <= 1.0:
+        return "slow"
+    if speed_px_per_frame <= 4.0:
+        return "medium"
+    return "fast"
+
+
 def find_next_sample_index(output_directory: Path) -> int:
     """기존 Sample을 덮어쓰지 않도록 다음 일련번호를 찾는다."""
     maximum_index = 0
@@ -986,6 +1043,7 @@ def save_dataset_sample(
     capture_metadata: CaptureMetadata | None = None,
     audit_image: np.ndarray | None = None,
     target_marker_area: float | None = None,
+    training_gate_metadata: dict[str, object] | None = None,
 ) -> Path:
     """학습 입력, One-hot Label, 좌표 정보를 하나의 NPZ로 안전하게 저장한다.
 
@@ -1024,6 +1082,38 @@ def save_dataset_sample(
         validate_capture_metadata(capture_metadata)
         if target_marker_area is None or target_marker_area <= 0:
             raise ValueError("v03 표적 Sample에는 target_marker_area가 필요합니다.")
+    if training_gate_metadata is not None:
+        required_gate_fields = {
+            "gate_profile",
+            "positive_argmax_cell_x",
+            "positive_argmax_cell_y",
+            "positive_argmax_distance",
+            "target_event_pixels",
+            "target_event_ratio",
+            "motion_speed_bin",
+            "motion_speed_px_per_frame",
+        }
+        missing_gate_fields = sorted(
+            required_gate_fields - set(training_gate_metadata)
+        )
+        if missing_gate_fields:
+            raise ValueError(
+                f"Training Gate metadata 누락: {missing_gate_fields}"
+            )
+        gate_profile = str(training_gate_metadata["gate_profile"])
+        distance = int(training_gate_metadata["positive_argmax_distance"])
+        if gate_profile not in GATE_PROFILE_DISTANCE_RANGES:
+            raise ValueError(f"지원하지 않는 gate_profile: {gate_profile}")
+        if not gate_profile_allows_distance(gate_profile, distance):
+            raise ValueError(
+                f"gate_profile/distance 불일치: {gate_profile}/{distance}"
+            )
+        if str(training_gate_metadata["motion_speed_bin"]) not in {
+            "slow",
+            "medium",
+            "fast",
+        }:
+            raise ValueError("motion_speed_bin은 slow/medium/fast여야 합니다.")
 
     output_directory.mkdir(parents=True, exist_ok=True)
     output_path = output_directory / f"sample_{sample_index:06d}.npz"
@@ -1053,6 +1143,43 @@ def save_dataset_sample(
         "heatmap_layout": np.array("YX"),
         "label_source": np.array(label_source),
     }
+    if training_gate_metadata is not None:
+        payload.update(
+            {
+                "gate_profile": np.array(
+                    str(training_gate_metadata["gate_profile"])
+                ),
+                "label_cell_xy": np.array(
+                    [label.heatmap_x, label.heatmap_y], dtype=np.int16
+                ),
+                "positive_argmax_cell_xy": np.array(
+                    [
+                        int(training_gate_metadata["positive_argmax_cell_x"]),
+                        int(training_gate_metadata["positive_argmax_cell_y"]),
+                    ],
+                    dtype=np.int16,
+                ),
+                "positive_argmax_distance": np.array(
+                    int(training_gate_metadata["positive_argmax_distance"]),
+                    dtype=np.int16,
+                ),
+                "target_event_pixels": np.array(
+                    int(training_gate_metadata["target_event_pixels"]),
+                    dtype=np.int32,
+                ),
+                "target_event_ratio": np.array(
+                    float(training_gate_metadata["target_event_ratio"]),
+                    dtype=np.float32,
+                ),
+                "motion_speed_bin": np.array(
+                    str(training_gate_metadata["motion_speed_bin"])
+                ),
+                "motion_speed_px_per_frame": np.array(
+                    float(training_gate_metadata["motion_speed_px_per_frame"]),
+                    dtype=np.float32,
+                ),
+            }
+        )
     audit_relative_path = ""
     if capture_metadata is not None and audit_image is not None:
         captured_at_utc = capture_metadata.captured_at_utc or utc_now_text()
@@ -1271,6 +1398,75 @@ def validate_dataset_sample(sample_path: Path) -> DatasetSampleInfo:
             heatmap_x=expected_label.heatmap_x,
             heatmap_y=expected_label.heatmap_y,
         )
+        measured_argmax_distance = positive_argmax_distance(
+            alignment,
+            expected_label.heatmap_x,
+            expected_label.heatmap_y,
+        )
+        measured_target_event_ratio = alignment.target_event_pixel_count / max(
+            1,
+            active_pixel_count,
+        )
+        gate_profile = ""
+        stored_motion_speed_bin = ""
+        stored_motion_speed_px = 0.0
+        gate_fields = {
+            "gate_profile",
+            "label_cell_xy",
+            "positive_argmax_cell_xy",
+            "positive_argmax_distance",
+            "target_event_pixels",
+            "target_event_ratio",
+            "motion_speed_bin",
+            "motion_speed_px_per_frame",
+        }
+        present_gate_fields = gate_fields & set(sample.files)
+        if present_gate_fields:
+            missing_gate_fields = sorted(gate_fields - set(sample.files))
+            if missing_gate_fields:
+                raise ValueError(
+                    f"Training Gate metadata 일부 누락: {missing_gate_fields}"
+                )
+            gate_profile = str(sample["gate_profile"].item())
+            label_cell_xy = [int(value) for value in sample["label_cell_xy"]]
+            argmax_cell_xy = [
+                int(value) for value in sample["positive_argmax_cell_xy"]
+            ]
+            stored_distance = int(sample["positive_argmax_distance"])
+            stored_target_event_pixels = int(sample["target_event_pixels"])
+            stored_target_event_ratio = float(sample["target_event_ratio"])
+            stored_motion_speed_bin = str(sample["motion_speed_bin"].item())
+            stored_motion_speed_px = float(
+                sample["motion_speed_px_per_frame"]
+            )
+            if label_cell_xy != [
+                expected_label.heatmap_x,
+                expected_label.heatmap_y,
+            ]:
+                raise ValueError("저장된 label_cell_xy가 Label과 다릅니다.")
+            if argmax_cell_xy != [
+                alignment.positive_energy_argmax_x,
+                alignment.positive_energy_argmax_y,
+            ]:
+                raise ValueError("저장된 positive_argmax_cell_xy가 재계산값과 다릅니다.")
+            if stored_distance != measured_argmax_distance:
+                raise ValueError("저장된 positive_argmax_distance가 재계산값과 다릅니다.")
+            if stored_target_event_pixels != alignment.target_event_pixel_count:
+                raise ValueError("저장된 target_event_pixels가 재계산값과 다릅니다.")
+            if not np.isclose(
+                stored_target_event_ratio,
+                measured_target_event_ratio,
+                atol=1e-6,
+            ):
+                raise ValueError("저장된 target_event_ratio가 재계산값과 다릅니다.")
+            if gate_profile not in GATE_PROFILE_DISTANCE_RANGES:
+                raise ValueError(f"지원하지 않는 gate_profile: {gate_profile}")
+            if not gate_profile_allows_distance(gate_profile, stored_distance):
+                raise ValueError("gate_profile과 positive_argmax_distance가 다릅니다.")
+            if stored_motion_speed_bin not in {"slow", "medium", "fast"}:
+                raise ValueError("motion_speed_bin 값이 잘못됐습니다.")
+            if stored_motion_speed_px < 0.0:
+                raise ValueError("motion_speed_px_per_frame은 0 이상이어야 합니다.")
         (
             capture_session_id,
             capture_split,
@@ -1304,6 +1500,13 @@ def validate_dataset_sample(sample_path: Path) -> DatasetSampleInfo:
         captured_at_utc=captured_at_utc,
         audit_image_relative_path=audit_image_relative_path,
         collection_version=collection_version,
+        gate_profile=gate_profile,
+        positive_argmax_cell_x=alignment.positive_energy_argmax_x,
+        positive_argmax_cell_y=alignment.positive_energy_argmax_y,
+        positive_argmax_distance=measured_argmax_distance,
+        target_event_ratio=measured_target_event_ratio,
+        motion_speed_bin=stored_motion_speed_bin,
+        motion_speed_px_per_frame=stored_motion_speed_px,
     )
 
 
@@ -2040,6 +2243,8 @@ def run_collect_mode(
     maximum_preview_frames: int = 0,
     minimum_target_event_pixels: int = 0,
     minimum_target_event_ratio: float = 0.0,
+    minimum_positive_argmax_distance: int = 0,
+    maximum_positive_argmax_distance: int | None = None,
 ) -> None:
     """수동 또는 8×8 균형 자동 방식으로 Dataset Sample을 저장한다."""
     if samples_per_cell < 1:
@@ -2060,6 +2265,35 @@ def run_collect_mode(
         raise ValueError("minimum_target_event_ratio는 0~1이어야 합니다.")
     if maximum_preview_frames < 0:
         raise ValueError("maximum_preview_frames는 0 이상이어야 합니다.")
+    if minimum_positive_argmax_distance < 0:
+        raise ValueError("minimum_positive_argmax_distance는 0 이상이어야 합니다.")
+    if maximum_positive_argmax_distance is not None:
+        if maximum_positive_argmax_distance < minimum_positive_argmax_distance:
+            raise ValueError(
+                "maximum_positive_argmax_distance는 최소 거리 이상이어야 합니다."
+            )
+    if require_target_positive_argmax:
+        if minimum_positive_argmax_distance != 0:
+            raise ValueError(
+                "require_target_positive_argmax와 최소 거리 1 이상을 함께 "
+                "사용할 수 없습니다."
+            )
+        if maximum_positive_argmax_distance not in {None, 0}:
+            raise ValueError(
+                "require_target_positive_argmax 사용 시 최대 거리는 0이어야 합니다."
+            )
+        maximum_positive_argmax_distance = 0
+    elif maximum_positive_argmax_distance is None:
+        # A의 승인 범위는 d=0 또는 training-only d=1까지이며 d>=2는 금지한다.
+        maximum_positive_argmax_distance = 1
+
+    def distance_is_allowed(distance: int) -> bool:
+        if distance < minimum_positive_argmax_distance:
+            return False
+        return (
+            maximum_positive_argmax_distance is None
+            or distance <= maximum_positive_argmax_distance
+        )
     session_template = CaptureMetadata(
         session_id=capture_session_id,
         split=capture_split,
@@ -2092,15 +2326,29 @@ def run_collect_mode(
         if sample.capture_session_id == capture_session_id
     ]
 
-    accepted_samples, rejected_samples, distribution = build_quality_distribution(
+    base_accepted_samples, base_rejected_samples, _ = build_quality_distribution(
         valid_samples,
         minimum_active_pixels=minimum_active_pixels,
         maximum_active_pixels=maximum_active_pixels,
         minimum_target_positive_pixels=minimum_target_positive_pixels,
-        require_target_positive_argmax=require_target_positive_argmax,
+        require_target_positive_argmax=False,
         minimum_target_event_pixels=minimum_target_event_pixels,
         minimum_target_event_ratio=minimum_target_event_ratio,
     )
+    accepted_samples = [
+        sample
+        for sample in base_accepted_samples
+        if distance_is_allowed(sample.positive_argmax_distance)
+    ]
+    distance_rejected_samples = [
+        sample
+        for sample in base_accepted_samples
+        if not distance_is_allowed(sample.positive_argmax_distance)
+    ]
+    rejected_samples = base_rejected_samples + distance_rejected_samples
+    distribution = np.zeros((HEATMAP_HEIGHT, HEATMAP_WIDTH), dtype=np.int32)
+    for sample in accepted_samples:
+        distribution[sample.heatmap_y, sample.heatmap_x] += 1
 
     if auto_save and bool(np.all(distribution >= samples_per_cell)):
         print(
@@ -2139,6 +2387,18 @@ def run_collect_mode(
                 "minimum_target_event_pixels": minimum_target_event_pixels,
                 "minimum_target_event_ratio": minimum_target_event_ratio,
                 "require_target_positive_argmax": require_target_positive_argmax,
+                "minimum_positive_argmax_distance": (
+                    minimum_positive_argmax_distance
+                ),
+                "maximum_positive_argmax_distance": (
+                    maximum_positive_argmax_distance
+                ),
+            },
+            "motion_speed_bin_rule": {
+                "coordinate_space": "64x64_tensor_pixels_per_adjacent_frame",
+                "slow": "speed <= 1",
+                "medium": "1 < speed <= 4",
+                "fast": "speed > 4",
             },
             "samples_per_cell": samples_per_cell,
             "save_cooldown_frames": save_cooldown_frames,
@@ -2170,8 +2430,9 @@ def run_collect_mode(
             f"Positive Pixel {minimum_target_positive_pixels}개 이상, "
             f"전체 Event {minimum_target_event_pixels}개 이상, "
             f"Target/Active {minimum_target_event_ratio:.3f} 이상, "
-            f"Positive Energy Argmax="
-            f"{'필수' if require_target_positive_argmax else '미적용'}"
+            "Positive Argmax Cell 거리="
+            f"{minimum_positive_argmax_distance}~"
+            f"{maximum_positive_argmax_distance if maximum_positive_argmax_distance is not None else '제한없음'}"
         )
         print(
             "실제 추적 표적 마커를 화면 전체로 천천히 움직이세요. "
@@ -2202,6 +2463,11 @@ def run_collect_mode(
     marker_areas: list[float] = []
     detected_active_pixel_counts: list[int] = []
     target_positive_pixel_counts: list[int] = []
+    previous_label_tensor_xy: tuple[int, int] | None = None
+    distance_frame_counts = {"d0": 0, "d1": 0, "d_ge_2": 0}
+    distance_gate_speed_counts = {"slow": 0, "medium": 0, "fast": 0}
+    saved_distance_counts = {"d0": 0, "d1": 0, "d_ge_2": 0}
+    saved_speed_counts = {"slow": 0, "medium": 0, "fast": 0}
 
     try:
         while True:
@@ -2232,6 +2498,11 @@ def run_collect_mode(
             preview = frame.copy()
             label = None
             alignment = None
+            alignment_distance: int | None = None
+            current_motion_speed = 0.0
+            current_motion_speed_bin = ""
+            base_quality_pass = False
+            distance_gate_pass = False
             label_heatmap = np.zeros(
                 (HEATMAP_HEIGHT, HEATMAP_WIDTH),
                 dtype=np.float32,
@@ -2254,6 +2525,20 @@ def run_collect_mode(
                     heatmap_x=label.heatmap_x,
                     heatmap_y=label.heatmap_y,
                 )
+                alignment_distance = positive_argmax_distance(
+                    alignment,
+                    label.heatmap_x,
+                    label.heatmap_y,
+                )
+                if previous_label_tensor_xy is not None:
+                    current_motion_speed = float(
+                        max(
+                            abs(label.tensor_x - previous_label_tensor_xy[0]),
+                            abs(label.tensor_y - previous_label_tensor_xy[1]),
+                        )
+                    )
+                current_motion_speed_bin = motion_speed_bin(current_motion_speed)
+                previous_label_tensor_xy = (label.tensor_x, label.tensor_y)
                 target_positive_pixel_counts.append(
                     alignment.target_positive_pixel_count
                 )
@@ -2272,7 +2557,7 @@ def run_collect_mode(
                     target_positive_frame_count += 1
                 if alignment.positive_energy_argmax_match:
                     positive_argmax_frame_count += 1
-                if (
+                base_quality_pass = (
                     active_in_range
                     and alignment.target_positive_pixel_count
                     >= minimum_target_positive_pixels
@@ -2281,23 +2566,23 @@ def run_collect_mode(
                     and alignment.target_event_pixel_count
                     / max(1, active_pixel_count)
                     >= minimum_target_event_ratio
-                ):
+                )
+                if base_quality_pass:
                     quality_without_argmax_frame_count += 1
-                if (
-                    active_in_range
-                    and alignment.target_positive_pixel_count
-                    >= minimum_target_positive_pixels
-                    and alignment.target_event_pixel_count
-                    >= minimum_target_event_pixels
-                    and alignment.target_event_pixel_count
-                    / max(1, active_pixel_count)
-                    >= minimum_target_event_ratio
-                    and (
-                        not require_target_positive_argmax
-                        or alignment.positive_energy_argmax_match
-                    )
-                ):
+                    if alignment_distance == 0:
+                        distance_frame_counts["d0"] += 1
+                    elif alignment_distance == 1:
+                        distance_frame_counts["d1"] += 1
+                    else:
+                        distance_frame_counts["d_ge_2"] += 1
+                distance_gate_pass = (
+                    base_quality_pass
+                    and alignment_distance is not None
+                    and distance_is_allowed(alignment_distance)
+                )
+                if distance_gate_pass:
                     quality_gate_frame_count += 1
+                    distance_gate_speed_counts[current_motion_speed_bin] += 1
 
             draw_collection_grid(
                 preview,
@@ -2321,7 +2606,9 @@ def run_collect_mode(
                     (
                         f"TARGET=({label.target_x},{label.target_y}) "
                         f"HM=({label.heatmap_x},{label.heatmap_y}) "
-                        f"AREA={detection.area:.0f}"
+                        f"AREA={detection.area:.0f} "
+                        f"D={alignment_distance} "
+                        f"SPEED={current_motion_speed_bin}:{current_motion_speed:.0f}"
                     ),
                     (10, frame.shape[0] - 35),
                     cv2.FONT_HERSHEY_SIMPLEX,
@@ -2434,17 +2721,7 @@ def run_collect_mode(
                 and active_pixel_count >= minimum_active_pixels
                 and active_pixel_count <= maximum_active_pixels
                 and alignment is not None
-                and alignment.target_positive_pixel_count
-                >= minimum_target_positive_pixels
-                and alignment.target_event_pixel_count
-                >= minimum_target_event_pixels
-                and alignment.target_event_pixel_count
-                / max(1, active_pixel_count)
-                >= minimum_target_event_ratio
-                and (
-                    not require_target_positive_argmax
-                    or alignment.positive_energy_argmax_match
-                )
+                and distance_gate_pass
                 and int(distribution[label.heatmap_y, label.heatmap_x])
                 < samples_per_cell
                 and frame_count - last_saved_frame >= save_cooldown_frames
@@ -2505,14 +2782,15 @@ def run_collect_mode(
                         f"필요={minimum_target_positive_pixels}"
                     )
                 continue
-            if (
-                require_target_positive_argmax
-                and not alignment.positive_energy_argmax_match
+            if alignment_distance is None or not distance_is_allowed(
+                alignment_distance
             ):
                 if manual_save_requested:
                     print(
-                        "저장 취소: 가장 강한 Positive Event Cell과 "
-                        "표적 Label Cell이 다릅니다."
+                        "저장 취소: Positive Argmax Cell 거리가 허용 범위를 "
+                        f"벗어났습니다. 현재={alignment_distance}, "
+                        f"허용={minimum_positive_argmax_distance}~"
+                        f"{maximum_positive_argmax_distance}"
                     )
                 continue
 
@@ -2537,17 +2815,42 @@ def run_collect_mode(
                 ),
                 audit_image=build_audit_image(preview, target_mask),
                 target_marker_area=detection.area,
+                training_gate_metadata={
+                    "gate_profile": gate_profile_for_distance(
+                        alignment_distance
+                    ),
+                    "positive_argmax_cell_x": (
+                        alignment.positive_energy_argmax_x
+                    ),
+                    "positive_argmax_cell_y": (
+                        alignment.positive_energy_argmax_y
+                    ),
+                    "positive_argmax_distance": alignment_distance,
+                    "target_event_pixels": alignment.target_event_pixel_count,
+                    "target_event_ratio": target_event_ratio,
+                    "motion_speed_bin": current_motion_speed_bin,
+                    "motion_speed_px_per_frame": current_motion_speed,
+                },
             )
             print(
                 f"Sample 저장 완료: {saved_path} "
                 f"Target=({label.target_x},{label.target_y}) "
                 f"활성 픽셀={active_pixel_count} "
                 f"Target Positive={alignment.target_positive_pixel_count} "
+                f"D={alignment_distance} "
+                f"Speed={current_motion_speed_bin}:{current_motion_speed:.0f} "
                 f"Cell=({label.heatmap_x},{label.heatmap_y}) "
                 f"개수={int(distribution[label.heatmap_y, label.heatmap_x]) + 1}/"
                 f"{samples_per_cell}"
             )
             distribution[label.heatmap_y, label.heatmap_x] += 1
+            if alignment_distance == 0:
+                saved_distance_counts["d0"] += 1
+            elif alignment_distance == 1:
+                saved_distance_counts["d1"] += 1
+            else:
+                saved_distance_counts["d_ge_2"] += 1
+            saved_speed_counts[current_motion_speed_bin] += 1
             next_sample_index += 1
             last_saved_frame = frame_count
 
@@ -2567,8 +2870,44 @@ def run_collect_mode(
             f"Target Positive 통과={target_positive_frame_count}, "
             f"Positive Argmax 일치={positive_argmax_frame_count}, "
             f"Argmax 제외 품질 통과={quality_without_argmax_frame_count}, "
-            f"최종 품질 Gate 통과={quality_gate_frame_count}"
+            f"최종 품질 Gate 통과={quality_gate_frame_count}, "
+            f"후보 거리분포={distance_frame_counts}, "
+            f"저장 거리분포={saved_distance_counts}, "
+            f"저장 속도분포={saved_speed_counts}"
         )
+        output_directory.mkdir(parents=True, exist_ok=True)
+        summary_index = 1 + len(
+            list(output_directory.glob("capture_summary_*.json"))
+        )
+        summary_path = output_directory / f"capture_summary_{summary_index:04d}.json"
+        summary_payload = {
+            "schema_version": "relaxed_d1_capture_summary_v1",
+            "created_at_utc": utc_now_text(),
+            "capture_session_id": capture_session_id,
+            "capture_split": capture_split,
+            "collection_version": collection_version,
+            "frame_count": frame_count,
+            "detected_frame_count": detected_frame_count,
+            "base_quality_pass_count": quality_without_argmax_frame_count,
+            "distance_gate_pass_count": quality_gate_frame_count,
+            "distance_distribution_after_base_quality": distance_frame_counts,
+            "distance_gate_speed_distribution": distance_gate_speed_counts,
+            "saved_distance_distribution": saved_distance_counts,
+            "saved_speed_distribution": saved_speed_counts,
+            "distance_gate": {
+                "metric": "chebyshev_cell_distance",
+                "minimum": minimum_positive_argmax_distance,
+                "maximum": maximum_positive_argmax_distance,
+            },
+            "external_test_540_executed": False,
+        }
+        temporary_summary_path = summary_path.with_suffix(".json.tmp")
+        temporary_summary_path.write_text(
+            json.dumps(summary_payload, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
+        temporary_summary_path.replace(summary_path)
+        print(f"촬영 분포 기록 저장: {summary_path}")
         if marker_areas:
             marker_area_array = np.asarray(marker_areas, dtype=np.float32)
             print(
@@ -3070,6 +3409,66 @@ def run_self_test() -> None:
         assert v03_info.collection_version == COLLECTION_VERSION
         assert (output_directory / v03_info.audit_image_relative_path).is_file()
 
+        relaxed_d1_tensor = np.zeros(
+            (TENSOR_HEIGHT, TENSOR_WIDTH, TENSOR_CHANNELS),
+            dtype=np.int8,
+        )
+        relaxed_d1_tensor[label.tensor_y, label.tensor_x, POSITIVE_CHANNEL] = 40
+        relaxed_d1_tensor[label.tensor_y, 33, POSITIVE_CHANNEL] = 100
+        relaxed_alignment = measure_event_label_alignment(
+            relaxed_d1_tensor,
+            heatmap_x=label.heatmap_x,
+            heatmap_y=label.heatmap_y,
+        )
+        relaxed_distance = positive_argmax_distance(
+            relaxed_alignment,
+            label.heatmap_x,
+            label.heatmap_y,
+        )
+        assert relaxed_distance == 1
+        relaxed_path = save_dataset_sample(
+            output_directory=output_directory,
+            sample_index=3,
+            input_tensor=relaxed_d1_tensor,
+            label_heatmap=one_hot_heatmap,
+            label=label,
+            frame_width=640,
+            frame_height=480,
+            noise_threshold=8,
+            capture_metadata=CaptureMetadata(
+                session_id="target_train_relaxed_d1",
+                split="train",
+                frame_sequence_index=18,
+                camera_device=2,
+                camera_fps=30.0,
+                environment_note="self-test relaxed-d1",
+                collection_version=V04_COLLECTION_VERSION,
+            ),
+            audit_image=build_audit_image(target_frame, target_mask),
+            target_marker_area=1_000.0,
+            training_gate_metadata={
+                "gate_profile": "relaxed_d1",
+                "positive_argmax_cell_x": (
+                    relaxed_alignment.positive_energy_argmax_x
+                ),
+                "positive_argmax_cell_y": (
+                    relaxed_alignment.positive_energy_argmax_y
+                ),
+                "positive_argmax_distance": relaxed_distance,
+                "target_event_pixels": (
+                    relaxed_alignment.target_event_pixel_count
+                ),
+                "target_event_ratio": 0.5,
+                "motion_speed_bin": "medium",
+                "motion_speed_px_per_frame": 3.0,
+            },
+        )
+        relaxed_info = validate_dataset_sample(relaxed_path)
+        assert relaxed_info.gate_profile == "relaxed_d1"
+        assert relaxed_info.positive_argmax_distance == 1
+        assert relaxed_info.target_event_ratio == 0.5
+        assert relaxed_info.motion_speed_bin == "medium"
+
         no_target_directory = output_directory / "no_target"
         no_target_path = save_no_target_sample(
             output_directory=no_target_directory,
@@ -3114,6 +3513,7 @@ def run_self_test() -> None:
     print("8×8 Dataset 분포 집계 자체 검증 통과")
     print("활성 픽셀 품질 범위 필터 자체 검증 통과")
     print("Target Cell Positive Event 정렬 품질 필터 자체 검증 통과")
+    print("Training-only relaxed-d1 metadata 자체 검증 통과")
     print("예시: 원본=(299,228) → 64=(29,30) → Heatmap=(3,3) → Target=(28,28)")
 
 
@@ -3272,11 +3672,33 @@ def parse_args() -> argparse.Namespace:
         default=DEFAULT_REQUIRE_TARGET_POSITIVE_ARGMAX,
         help="Positive Energy가 가장 큰 Cell과 Label Cell이 같은 Frame만 사용", 
     )
+    parser.add_argument(
+        "--min-positive-argmax-distance",
+        type=int,
+        default=0,
+        help="Label Cell과 Positive Argmax Cell 사이 Chebyshev 최소 거리",
+    )
+    parser.add_argument(
+        "--max-positive-argmax-distance",
+        type=int,
+        default=None,
+        help="Label Cell과 Positive Argmax Cell 사이 Chebyshev 최대 거리",
+    )
     args = parser.parse_args()
     if args.min_target_event_pixels < 0:
         parser.error("--min-target-event-pixels는 0 이상이어야 합니다.")
     if not 0.0 <= args.min_target_event_ratio <= 1.0:
         parser.error("--min-target-event-ratio는 0~1이어야 합니다.")
+    if args.min_positive_argmax_distance < 0:
+        parser.error("--min-positive-argmax-distance는 0 이상이어야 합니다.")
+    if (
+        args.max_positive_argmax_distance is not None
+        and args.max_positive_argmax_distance
+        < args.min_positive_argmax_distance
+    ):
+        parser.error(
+            "--max-positive-argmax-distance는 최소 거리 이상이어야 합니다."
+        )
     if args.mode in {"collect", "collect-no-target"}:
         if args.session_id is None:
             parser.error("collect 모드에는 --session-id가 필요합니다.")
@@ -3359,6 +3781,12 @@ def main() -> None:
             maximum_preview_frames=args.max_preview_frames,
             minimum_target_event_pixels=args.min_target_event_pixels,
             minimum_target_event_ratio=args.min_target_event_ratio,
+            minimum_positive_argmax_distance=(
+                args.min_positive_argmax_distance
+            ),
+            maximum_positive_argmax_distance=(
+                args.max_positive_argmax_distance
+            ),
         )
     elif args.mode == "no-target-check":
         run_no_target_check(

@@ -16,6 +16,7 @@ from dataset import (
     build_quality_distribution,
     inspect_dataset_directory,
     inspect_no_target_directory,
+    motion_speed_bin,
 )
 from export_b_delivery import (
     build_quantization,
@@ -33,6 +34,7 @@ from v04_retrain_contract import (
     TARGET_DIRECTORY,
     assert_external_sessions_absent,
     manifest_samples,
+    project_path_key,
     sample_path_index,
 )
 
@@ -96,6 +98,33 @@ def load_samples():
     return targets, no_targets
 
 
+def validation_speed_bins(samples) -> dict[Path, str]:
+    """Derive speed from saved positions and original frame indices per session."""
+    session_records: dict[str, list[tuple[int, object, tuple[int, int]]]] = {}
+    for sample in samples:
+        with np.load(sample.path, allow_pickle=False) as payload:
+            frame_index = int(payload["frame_sequence_index"])
+            tensor_xy = tuple(int(value) for value in payload["tensor_xy"])
+        session_records.setdefault(sample.capture_session_id, []).append(
+            (frame_index, sample, tensor_xy)
+        )
+    result: dict[Path, str] = {}
+    for records in session_records.values():
+        previous: tuple[int, tuple[int, int]] | None = None
+        for frame_index, sample, tensor_xy in sorted(records, key=lambda item: item[0]):
+            speed = 0.0
+            if previous is not None:
+                previous_frame, previous_xy = previous
+                frame_delta = max(1, frame_index - previous_frame)
+                speed = max(
+                    abs(tensor_xy[0] - previous_xy[0]),
+                    abs(tensor_xy[1] - previous_xy[1]),
+                ) / frame_delta
+            result[project_path_key(sample.path)] = motion_speed_bin(speed)
+            previous = (frame_index, tensor_xy)
+    return result
+
+
 def evaluate_choice(
     checkpoint_path: Path,
     split: dict[str, object],
@@ -135,6 +164,18 @@ def evaluate_choice(
     fp32_hits = 0
     agreements = 0
     errors_px: list[float] = []
+    speed_by_path = validation_speed_bins(target_validation)
+    speed_accumulators = {
+        speed: {
+            "sample_count": 0,
+            "fp32_hits": 0,
+            "int8_hits": 0,
+            "errors_px": [],
+            "mean_axis_errors_px": [],
+            "fp32_mean_axis_errors_px": [],
+        }
+        for speed in ("slow", "medium", "fast")
+    }
     for sample in target_validation:
         with np.load(sample.path, allow_pickle=False) as payload:
             tensor = payload["input_tensor"]
@@ -142,29 +183,50 @@ def evaluate_choice(
             run_integer_inference(tensor, quantization)["conv4"]
         )
         target_scores.append(result["target_score"])
-        if (result["heatmap_x"], result["heatmap_y"]) == (
+        int8_hit = (result["heatmap_x"], result["heatmap_y"]) == (
             sample.heatmap_x,
             sample.heatmap_y,
-        ):
+        )
+        if int8_hit:
             int8_hits += 1
-        errors_px.append(
-            float(
-                max(
-                    abs(result["target_x"] - sample.target_x),
-                    abs(result["target_y"] - sample.target_y),
-                )
+        error_px = float(
+            max(
+                abs(result["target_x"] - sample.target_x),
+                abs(result["target_y"] - sample.target_y),
             )
         )
+        mean_axis_error_px = (
+            abs(result["target_x"] - sample.target_x)
+            + abs(result["target_y"] - sample.target_y)
+        ) / 2.0
+        errors_px.append(error_px)
         chw = np.transpose(tensor, (2, 0, 1)).astype(np.float32)
         chw /= INPUT_NORMALIZATION
         with torch.no_grad():
             logits = model(torch.from_numpy(chw).unsqueeze(0))
         flat = int(torch.argmax(logits.reshape(-1)).item())
         fp32_y, fp32_x = divmod(flat, HEATMAP_WIDTH)
-        if (fp32_x, fp32_y) == (sample.heatmap_x, sample.heatmap_y):
+        fp32_hit = (fp32_x, fp32_y) == (sample.heatmap_x, sample.heatmap_y)
+        if fp32_hit:
             fp32_hits += 1
+        fp32_target_x = fp32_x * HEATMAP_CELL_SIZE + HEATMAP_CELL_SIZE // 2
+        fp32_target_y = fp32_y * HEATMAP_CELL_SIZE + HEATMAP_CELL_SIZE // 2
+        fp32_mean_axis_error_px = (
+            abs(fp32_target_x - sample.target_x)
+            + abs(fp32_target_y - sample.target_y)
+        ) / 2.0
         if (fp32_x, fp32_y) == (result["heatmap_x"], result["heatmap_y"]):
             agreements += 1
+        speed = speed_by_path[project_path_key(sample.path)]
+        speed_record = speed_accumulators[speed]
+        speed_record["sample_count"] += 1
+        speed_record["fp32_hits"] += int(fp32_hit)
+        speed_record["int8_hits"] += int(int8_hit)
+        speed_record["errors_px"].append(error_px)
+        speed_record["mean_axis_errors_px"].append(mean_axis_error_px)
+        speed_record["fp32_mean_axis_errors_px"].append(
+            fp32_mean_axis_error_px
+        )
     for sample in negative_validation:
         with np.load(sample.path, allow_pickle=False) as payload:
             tensor = payload["input_tensor"]
@@ -175,6 +237,38 @@ def evaluate_choice(
 
     count = len(target_validation)
     threshold = choose_threshold(target_scores, no_target_scores)
+    validation_speed_metrics = {}
+    for speed, accumulator in speed_accumulators.items():
+        speed_count = int(accumulator["sample_count"])
+        speed_errors = np.asarray(accumulator["errors_px"], dtype=np.float64)
+        mean_axis_errors = np.asarray(
+            accumulator["mean_axis_errors_px"], dtype=np.float64
+        )
+        fp32_mean_axis_errors = np.asarray(
+            accumulator["fp32_mean_axis_errors_px"], dtype=np.float64
+        )
+        validation_speed_metrics[speed] = {
+            "sample_count": speed_count,
+            "fp32_cell_accuracy": (
+                float(accumulator["fp32_hits"]) / speed_count
+                if speed_count
+                else None
+            ),
+            "int8_cell_accuracy": (
+                float(accumulator["int8_hits"]) / speed_count
+                if speed_count
+                else None
+            ),
+            "int8_mean_chebyshev_error_px": (
+                float(speed_errors.mean()) if speed_count else None
+            ),
+            "int8_target_mean_mae_px": (
+                float(mean_axis_errors.mean()) if speed_count else None
+            ),
+            "fp32_target_mean_mae_px": (
+                float(fp32_mean_axis_errors.mean()) if speed_count else None
+            ),
+        }
     return {
         "calibration_mode": calibration_mode,
         "calibration_sample_count": len(calibration),
@@ -188,6 +282,13 @@ def evaluate_choice(
         "fp32_int8_cell_agreement": agreements / count,
         "position_error_median_px": float(np.median(errors_px)),
         "position_error_p95_px": float(np.percentile(errors_px, 95)),
+        "validation_speed_metrics": validation_speed_metrics,
+        "speed_bin_rule": {
+            "coordinate_space": "64x64_tensor_pixels_per_adjacent_frame",
+            "slow": "speed <= 1",
+            "medium": "1 < speed <= 4",
+            "fast": "speed > 4",
+        },
     }
 
 

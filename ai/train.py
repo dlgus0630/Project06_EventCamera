@@ -1463,15 +1463,49 @@ def run_training(args: argparse.Namespace) -> None:
                 f"legacy/미지정 Sample={len(legacy_samples)}"
             )
 
-    accepted_samples, rejected_samples, distribution = build_quality_distribution(
+    base_accepted_samples, base_rejected_samples, _ = build_quality_distribution(
         valid_samples,
         minimum_active_pixels=args.min_active_pixels,
         maximum_active_pixels=args.max_active_pixels,
         minimum_target_positive_pixels=args.min_target_positive_pixels,
-        require_target_positive_argmax=args.require_target_positive_argmax,
+        require_target_positive_argmax=False,
         minimum_target_event_pixels=args.min_target_event_pixels,
         minimum_target_event_ratio=args.min_target_event_ratio,
     )
+    maximum_train_distance = (
+        0
+        if args.require_target_positive_argmax
+        else args.max_train_positive_argmax_distance
+    )
+    accepted_samples: list[DatasetSampleInfo] = []
+    distance_rejected_samples: list[DatasetSampleInfo] = []
+    for sample in base_accepted_samples:
+        allowed_distance = (
+            maximum_train_distance if sample.capture_split == "train" else 0
+        )
+        if 0 <= sample.positive_argmax_distance <= allowed_distance:
+            accepted_samples.append(sample)
+        else:
+            distance_rejected_samples.append(sample)
+    rejected_samples = base_rejected_samples + distance_rejected_samples
+    distribution = np.zeros((HEATMAP_HEIGHT, HEATMAP_WIDTH), dtype=np.int32)
+    for sample in accepted_samples:
+        distribution[sample.heatmap_y, sample.heatmap_x] += 1
+    strict_train_pool_count = sum(
+        sample.capture_split == "train"
+        and sample.positive_argmax_distance == 0
+        for sample in accepted_samples
+    )
+    relaxed_train_pool_count = sum(
+        sample.capture_split == "train"
+        and sample.positive_argmax_distance == 1
+        for sample in accepted_samples
+    )
+    if relaxed_train_pool_count > strict_train_pool_count:
+        raise RuntimeError(
+            "한 epoch의 relaxed-d1 target 수가 strict target 수보다 많습니다: "
+            f"{relaxed_train_pool_count}/{strict_train_pool_count}"
+        )
     required_per_cell = args.samples_per_cell if args.samples_per_cell else 3
     if not bool(np.all(distribution >= required_per_cell)):
         distribution_summary = summarize_distribution_gap(
@@ -1787,6 +1821,14 @@ def run_training(args: argparse.Namespace) -> None:
             "minimum_target_event_pixels": args.min_target_event_pixels,
             "minimum_target_event_ratio": args.min_target_event_ratio,
             "require_target_positive_argmax": args.require_target_positive_argmax,
+            "maximum_train_positive_argmax_distance": maximum_train_distance,
+            "validation_positive_argmax_distance": 0,
+        },
+        "training_gate_distribution": {
+            "strict_d0": strict_train_pool_count,
+            "relaxed_d1": relaxed_train_pool_count,
+            "relaxed_per_epoch_cap": strict_train_pool_count,
+            "d_ge_2": 0,
         },
         "samples_per_cell": args.samples_per_cell,
         "split_strategy": args.split_strategy,
@@ -1927,6 +1969,9 @@ def run_training(args: argparse.Namespace) -> None:
                 args.min_train_target_event_ratio
             ),
             "require_target_positive_argmax": args.require_target_positive_argmax,
+            "maximum_train_positive_argmax_distance": maximum_train_distance,
+            "strict_train_target_count": strict_train_pool_count,
+            "relaxed_d1_train_target_count": relaxed_train_pool_count,
             "split_strategy": args.split_strategy,
             "test_evaluated": args.evaluate_test,
             "ignored_test_sample_count": ignored_test_sample_count,
@@ -1989,6 +2034,9 @@ def run_training(args: argparse.Namespace) -> None:
                 args.min_train_target_event_ratio
             ),
             "require_target_positive_argmax": args.require_target_positive_argmax,
+            "maximum_train_positive_argmax_distance": maximum_train_distance,
+            "strict_train_target_count": strict_train_pool_count,
+            "relaxed_d1_train_target_count": relaxed_train_pool_count,
             "split_strategy": args.split_strategy,
             "test_evaluated": args.evaluate_test,
             "ignored_test_sample_count": ignored_test_sample_count,
@@ -2231,6 +2279,17 @@ def parse_args() -> argparse.Namespace:
         "--require-target-positive-argmax",
         action=argparse.BooleanOptionalAction,
         default=DEFAULT_REQUIRE_TARGET_POSITIVE_ARGMAX,
+    )
+    parser.add_argument(
+        "--max-train-positive-argmax-distance",
+        type=int,
+        choices=(0, 1, 2, 3),
+        default=0,
+        help=(
+            "Train에만 허용할 Positive Argmax Chebyshev 거리. Validation/Test는 "
+            "항상 d=0이다. A 승인 범위는 0~1이며, 2~3은 승인 요청 근거를 만드는 "
+            "사전 실험 전용이라 납품 후보 학습에 쓰지 않는다."
+        ),
     )
     parser.add_argument(
         "--split-strategy",

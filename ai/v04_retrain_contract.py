@@ -14,6 +14,15 @@ ROOT = Path(__file__).resolve().parents[1]
 MODEL_VERSION = "model_v04"
 COLLECTION_VERSION = "v04_retrain_1"
 TARGET_DIRECTORY = ROOT / "ai/dataset_samples_target_v04_private"
+RELAXED_D1_TARGET_DIRECTORY = (
+    ROOT / "ai/dataset_samples_target_v04_relaxed_d1_private"
+)
+# A_TO_B_V05_TRAINING_GATE_APPROVAL_001 §2는 d>=2를 아직 승인하지 않았다.
+# 아래 경로는 승인 요청의 근거를 만들기 위한 사전 실험 전용이며, A 승인 전에는
+# 납품 후보 학습이나 model_v04 정본 weight 승격에 사용하지 않는다.
+PREAPPROVAL_D3_TARGET_DIRECTORY = (
+    ROOT / "ai/dataset_samples_target_v04_preapproval_relaxed_private"
+)
 NO_TARGET_DIRECTORY = ROOT / "ai/no_target_samples_v04_private"
 EXISTING_TARGET_DIRECTORY = ROOT / "ai/dataset_samples_target_v03_strict"
 EXISTING_NO_TARGET_DIRECTORY = ROOT / "ai/no_target_samples_v03"
@@ -32,6 +41,38 @@ class CaptureSessionSpec:
     minimum_per_cell: int
     condition: str
     save_cooldown_frames: int = 3
+
+
+RELAXED_D1_SESSION = CaptureSessionSpec(
+    "v04_target_train_relaxed_d1",
+    "target",
+    "train",
+    256,
+    4,
+    (
+        "blue marker; training-only relaxed-d1; continuous horizontal vertical "
+        "diagonal motion; slow medium fast; no laser"
+    ),
+    save_cooldown_frames=1,
+)
+
+
+# 사전 실험 전용 Session. TARGET_SESSIONS/ALL_SESSIONS/SESSION_BY_ID/
+# NO_TARGET_SESSIONS 에 넣지 않는다. 납품 검증기가 이 Session을 자동으로
+# 요구하거나 후보 학습에 끌어가면 안 되기 때문이다.
+PREAPPROVAL_D3_SESSION = CaptureSessionSpec(
+    "v04_target_train_preapproval_relaxed",
+    "target",
+    "train",
+    512,
+    8,
+    (
+        "blue marker; pre-approval relaxed ratio 0.03 and distance <=3; "
+        "continuous horizontal vertical diagonal motion; slow medium fast; "
+        "no laser"
+    ),
+    save_cooldown_frames=1,
+)
 
 
 TARGET_SESSIONS = (
