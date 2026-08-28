@@ -1,0 +1,24 @@
+{
+  "document_id": "MODEL_V04_TEMPORAL_GATE_VALIDATION_001",
+  "selection_scope": "fresh_validation_sequences_only",
+  "external_test_used": false,
+  "checkpoint": "weights/v04_candidates/candidate_e.pt",
+  "calibration_mode": "target_plus_motion_negative",
+  "score_th": 1,
+  "score_metrics": {
+    "target_count": 270,
+    "no_target_count": 270,
+    "score_auc": 0.7162962962962963,
+    "tpr": 0.9555555555555556,
+    "fpr": 0.6481481481481481,
+    "target_true_positive_count": 258,
+    "no_target_false_positive_count": 175,
+    "target_cell_accuracy": 0.26666666666666666,
+    "position_error_median_px": 8.0,
+    "position_error_p95_px": 32.0
+  },
+  "status": "FAIL",
+  "selected_gate": null,
+  "candidate_count": 110,
+  "passing_candidate_count": 0
+}

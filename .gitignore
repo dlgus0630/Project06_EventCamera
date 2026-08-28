@@ -12,12 +12,18 @@ ai/dataset_samples_target_v03_strict/
 ai/no_target_samples/
 ai/no_target_samples_v03/
 ai/temporal_sequences_v03_private/
+ai/dataset_samples_target_v04_private/
+ai/no_target_samples_v04_private/
+ai/temporal_gate_validation_v04_private/
 archive/
 
 # Intermediate training candidates
 results/model/
 results/strict_candidates/
+results/v04_candidates/
+results/v04_delivery_staging/
 weights/strict_candidates/
+weights/v04_candidates/
 results/model_v01_*
 results/model_v02_*
 results/model_v03_candidate_*

@@ -41,6 +41,30 @@ PS의 N프레임 연속·위치 반경 R 게이트 튜닝을 위해 무표적 mo
 원본 시퀀스와 ZIP은 공개 Git에서 제외하며, Manifest·수집/검증 코드·회신 문서만
 버전 관리한다. 이 시퀀스는 시간축 게이트 평가 전용이며 재학습에 사용하지 않는다.
 
+## model_v04 재학습 진행 결과 (A v05 라운드)
+
+A는 기존 외부 연속 Test 540개를 전수 검증한 뒤 시간축 Gate만으로 목표를 만족하지 못해
+새 `model_v04 / weight_v04 / golden_v04 / testvec_v04` 재학습을 요청했다. 외부 540개는
+SHA Lock과 Session ID 차단으로 학습·Calibration·후보 선택에서 제외한다.
+
+- 촬영 실행기: `ai/collect_v04_session.py`
+- 촬영·평가 전체 절차: `ai/V05_MODEL_V04_RETRAIN_RUNBOOK.md`
+- Dataset 검증·Manifest: `ai/verify_v04_dataset.py`
+- 후보 A/B/C 및 추가 D/E/F: `ai/run_v04_candidates.py`
+- 연속 Validation Gate 선택: `ai/select_v04_temporal_gate.py`
+- 외부 Test 최종 1회 평가: `ai/eval_temporal_external_v04.py`
+
+새 Dataset은 target Train/Validation `1024/256`, no-target Train/Validation
+`960/270`이며 Session 누수·외부 Test 사용·Laser Label은 모두 0건이다. A/B/C와
+추가 D/E/F를 Test-blind로 비교했고, INT8 Validation 추천은 candidate E와
+Train target+motion-negative Calibration 조합이었다.
+
+연속 Validation 540프레임 결과는 AUC `0.7163`, TPR `95.56%`, FPR `64.81%`,
+표적 Cell Accuracy `26.67%`, 위치 오차 median/p95 `8/32 px`로 Gate 기준에
+미달했다. 따라서 외부 Test 540개는 열지 않았고 v04를 FINAL로 승격하지 않았다.
+현재 정본은 계속 v03이며 자세한 수치와 다음 조치는
+`handoff/B_TO_A_V05_INTERIM_FAILURE_001.md`에 기록한다.
+
 ## 저장소 구성
 
 ```text
@@ -70,12 +94,14 @@ python -m pip install -r requirements.txt
 ## 자체 검증
 
 ```bash
-python ai/train.py --mode self-test
-python ai/verify_b_delivery.py --root . --archive results/b_deliver_v03.zip
+PYTHONPATH=ai ./.venv/bin/python ai/train.py --mode self-test
+PYTHONPATH=ai ./.venv/bin/python ai/test_v04_retrain_pipeline.py
+PYTHONPATH=ai ./.venv/bin/python ai/verify_v04_dataset.py --mode preflight
 ```
 
-정상 전달물은 Version Lock·Manifest checksum·OIHW INT8 Weight·Q24 Multiplier와
-case00~02의 Conv1~4 출력을 bit-exact로 통과합니다.
+최종 v04 전달물이 생성된 뒤에는 `ai/verify_b_delivery.py`가 Version Lock·Manifest
+checksum·ZIP sidecar·OIHW INT8 Weight·Q24 Multiplier와 case00~02의 Conv1~4 출력을
+bit-exact로 검증합니다.
 
 ## 알려진 제한
 
@@ -83,3 +109,7 @@ case00~02의 Conv1~4 출력을 bit-exact로 통과합니다.
 입력은 색상 영상이 아니라 positive/negative grayscale event이므로, max score만으로
 손·배경 움직임과 파란 표적을 안정적으로 분리하지 못합니다. Held-out Validation의
 무표적 판별 AUC는 0.2972이며, 자세한 조건은 `handoff/B_MODEL_HANDOFF.md`를 참조합니다.
+model_v04 후보는 새 Hard Negative 학습으로 연속 Validation TPR을 95% 이상으로
+올렸지만 FPR과 위치 일반화 기준을 충족하지 못했다. 동일 strict 품질 Gate가 빠른
+움직임에서 이벤트 최대 Cell과 현재 마커 Cell이 다른 Frame을 제외하므로, 다음 학습에는
+해당 Training-only Frame을 사용할 수 있는지 A의 Dataset Gate 승인이 필요하다.

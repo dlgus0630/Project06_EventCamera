@@ -1,0 +1,32 @@
+{
+  "document_id": "MODEL_V04_EXTERNAL_TEST_LOCK_001",
+  "request_document": "A_TO_B_V05_RETRAIN_REQUEST_001",
+  "training_allowed": false,
+  "calibration_allowed": false,
+  "candidate_selection_allowed": false,
+  "allowed_use": "one final evaluation after validation-only candidate and SCORE_TH/N/R selection",
+  "archive": {
+    "path": "results/b_to_a_temporal_sequences_v03_001.zip",
+    "sha256": "27623a2641b7746c9da8cabc1241a7af30f8c28c32b3d056c38ac5bf92a00cf1"
+  },
+  "combined_manifest": {
+    "path": "results/temporal_sequences_v03_manifest.json",
+    "sha256": "de41529b1f328352979544397f9810f8185ed09aa6cc440f6b376c750edaf92f",
+    "dataset_content_sha256": "ff7d28e5c6120b637794db30a98f47f935a338e00f2d3d3d2e030c952fd68d2f"
+  },
+  "initial_checkpoint": {
+    "path": "weights/tiny_cnn_fp32_model_v03.pt",
+    "sha256": "7592abb6ee06a3b41650e8013aefc4f4dcfbb556d1fc3cc66e7e185ab627ff53"
+  },
+  "sequence_ids": [
+    "nt_seq_01_hand_motion",
+    "nt_seq_02_white_object_motion",
+    "nt_seq_03_shadow_background_motion",
+    "tgt_seq_01_horizontal",
+    "tgt_seq_02_vertical_diagonal",
+    "tgt_seq_03_speed_change"
+  ],
+  "sample_count": 540,
+  "no_target_sample_count": 270,
+  "target_sample_count": 270
+}

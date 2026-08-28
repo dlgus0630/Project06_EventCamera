@@ -21,6 +21,7 @@ import numpy as np
 from dataset import (
     BASE_SPEC_VERSION,
     COLLECTION_VERSION,
+    SUPPORTED_COLLECTION_VERSIONS,
     LABEL_SOURCE_TARGET_MARKER,
     CameraConfig,
     CaptureMetadata,
@@ -232,6 +233,9 @@ def save_completed_sequence(
     capture_split: str,
     environment_note: str,
     detector_settings: dict[str, float | int],
+    collection_version: str = COLLECTION_VERSION,
+    model_version: str = "model_v03",
+    candidate_selection_allowed: bool = False,
 ) -> Path:
     frame_count = len(records)
     validate_sequence_length(frame_count)
@@ -249,6 +253,7 @@ def save_completed_sequence(
         camera_device=config.device,
         camera_fps=float(config.fps),
         environment_note=environment_note,
+        collection_version=collection_version,
     )
     settings = {
         "purpose": "A_PS_TEMPORAL_GATE_N_R_TUNING",
@@ -260,6 +265,7 @@ def save_completed_sequence(
             "event_tensor_time_model": "single_adjacent_frame_difference",
             "nominal_frame_period_ms": 1000.0 / config.fps,
             "training_allowed": False,
+            "candidate_selection_allowed": candidate_selection_allowed,
         },
         "camera": {
             "device": config.device,
@@ -295,6 +301,7 @@ def save_completed_sequence(
                 camera_fps=float(config.fps),
                 environment_note=environment_note,
                 captured_at_utc=record.captured_at_utc,
+                collection_version=collection_version,
             )
             audit_image = build_audit_image(
                 record.frame_bgr,
@@ -342,13 +349,23 @@ def save_completed_sequence(
             frame_count,
         )
         summary = {
-            "document_id": "B_TEMPORAL_SEQUENCE_SUMMARY_V03",
+            "document_id": (
+                "B_TEMPORAL_GATE_VALIDATION_SUMMARY_V04"
+                if candidate_selection_allowed
+                else "B_TEMPORAL_SEQUENCE_SUMMARY_V03"
+            ),
             "base_spec_version": BASE_SPEC_VERSION,
-            "collection_version": COLLECTION_VERSION,
-            "model_version": "model_v03",
+            "collection_version": collection_version,
+            "model_version": model_version,
             "sequence_id": sequence_id,
             "kind": kind,
-            "purpose": "A PS temporal gate N/R tuning; never use for retraining",
+            "purpose": (
+                "Validation-only SCORE_TH/N/R selection; never use for training"
+                if candidate_selection_allowed
+                else "A PS temporal gate N/R tuning; never use for retraining"
+            ),
+            "training_allowed": False,
+            "candidate_selection_allowed": candidate_selection_allowed,
             "frame_count": frame_count,
             "camera_fps": config.fps,
             "event_tensor_time_model": "single_adjacent_frame_difference",
@@ -562,6 +579,9 @@ def collect(args: argparse.Namespace) -> None:
                 capture_split=args.capture_split,
                 environment_note=args.environment_note,
                 detector_settings=detector_settings,
+                collection_version=args.collection_version,
+                model_version=args.model_version,
+                candidate_selection_allowed=args.candidate_selection_allowed,
             )
             print(f"[PASS] 연속 시퀀스 저장 완료: {output_directory}")
             print(
@@ -622,6 +642,21 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--sequence-id")
     parser.add_argument("--frames", type=int, default=90)
     parser.add_argument("--output-root", type=Path, default=DEFAULT_OUTPUT_ROOT)
+    parser.add_argument(
+        "--collection-version",
+        choices=tuple(sorted(SUPPORTED_COLLECTION_VERSIONS)),
+        default=COLLECTION_VERSION,
+    )
+    parser.add_argument(
+        "--model-version",
+        choices=("model_v03", "model_v04"),
+        default="model_v03",
+    )
+    parser.add_argument(
+        "--candidate-selection-allowed",
+        action=argparse.BooleanOptionalAction,
+        default=False,
+    )
     parser.add_argument("--device", type=int, default=2)
     parser.add_argument("--width", type=int, default=640)
     parser.add_argument("--height", type=int, default=480)

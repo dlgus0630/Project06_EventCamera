@@ -20,6 +20,12 @@ from export_b_delivery import (
     load_model,
     run_integer_inference,
 )
+from v04_retrain_contract import (
+    MODEL_VERSION,
+    assert_external_sessions_absent,
+    manifest_samples,
+    sample_path_index,
+)
 
 
 def infer_max_score(input_tensor_hwc: np.ndarray, quantization) -> int:
@@ -86,6 +92,35 @@ def choose_youden_threshold(
     )
 
 
+def choose_validation_operating_threshold(
+    target_scores: list[int],
+    no_target_scores: list[int],
+) -> dict[str, float | int | str]:
+    candidates = [
+        threshold_metrics(target_scores, no_target_scores, score_th)
+        for score_th in range(-128, 128)
+    ]
+    eligible = [
+        metrics
+        for metrics in candidates
+        if metrics["true_positive_rate"] >= 0.95
+    ]
+    if eligible:
+        selected = min(
+            eligible,
+            key=lambda metrics: (
+                metrics["false_positive_rate"],
+                -metrics["true_positive_rate"],
+                -metrics["score_th"],
+            ),
+        )
+        policy = "MIN_FPR_SUBJECT_TO_TPR_GE_0.95"
+    else:
+        selected = choose_youden_threshold(target_scores, no_target_scores)
+        policy = "FALLBACK_YOUDEN_TPR_0.95_UNREACHABLE"
+    return {**selected, "policy": policy}
+
+
 def write_json(path: Path, payload: dict[str, object]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary_path = path.with_suffix(path.suffix + ".tmp")
@@ -102,6 +137,7 @@ def write_markdown(path: Path, payload: dict[str, object]) -> None:
     default_metrics = payload["threshold_metrics"]["default_0"]
     p99_metrics = payload["threshold_metrics"]["no_target_p99"]
     youden_metrics = payload["threshold_metrics"]["best_youden"]
+    selected_metrics = payload["threshold_metrics"]["selected_validation"]
     diagnostic = payload["diagnostic_all_accepted"]
     report = f"""# SCORE_TH INT8 Calibration Report
 
@@ -127,6 +163,7 @@ def write_markdown(path: Path, payload: dict[str, object]) -> None:
 - `SCORE_TH=0`: TPR `{default_metrics['true_positive_rate']:.4f}`, FPR `{default_metrics['false_positive_rate']:.4f}`
 - `SCORE_TH={p99_metrics['score_th']}`: TPR `{p99_metrics['true_positive_rate']:.4f}`, FPR `{p99_metrics['false_positive_rate']:.4f}`
 - Youden 진단 후보 `{youden_metrics['score_th']}`: TPR `{youden_metrics['true_positive_rate']:.4f}`, FPR `{youden_metrics['false_positive_rate']:.4f}`
+- Validation 고정값 `{selected_metrics['score_th']}`: TPR `{selected_metrics['true_positive_rate']:.4f}`, FPR `{selected_metrics['false_positive_rate']:.4f}` (`{selected_metrics['policy']}`)
 
 ## 전체 수집분 진단
 
@@ -138,10 +175,8 @@ def write_markdown(path: Path, payload: dict[str, object]) -> None:
 
 ## 판정
 
-Held-out 분리도와 전체 수집분 진단 사이에 차이가 있어 일반화된 임계값으로 동결하기에는
-근거가 부족하다. 따라서 p99와 Youden 값은 **측정 결과일 뿐 확정 SCORE_TH가 아니다.**
-A가 별도 정책 또는 Change Request를 승인하기 전까지 공통 규격 기본값 `SCORE_TH=0`을
-유지하고, 본 보고서를 A의 미해결 질의에 대한 실측 회신으로 전달한다.
+외부 Test를 보지 않은 Validation에서 위 `selected_validation` SCORE_TH를 고정한다.
+이후 strict Test와 V04 외부 540개 평가에서는 이 값을 변경하지 않는다.
 """
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary_path = path.with_suffix(path.suffix + ".tmp")
@@ -154,7 +189,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--checkpoint",
         type=Path,
-        default=Path("weights/tiny_cnn_fp32_model_v03.pt"),
+        default=Path("weights/tiny_cnn_fp32_model_v04.pt"),
     )
     parser.add_argument(
         "--target-dir",
@@ -162,40 +197,77 @@ def parse_args() -> argparse.Namespace:
         default=Path("ai/dataset_samples_target_v03_strict"),
     )
     parser.add_argument(
+        "--additional-target-dir",
+        type=Path,
+        action="append",
+        default=[Path("ai/dataset_samples_target_v04_private")],
+    )
+    parser.add_argument(
         "--no-target-dir",
         type=Path,
         default=Path("ai/no_target_samples_v03"),
     )
     parser.add_argument(
+        "--additional-no-target-dir",
+        type=Path,
+        action="append",
+        default=[Path("ai/no_target_samples_v04_private")],
+    )
+    parser.add_argument(
         "--split-manifest",
         type=Path,
-        default=Path("results/model_v03_split.json"),
+        default=Path("results/model_v04_split.json"),
     )
     parser.add_argument(
         "--evaluation-split",
-        choices=("validation", "test"),
-        default="test",
+        choices=("validation",),
+        default="validation",
+    )
+    parser.add_argument(
+        "--calibration-mode",
+        choices=("target_only", "target_plus_motion_negative"),
+        default=None,
     )
     parser.add_argument(
         "--json-output",
         type=Path,
-        default=Path("results/model_v03_score_th_calibration.json"),
+        default=Path("results/model_v04_score_th_calibration.json"),
     )
     parser.add_argument(
         "--report-output",
         type=Path,
-        default=Path("results/model_v03_score_th_calibration_report.md"),
+        default=Path("results/model_v04_score_th_calibration_report.md"),
     )
     return parser.parse_args()
 
 
 def main() -> None:
     args = parse_args()
+    for output in (args.json_output, args.report_output):
+        if output.exists():
+            raise FileExistsError(
+                f"Validation 고정 결과를 덮어쓰지 않습니다: {output}"
+            )
     checkpoint, model = load_model(args.checkpoint)
-    _, target_samples, target_errors, _ = inspect_dataset_directory(args.target_dir)
-    _, no_target_samples, no_target_errors = inspect_no_target_directory(
-        args.no_target_dir
-    )
+    if checkpoint.get("model_version") != MODEL_VERSION:
+        raise RuntimeError("SCORE_TH Calibration은 model_v04만 허용합니다.")
+    target_samples = []
+    target_errors = []
+    target_directories = [args.target_dir, *args.additional_target_dir]
+    for directory in dict.fromkeys(target_directories):
+        _, samples, errors, _ = inspect_dataset_directory(directory)
+        target_samples.extend(samples)
+        target_errors.extend(errors)
+    no_target_samples = []
+    no_target_errors = []
+    no_target_directories = [
+        args.no_target_dir,
+        *args.additional_no_target_dir,
+    ]
+    for directory in dict.fromkeys(no_target_directories):
+        _, samples, errors = inspect_no_target_directory(directory)
+        no_target_samples.extend(samples)
+        no_target_errors.extend(errors)
     errors = target_errors + no_target_errors
     if errors:
         summary = "; ".join(
@@ -204,8 +276,16 @@ def main() -> None:
         raise RuntimeError(f"Calibration Dataset 형식 오류: {summary}")
     if not target_samples or not no_target_samples:
         raise RuntimeError("Target/No-target Dataset이 모두 필요합니다.")
+    assert_external_sessions_absent([*target_samples, *no_target_samples])
 
     manifest = json.loads(args.split_manifest.read_text(encoding="utf-8"))
+    if manifest.get("model_version") != MODEL_VERSION:
+        raise RuntimeError("Split Manifest가 model_v04가 아닙니다.")
+    calibration_mode = args.calibration_mode or manifest.get("calibration_mode")
+    if calibration_mode not in {"target_only", "target_plus_motion_negative"}:
+        raise RuntimeError(
+            "Split Manifest에 Validation 선택 Calibration mode가 없습니다."
+        )
     quality = manifest["quality_range"]
     accepted_target_samples, _, _ = build_quality_distribution(
         target_samples,
@@ -224,32 +304,37 @@ def main() -> None:
             quality.get("minimum_target_event_ratio", 0.0)
         ),
     )
-    target_by_path = {sample.path: sample for sample in accepted_target_samples}
-    no_target_by_path = {sample.path: sample for sample in no_target_samples}
-    calibration_paths = [Path(path) for path in manifest["splits"]["train"]]
-    evaluation_target_paths = [
-        Path(path) for path in manifest["splits"][args.evaluation_split]
+    target_by_path = sample_path_index(accepted_target_samples)
+    no_target_by_path = sample_path_index(no_target_samples)
+    calibration_paths = manifest["splits"]["train"]
+    evaluation_target_paths = manifest["splits"][args.evaluation_split]
+    evaluation_no_target_paths = manifest["no_target_splits"][
+        args.evaluation_split
     ]
-    evaluation_no_target_paths = [
-        Path(path)
-        for path in manifest["no_target_splits"][args.evaluation_split]
-    ]
-    required_paths = calibration_paths + evaluation_target_paths
-    missing_target = [path for path in required_paths if path not in target_by_path]
-    missing_no_target = [
-        path for path in evaluation_no_target_paths if path not in no_target_by_path
-    ]
-    if missing_target or missing_no_target:
-        missing = (missing_target + missing_no_target)[0]
-        raise RuntimeError(f"Split Manifest Sample 누락 또는 품질 불일치: {missing}")
-
-    calibration_samples = [target_by_path[path] for path in calibration_paths]
-    evaluation_target_samples = [
-        target_by_path[path] for path in evaluation_target_paths
-    ]
-    evaluation_no_target_samples = [
-        no_target_by_path[path] for path in evaluation_no_target_paths
-    ]
+    calibration_no_target_paths = (
+        manifest["no_target_splits"]["train"]
+        if calibration_mode == "target_plus_motion_negative"
+        else []
+    )
+    calibration_samples = manifest_samples(
+        target_by_path, calibration_paths, "Calibration target"
+    )
+    if calibration_mode == "target_plus_motion_negative":
+        calibration_samples.extend(
+            manifest_samples(
+                no_target_by_path,
+                calibration_no_target_paths,
+                "Calibration no-target",
+            )
+        )
+    evaluation_target_samples = manifest_samples(
+        target_by_path, evaluation_target_paths, "Validation target"
+    )
+    evaluation_no_target_samples = manifest_samples(
+        no_target_by_path,
+        evaluation_no_target_paths,
+        "Validation no-target",
+    )
     if not evaluation_target_samples or not evaluation_no_target_samples:
         raise RuntimeError("평가 Split에 Target/No-target Sample이 모두 필요합니다.")
 
@@ -278,12 +363,16 @@ def main() -> None:
         "base_spec_version": checkpoint.get("base_spec_version"),
         "checkpoint": str(args.checkpoint),
         "target_dir": str(args.target_dir),
+        "target_directories": [str(path) for path in target_directories],
         "no_target_dir": str(args.no_target_dir),
+        "no_target_directories": [
+            str(path) for path in no_target_directories
+        ],
         "score_domain": "RTL_INT8_INTEGER_GOLDEN_CONV4_MAX",
         "comparison": "score > SCORE_TH",
         "split_manifest": str(args.split_manifest),
         "evaluation_split": args.evaluation_split,
-        "quantization_calibration_split": "train_target",
+        "quantization_calibration_split": calibration_mode,
         "quantization_calibration_sample_count": len(calibration_samples),
         "target_scores": target_scores,
         "no_target_scores": no_target_scores,
@@ -299,6 +388,10 @@ def main() -> None:
                 p99_candidate,
             ),
             "best_youden": choose_youden_threshold(
+                target_scores,
+                no_target_scores,
+            ),
+            "selected_validation": choose_validation_operating_threshold(
                 target_scores,
                 no_target_scores,
             ),

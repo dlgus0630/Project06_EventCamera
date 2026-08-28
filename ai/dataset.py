@@ -44,6 +44,10 @@ LABEL_SOURCE_TARGET_MARKER = "TARGET_MARKER"
 REJECTED_LABEL_SOURCES = frozenset({"RED_LASER", "LASER", "RED_LASER_DOT"})
 NO_TARGET_SAMPLE_PURPOSE = "NO_TARGET_SCORE_TH"
 COLLECTION_VERSION = "v03_reshoot_1"
+V04_COLLECTION_VERSION = "v04_retrain_1"
+SUPPORTED_COLLECTION_VERSIONS = frozenset(
+    {COLLECTION_VERSION, V04_COLLECTION_VERSION}
+)
 CAPTURE_SPLITS = frozenset({"train", "validation", "test"})
 DEFAULT_MAXIMUM_ACTIVE_PIXELS = 1_800
 DEFAULT_REQUIRE_TARGET_POSITIVE_ARGMAX = False
@@ -89,7 +93,7 @@ class TargetDetection:
 
 @dataclass(frozen=True)
 class CaptureMetadata:
-    """v03 재촬영 Sample의 누수 방지용 촬영 출처."""
+    """재촬영 Sample의 누수 방지용 촬영 출처."""
 
     session_id: str
     split: str
@@ -98,6 +102,7 @@ class CaptureMetadata:
     camera_fps: float
     environment_note: str = ""
     captured_at_utc: str = ""
+    collection_version: str = COLLECTION_VERSION
 
 
 @dataclass(frozen=True)
@@ -170,7 +175,7 @@ def utc_now_text() -> str:
 
 
 def validate_capture_metadata(metadata: CaptureMetadata) -> None:
-    """v03 재촬영 Session 식별자와 Split을 저장 전에 검증한다."""
+    """재촬영 Session 식별자·Split·수집 버전을 저장 전에 검증한다."""
     if not SESSION_ID_PATTERN.fullmatch(metadata.session_id):
         raise ValueError(
             "session_id는 영문 소문자·숫자로 시작하고 소문자·숫자·_·-만 "
@@ -194,6 +199,12 @@ def validate_capture_metadata(metadata: CaptureMetadata) -> None:
             raise ValueError("captured_at_utc가 ISO-8601 형식이 아닙니다.") from error
         if captured_at.tzinfo is None:
             raise ValueError("captured_at_utc에는 UTC offset이 필요합니다.")
+    if metadata.collection_version not in SUPPORTED_COLLECTION_VERSIONS:
+        supported = ", ".join(sorted(SUPPORTED_COLLECTION_VERSIONS))
+        raise ValueError(
+            "지원하지 않는 collection_version: "
+            f"{metadata.collection_version}; 지원={supported}"
+        )
 
 
 def build_audit_image(frame_bgr: np.ndarray, mask: np.ndarray) -> np.ndarray:
@@ -251,7 +262,7 @@ def read_capture_metadata(
     sample: np.lib.npyio.NpzFile,
     sample_path: Path,
 ) -> tuple[str, str, str, str, str]:
-    """새 v03 메타데이터를 엄격히 읽되 기존 Sample은 legacy로 유지한다."""
+    """촬영 메타데이터를 엄격히 읽되 기존 Sample은 legacy로 유지한다."""
     required_keys = {
         "collection_version",
         "capture_session_id",
@@ -275,7 +286,7 @@ def read_capture_metadata(
     missing_keys = sorted(required_keys - set(sample.files))
     if missing_keys:
         raise ValueError(
-            f"v03 촬영 메타데이터 일부 누락: {', '.join(missing_keys)}"
+            f"촬영 메타데이터 일부 누락: {', '.join(missing_keys)}"
         )
 
     text_values: dict[str, str] = {}
@@ -292,10 +303,11 @@ def read_capture_metadata(
             raise ValueError(f"{name}은 문자열 Scalar여야 합니다.")
         text_values[name] = str(value.item())
 
-    if text_values["collection_version"] != COLLECTION_VERSION:
+    if text_values["collection_version"] not in SUPPORTED_COLLECTION_VERSIONS:
+        supported = ", ".join(sorted(SUPPORTED_COLLECTION_VERSIONS))
         raise ValueError(
             "collection_version 불일치: "
-            f"저장={text_values['collection_version']}, 필요={COLLECTION_VERSION}"
+            f"저장={text_values['collection_version']}, 지원={supported}"
         )
     metadata = CaptureMetadata(
         session_id=text_values["capture_session_id"],
@@ -305,6 +317,7 @@ def read_capture_metadata(
         camera_fps=float(sample["camera_fps"]),
         environment_note=text_values["environment_note"],
         captured_at_utc=text_values["captured_at_utc"],
+        collection_version=text_values["collection_version"],
     )
     if sample["camera_device"].shape != () or sample["camera_device"].dtype != np.int16:
         raise ValueError("camera_device는 int16 Scalar여야 합니다.")
@@ -352,7 +365,7 @@ def write_session_manifest(
     output_directory.mkdir(parents=True, exist_ok=True)
     manifest_path = output_directory / f"session_{metadata.session_id}.json"
     identity = {
-        "collection_version": COLLECTION_VERSION,
+        "collection_version": metadata.collection_version,
         "session_id": metadata.session_id,
         "capture_split": metadata.split,
         "sample_kind": sample_kind,
@@ -1050,7 +1063,9 @@ def save_dataset_sample(
         )
         payload.update(
             {
-                "collection_version": np.array(COLLECTION_VERSION),
+                "collection_version": np.array(
+                    capture_metadata.collection_version
+                ),
                 "capture_session_id": np.array(capture_metadata.session_id),
                 "capture_split": np.array(capture_metadata.split),
                 "captured_at_utc": np.array(captured_at_utc),
@@ -1372,7 +1387,9 @@ def save_no_target_sample(
         )
         payload.update(
             {
-                "collection_version": np.array(COLLECTION_VERSION),
+                "collection_version": np.array(
+                    capture_metadata.collection_version
+                ),
                 "capture_session_id": np.array(capture_metadata.session_id),
                 "capture_split": np.array(capture_metadata.split),
                 "captured_at_utc": np.array(captured_at_utc),
@@ -2008,6 +2025,7 @@ def run_collect_mode(
     maximum_area: float,
     output_directory: Path,
     auto_save: bool,
+    wait_for_start: bool,
     samples_per_cell: int,
     save_cooldown_frames: int,
     minimum_active_pixels: int,
@@ -2017,6 +2035,7 @@ def run_collect_mode(
     capture_session_id: str,
     capture_split: str,
     environment_note: str,
+    collection_version: str,
     debug_snapshot_output: Path,
     maximum_preview_frames: int = 0,
     minimum_target_event_pixels: int = 0,
@@ -2048,6 +2067,7 @@ def run_collect_mode(
         camera_device=config.device,
         camera_fps=float(config.fps),
         environment_note=environment_note,
+        collection_version=collection_version,
     )
     validate_capture_metadata(session_template)
 
@@ -2172,6 +2192,7 @@ def run_collect_mode(
     next_sample_index = find_next_sample_index(output_directory)
     frame_count = 0
     last_saved_frame = -save_cooldown_frames
+    started = not (wait_for_start and auto_save)
     detected_frame_count = 0
     active_range_frame_count = 0
     target_positive_frame_count = 0
@@ -2356,6 +2377,16 @@ def run_collect_mode(
                 interpolation=cv2.INTER_NEAREST,
             )
 
+            if not started:
+                cv2.putText(
+                    preview,
+                    "PRESS S TO START",
+                    (10, preview.shape[0] // 2),
+                    cv2.FONT_HERSHEY_SIMPLEX,
+                    1.2,
+                    (0, 255, 255),
+                    3,
+                )
             cv2.imshow("Dataset Collection Preview", preview)
             cv2.imshow("Target Marker Mask", target_mask)
             cv2.imshow("Dataset Event Activity", event_view)
@@ -2385,6 +2416,12 @@ def run_collect_mode(
                 )
             if key == ord("q"):
                 break
+            if not started:
+                if key == ord("s"):
+                    started = True
+                    last_saved_frame = frame_count
+                    print("균형 자동수집 시작")
+                continue
             if maximum_preview_frames and frame_count >= maximum_preview_frames:
                 print(f"Preview Frame 목표 도달: {maximum_preview_frames}개")
                 break
@@ -2496,6 +2533,7 @@ def run_collect_mode(
                     camera_device=config.device,
                     camera_fps=float(config.fps),
                     environment_note=environment_note,
+                    collection_version=collection_version,
                 ),
                 audit_image=build_audit_image(preview, target_mask),
                 target_marker_area=detection.area,
@@ -2586,6 +2624,7 @@ def run_collect_no_target_mode(
     target_maximum_area: float,
     output_directory: Path,
     auto_save: bool,
+    wait_for_start: bool,
     maximum_samples: int,
     save_cooldown_frames: int,
     minimum_active_pixels: int,
@@ -2593,6 +2632,7 @@ def run_collect_no_target_mode(
     capture_session_id: str,
     capture_split: str,
     environment_note: str,
+    collection_version: str,
 ) -> None:
     """실제 표적 마커가 없는 프레임의 Event Tensor를 수집한다."""
     if maximum_samples < 1:
@@ -2612,6 +2652,7 @@ def run_collect_no_target_mode(
         camera_device=config.device,
         camera_fps=float(config.fps),
         environment_note=environment_note,
+        collection_version=collection_version,
     )
     validate_capture_metadata(session_template)
 
@@ -2679,6 +2720,7 @@ def run_collect_no_target_mode(
     next_sample_index = find_next_sample_index(output_directory)
     frame_count = 0
     last_saved_frame = -save_cooldown_frames
+    started = not (wait_for_start and auto_save)
 
     try:
         while True:
@@ -2716,11 +2758,27 @@ def run_collect_no_target_mode(
                 color,
                 2,
             )
+            if not started:
+                cv2.putText(
+                    preview,
+                    "PRESS S TO START",
+                    (10, preview.shape[0] // 2),
+                    cv2.FONT_HERSHEY_SIMPLEX,
+                    1.2,
+                    (0, 255, 255),
+                    3,
+                )
             cv2.imshow("No-target Collection Preview", preview)
             cv2.imshow("Target Marker Mask", mask)
             key = cv2.waitKey(1) & 0xFF
             if key == ord("q"):
                 break
+            if not started:
+                if key == ord("s"):
+                    started = True
+                    last_saved_frame = frame_count
+                    print("무표적 자동수집 시작")
+                continue
 
             eligible = (
                 detection is None
@@ -2753,6 +2811,7 @@ def run_collect_no_target_mode(
                     camera_device=config.device,
                     camera_fps=float(config.fps),
                     environment_note=environment_note,
+                    collection_version=collection_version,
                 ),
                 audit_image=build_audit_image(preview, mask),
             )
@@ -3107,6 +3166,15 @@ def parse_args() -> argparse.Namespace:
         default=None,
     )
     parser.add_argument(
+        "--collection-version",
+        choices=tuple(sorted(SUPPORTED_COLLECTION_VERSIONS)),
+        default=COLLECTION_VERSION,
+        help=(
+            "새 촬영 NPZ/Session Manifest에 기록할 수집 버전. "
+            "v04 재학습 촬영은 v04_retrain_1을 사용한다."
+        ),
+    )
+    parser.add_argument(
         "--snapshot-output",
         type=Path,
         default=Path("/tmp/event_camera_snapshot.jpg"),
@@ -3138,6 +3206,11 @@ def parse_args() -> argparse.Namespace:
         "--auto-save",
         action="store_true",
         help="collect 모드에서 8×8 Cell별 목표 수까지 자동 저장",
+    )
+    parser.add_argument(
+        "--wait-for-start",
+        action="store_true",
+        help="자동 저장 모드에서 S를 누르기 전까지 저장을 시작하지 않는다",
     )
     parser.add_argument(
         "--samples-per-cell",
@@ -3271,6 +3344,7 @@ def main() -> None:
             maximum_area=args.target_max_area,
             output_directory=output_directory,
             auto_save=args.auto_save,
+            wait_for_start=args.wait_for_start,
             samples_per_cell=args.samples_per_cell,
             save_cooldown_frames=args.save_cooldown_frames,
             minimum_active_pixels=args.min_active_pixels,
@@ -3280,6 +3354,7 @@ def main() -> None:
             capture_session_id=args.session_id,
             capture_split=args.capture_split,
             environment_note=args.environment_note,
+            collection_version=args.collection_version,
             debug_snapshot_output=args.snapshot_output,
             maximum_preview_frames=args.max_preview_frames,
             minimum_target_event_pixels=args.min_target_event_pixels,
@@ -3306,6 +3381,7 @@ def main() -> None:
             target_maximum_area=args.target_max_area,
             output_directory=output_directory,
             auto_save=args.auto_save,
+            wait_for_start=args.wait_for_start,
             maximum_samples=args.max_samples,
             save_cooldown_frames=args.save_cooldown_frames,
             minimum_active_pixels=args.min_active_pixels,
@@ -3313,6 +3389,7 @@ def main() -> None:
             capture_session_id=args.session_id,
             capture_split=args.capture_split,
             environment_note=args.environment_note,
+            collection_version=args.collection_version,
         )
     else:
         run_event_preview(config, noise_threshold=args.threshold)

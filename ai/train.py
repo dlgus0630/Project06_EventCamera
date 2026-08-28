@@ -46,22 +46,23 @@ from dataset import (
     inspect_dataset_directory,
     inspect_no_target_directory,
 )
+from v04_retrain_contract import assert_external_sessions_absent
 
 
 # 2026-08-25: 무표적(negative) Sample을 학습에 포함해 §16.1 SCORE_TH가 의미를
 # 갖도록 손실을 BCEWithLogitsLoss로 전환한 재학습분이다. 공통 지침 §13 Version
-# Lock에 따라 weight/golden/testvec과 함께 v03이다. 산출물 파일명과 체크포인트
-# provenance가 이 값을 따르므로 v03 결과를 model_v02_* 이름으로 내보내지 않는다.
+# v05 재학습 요청에 따라 weight/golden/testvec과 함께 v04이다. 산출물 파일명과
+# 체크포인트 provenance가 이 값을 따르며 기존 v03 정본은 덮어쓰지 않는다.
 # CNN 구조·출력 형상(8×8×1)·좌표 Mapping·Argmax 규칙은 A/B Freeze 그대로다.
-MODEL_VERSION = "model_v03"
+MODEL_VERSION = "model_v04"
 BASE_SPEC_VERSION = "common_v1.5"
 INPUT_NORMALIZATION = float(SIGNED_INT8_MAX)
 EXPECTED_PARAMETER_COUNT = 5_936
 # 2026-08-22 규격 정정: 실제 표적 중심 Label로 수집한 Dataset만 학습에 사용한다.
-DEFAULT_DATASET_CANDIDATES = (Path("ai/dataset_samples_target_v03"),)
-# SCORE_TH 보정 및 v03 score margin 학습용 무표적 Sample.
+DEFAULT_DATASET_CANDIDATES = (Path("ai/dataset_samples_target_v03_strict"),)
+# SCORE_TH 보정 및 score margin 학습용 기존 무표적 Sample.
 DEFAULT_NO_TARGET_DIR = Path("ai/no_target_samples_v03")
-# 최종 v03은 위치 분류와 절대 score 분리를 별도 항으로 학습한다. 기존 v03의
+# 최종 v04는 위치 분류와 절대 score 분리를 별도 항으로 학습한다. 기존 v03의
 # BCEWithLogitsLoss 단일 손실은 Test score margin이 0.0016으로 붕괴했으므로
 # 재현 비교용 선택지로만 남긴다.
 DEFAULT_LOSS = "hybrid"
@@ -75,7 +76,7 @@ DEFAULT_MINIMUM_TARGET_POSITIVE_PIXELS = 3
 DEFAULT_MAXIMUM_ACTIVE_PIXELS = 1_800
 DEFAULT_REQUIRE_TARGET_POSITIVE_ARGMAX = False
 DEFAULT_SPLIT_STRATEGY = "session"
-DEFAULT_INIT_CHECKPOINT = Path("weights/tiny_cnn_fp32_model_v02.pt")
+DEFAULT_INIT_CHECKPOINT = Path("weights/tiny_cnn_fp32_model_v03.pt")
 DEFAULT_FREEZE_BACKBONE = True
 DEFAULT_LEARNING_RATE = 2e-4
 DEFAULT_EPOCHS = 200
@@ -348,6 +349,7 @@ class EventHeatmapDataset(Dataset[tuple[torch.Tensor, torch.Tensor]]):
         self,
         samples: list[DatasetSampleInfo],
         no_target_samples: list[NoTargetSampleInfo] | None = None,
+        balance_classes: bool = False,
         augment_d4: bool = False,
         augment_polarity_swap: bool = False,
         synthetic_target_count: int = 0,
@@ -356,7 +358,7 @@ class EventHeatmapDataset(Dataset[tuple[torch.Tensor, torch.Tensor]]):
         synthetic_amplitude_jitter: float = 0.25,
     ) -> None:
         # (NPZ 경로, Raster Class Index 또는 무표적을 뜻하는 None)
-        self.entries: list[tuple[Path, int | None]] = [
+        positive_entries: list[tuple[Path, int | None]] = [
             (
                 sample_info.path,
                 sample_info.heatmap_y * HEATMAP_WIDTH + sample_info.heatmap_x,
@@ -364,7 +366,25 @@ class EventHeatmapDataset(Dataset[tuple[torch.Tensor, torch.Tensor]]):
             for sample_info in samples
         ]
         negative_samples = no_target_samples or []
-        self.entries.extend((sample_info.path, None) for sample_info in negative_samples)
+        negative_entries: list[tuple[Path, int | None]] = [
+            (sample_info.path, None) for sample_info in negative_samples
+        ]
+        if balance_classes and positive_entries and negative_entries:
+            target_count = max(len(positive_entries), len(negative_entries))
+            positive_entries = [
+                positive_entries[index % len(positive_entries)]
+                for index in range(target_count)
+            ]
+            negative_entries = [
+                negative_entries[index % len(negative_entries)]
+                for index in range(target_count)
+            ]
+        self.entries = positive_entries + negative_entries
+        self.class_balance = {
+            "enabled": balance_classes,
+            "positive_entries": len(positive_entries),
+            "negative_entries": len(negative_entries),
+        }
         self.augment_d4 = augment_d4
         self.augment_polarity_swap = augment_polarity_swap
         self.synthetic_target_count = synthetic_target_count
@@ -731,6 +751,7 @@ def make_loader(
     shuffle: bool,
     seed: int,
     no_target_samples: list[NoTargetSampleInfo] | None = None,
+    balance_classes: bool = False,
     augment_d4: bool = False,
     augment_polarity_swap: bool = False,
     synthetic_target_count: int = 0,
@@ -744,6 +765,7 @@ def make_loader(
         EventHeatmapDataset(
             samples,
             no_target_samples,
+            balance_classes=balance_classes,
             augment_d4=augment_d4,
             augment_polarity_swap=augment_polarity_swap,
             synthetic_target_count=synthetic_target_count,
@@ -757,6 +779,48 @@ def make_loader(
         pin_memory=False,
         generator=generator,
     )
+
+
+def repeat_hard_negative_samples(
+    samples: list[NoTargetSampleInfo],
+    checkpoint_path: Path,
+    top_fraction: float,
+    repeats: int,
+) -> tuple[list[NoTargetSampleInfo], list[dict[str, object]]]:
+    """Repeat only the highest-scoring Train negatives, never Validation/Test."""
+    if top_fraction <= 0.0 or repeats <= 1 or not samples:
+        return list(samples), []
+    checkpoint = torch.load(checkpoint_path, map_location="cpu")
+    mining_model = TinyCNN()
+    mining_model.load_state_dict(checkpoint["model_state_dict"])
+    mining_model.eval()
+    scored: list[tuple[float, NoTargetSampleInfo]] = []
+    with torch.inference_mode():
+        for sample in samples:
+            with np.load(sample.path, allow_pickle=False) as payload:
+                input_hwc = payload["input_tensor"]
+            input_chw = np.ascontiguousarray(
+                np.transpose(input_hwc, (2, 0, 1))
+            )
+            input_tensor = torch.from_numpy(input_chw).to(torch.float32)
+            logits = mining_model(
+                (input_tensor / INPUT_NORMALIZATION).unsqueeze(0)
+            )
+            scored.append((float(logits.max().item()), sample))
+    scored.sort(key=lambda item: (-item[0], str(item[1].path)))
+    hard_count = max(1, int(np.ceil(len(scored) * top_fraction)))
+    selected = [sample for _, sample in scored[:hard_count]]
+    expanded = list(samples)
+    for _ in range(repeats - 1):
+        expanded.extend(selected)
+    records = [
+        {
+            "path": str(sample.path),
+            "initial_max_score": score,
+        }
+        for score, sample in scored[:hard_count]
+    ]
+    return expanded, records
 
 
 def resolve_dataset_directory(dataset_dir: Path) -> Path:
@@ -776,27 +840,26 @@ def resolve_dataset_directory(dataset_dir: Path) -> Path:
     return dataset_dir
 
 
-def load_no_target_samples(no_target_dir: Path) -> list[NoTargetSampleInfo]:
+def load_no_target_samples(
+    no_target_directories: list[Path],
+) -> list[NoTargetSampleInfo]:
     """무표적 Sample을 읽는다. 최종 필요 여부는 학습 설정에서 판정한다."""
-    if not no_target_dir.exists():
-        print(
-            f"경고: 무표적 Dataset 경로 {no_target_dir} 가 없습니다. "
-            "양성 Sample만으로 학습하며 무표적 점수 지표는 측정하지 않습니다."
-        )
-        return []
-
-    _, valid_samples, errors = inspect_no_target_directory(no_target_dir)
-    if errors:
-        error_summary = "; ".join(
-            f"{path.name}: {message}" for path, message in errors[:5]
-        )
-        print(
-            f"경고: 무표적 Sample {len(errors)}개를 형식 오류로 제외합니다: "
-            f"{error_summary}"
-        )
+    valid_samples: list[NoTargetSampleInfo] = []
+    for no_target_dir in no_target_directories:
+        if not no_target_dir.exists():
+            raise RuntimeError(f"무표적 Dataset 경로가 없습니다: {no_target_dir}")
+        _, directory_samples, errors = inspect_no_target_directory(no_target_dir)
+        if errors:
+            error_summary = "; ".join(
+                f"{path.name}: {message}" for path, message in errors[:5]
+            )
+            raise RuntimeError(
+                f"무표적 Dataset 형식 오류 {len(errors)}개: {error_summary}"
+            )
+        valid_samples.extend(directory_samples)
     if not valid_samples:
         print(
-            f"경고: 무표적 Dataset {no_target_dir} 에 사용할 Sample이 없습니다. "
+            "경고: 무표적 Dataset에 사용할 Sample이 없습니다. "
             "양성 Sample만으로 학습하며 무표적 점수 지표는 측정하지 않습니다."
         )
     return valid_samples
@@ -1367,12 +1430,22 @@ def run_self_test() -> None:
 def run_training(args: argparse.Namespace) -> None:
     set_reproducibility(args.seed)
     args.dataset_dir = resolve_dataset_directory(args.dataset_dir)
-
-    sample_paths, valid_samples, errors, _ = inspect_dataset_directory(
-        args.dataset_dir
-    )
+    dataset_directories = [args.dataset_dir, *args.additional_dataset_dir]
+    dataset_directories = list(dict.fromkeys(dataset_directories))
+    sample_paths: list[Path] = []
+    valid_samples: list[DatasetSampleInfo] = []
+    errors: list[tuple[Path, str]] = []
+    for dataset_directory in dataset_directories:
+        if not dataset_directory.exists():
+            raise RuntimeError(f"Target Dataset 경로가 없습니다: {dataset_directory}")
+        paths, samples, directory_errors, _ = inspect_dataset_directory(
+            dataset_directory
+        )
+        sample_paths.extend(paths)
+        valid_samples.extend(samples)
+        errors.extend(directory_errors)
     if not sample_paths:
-        raise RuntimeError(f"학습할 NPZ Sample이 없습니다: {args.dataset_dir}")
+        raise RuntimeError(f"학습할 NPZ Sample이 없습니다: {dataset_directories}")
     if errors:
         error_summary = "; ".join(
             f"{path.name}: {message}" for path, message in errors
@@ -1418,6 +1491,7 @@ def run_training(args: argparse.Namespace) -> None:
         strategy=args.split_strategy,
         require_test=args.evaluate_test,
     )
+    reserved_test_samples = list(test_samples)
     ignored_test_sample_count = 0
     if not args.evaluate_test:
         ignored_test_sample_count = len(test_samples)
@@ -1442,10 +1516,16 @@ def run_training(args: argparse.Namespace) -> None:
     split_counts = {
         "train": len(train_samples),
         "validation": len(validation_samples),
-        "test": len(test_samples),
+        "test": len(reserved_test_samples),
     }
 
-    no_target_samples = load_no_target_samples(args.no_target_dir)
+    no_target_directories = [
+        args.no_target_dir,
+        *args.additional_no_target_dir,
+    ]
+    no_target_directories = list(dict.fromkeys(no_target_directories))
+    no_target_samples = load_no_target_samples(no_target_directories)
+    assert_external_sessions_absent([*valid_samples, *no_target_samples])
     if args.loss == "hybrid" and args.score_weight > 0 and not no_target_samples:
         raise RuntimeError(
             "Hybrid score 학습에는 실제 무표적 Dataset이 필요합니다: "
@@ -1461,6 +1541,7 @@ def run_training(args: argparse.Namespace) -> None:
         strategy=args.split_strategy,
         require_test=args.evaluate_test,
     )
+    reserved_no_target_test = list(no_target_test)
     ignored_no_target_test_sample_count = 0
     if not args.evaluate_test:
         ignored_no_target_test_sample_count = len(no_target_test)
@@ -1468,15 +1549,24 @@ def run_training(args: argparse.Namespace) -> None:
     no_target_split_counts = {
         "train": len(no_target_train),
         "validation": len(no_target_validation),
-        "test": len(no_target_test),
+        "test": len(reserved_no_target_test),
     }
+    no_target_train_for_loader, hard_negative_records = (
+        repeat_hard_negative_samples(
+            no_target_train,
+            args.init_checkpoint,
+            args.hard_negative_top_fraction,
+            args.hard_negative_repeats,
+        )
+    )
 
     train_loader = make_loader(
         train_samples,
         batch_size=args.batch_size,
         shuffle=True,
         seed=args.seed,
-        no_target_samples=no_target_train,
+        no_target_samples=no_target_train_for_loader,
+        balance_classes=args.balance_train_classes,
         augment_d4=args.augment_train_d4,
         augment_polarity_swap=args.augment_train_polarity_swap,
         synthetic_target_count=args.synthetic_target_count,
@@ -1564,7 +1654,8 @@ def run_training(args: argparse.Namespace) -> None:
             f"{train_count_before_signal_filter}->{len(train_samples)}"
         )
     print(
-        f"무표적 Dataset: 경로={args.no_target_dir} 사용={len(no_target_samples)} "
+        f"Target Dataset 경로={dataset_directories}\n"
+        f"무표적 Dataset: 경로={no_target_directories} 사용={len(no_target_samples)} "
         f"Train={no_target_split_counts['train']} "
         f"Validation={no_target_split_counts['validation']} "
         f"Test={no_target_split_counts['test']}"
@@ -1584,6 +1675,15 @@ def run_training(args: argparse.Namespace) -> None:
         f"synthetic_ratio>={args.synthetic_min_target_event_ratio:g}, "
         f"synthetic_patch={args.synthetic_patch_size}"
     )
+    print(f"Train Positive/Negative 1:1 balance={args.balance_train_classes}")
+    if hard_negative_records:
+        print(
+            "Train Hard Negative Mining: "
+            f"top={args.hard_negative_top_fraction:.2f}, "
+            f"repeats={args.hard_negative_repeats}, "
+            f"selected={len(hard_negative_records)}/{len(no_target_train)}, "
+            f"loader_negative_entries={len(no_target_train_for_loader)}"
+        )
     print(f"Loss: {loss_description}")
     print(f"Model: {MODEL_VERSION}, Parameters={EXPECTED_PARAMETER_COUNT}, Device=CPU")
 
@@ -1724,21 +1824,38 @@ def run_training(args: argparse.Namespace) -> None:
         "splits": {
             "train": [str(sample.path) for sample in train_samples],
             "validation": [str(sample.path) for sample in validation_samples],
-            "test": [str(sample.path) for sample in test_samples],
+            "test": [str(sample.path) for sample in reserved_test_samples],
         },
+        "dataset_directories": [str(path) for path in dataset_directories],
         "capture_sessions": {
             "train": sorted({sample.capture_session_id for sample in train_samples}),
             "validation": sorted(
                 {sample.capture_session_id for sample in validation_samples}
             ),
-            "test": sorted({sample.capture_session_id for sample in test_samples}),
+            "test": sorted(
+                {sample.capture_session_id for sample in reserved_test_samples}
+            ),
         },
         "no_target_directory": str(args.no_target_dir),
+        "no_target_directories": [
+            str(path) for path in no_target_directories
+        ],
         "no_target_split_counts": no_target_split_counts,
+        "hard_negative_mining": {
+            "selection_scope": "train_no_target_only",
+            "initial_checkpoint": str(args.init_checkpoint),
+            "top_fraction": args.hard_negative_top_fraction,
+            "repeats": args.hard_negative_repeats,
+            "selected_count": len(hard_negative_records),
+            "loader_negative_entry_count": len(no_target_train_for_loader),
+            "selected": hard_negative_records,
+        },
         "no_target_splits": {
             "train": [str(sample.path) for sample in no_target_train],
             "validation": [str(sample.path) for sample in no_target_validation],
-            "test": [str(sample.path) for sample in no_target_test],
+            "test": [
+                str(sample.path) for sample in reserved_no_target_test
+            ],
         },
         "no_target_capture_sessions": {
             "train": sorted(
@@ -1748,7 +1865,10 @@ def run_training(args: argparse.Namespace) -> None:
                 {sample.capture_session_id for sample in no_target_validation}
             ),
             "test": sorted(
-                {sample.capture_session_id for sample in no_target_test}
+                {
+                    sample.capture_session_id
+                    for sample in reserved_no_target_test
+                }
             ),
         },
     }
@@ -1796,6 +1916,10 @@ def run_training(args: argparse.Namespace) -> None:
             ),
             "random_init": args.random_init,
             "freeze_backbone": args.freeze_backbone,
+            "balance_train_classes": args.balance_train_classes,
+            "hard_negative_top_fraction": args.hard_negative_top_fraction,
+            "hard_negative_repeats": args.hard_negative_repeats,
+            "hard_negative_selected_count": len(hard_negative_records),
             "minimum_target_positive_pixels": args.min_target_positive_pixels,
             "minimum_target_event_pixels": args.min_target_event_pixels,
             "minimum_target_event_ratio": args.min_target_event_ratio,
@@ -1846,7 +1970,13 @@ def run_training(args: argparse.Namespace) -> None:
             "model_version": MODEL_VERSION,
             "base_spec_version": BASE_SPEC_VERSION,
             "dataset_directory": str(args.dataset_dir),
+            "dataset_directories": [
+                str(path) for path in dataset_directories
+            ],
             "no_target_directory": str(args.no_target_dir),
+            "no_target_directories": [
+                str(path) for path in no_target_directories
+            ],
             "accepted_sample_count": len(accepted_samples),
             "rejected_sample_count": len(rejected_samples),
             "no_target_sample_count": len(no_target_samples),
@@ -1891,6 +2021,10 @@ def run_training(args: argparse.Namespace) -> None:
             ),
             "random_init": args.random_init,
             "freeze_backbone": args.freeze_backbone,
+            "balance_train_classes": args.balance_train_classes,
+            "hard_negative_top_fraction": args.hard_negative_top_fraction,
+            "hard_negative_repeats": args.hard_negative_repeats,
+            "hard_negative_selected_count": len(hard_negative_records),
             "best_epoch": best_epoch,
             "validation_metrics": asdict(final_validation_metrics),
             "test_metrics": (
@@ -1985,6 +2119,13 @@ def parse_args() -> argparse.Namespace:
         default=DEFAULT_DATASET_CANDIDATES[0],
     )
     parser.add_argument(
+        "--additional-dataset-dir",
+        type=Path,
+        action="append",
+        default=[],
+        help="기존 strict Dataset에 더할 새 target Train/Validation 경로(반복 가능)",
+    )
+    parser.add_argument(
         "--no-target-dir",
         type=Path,
         default=DEFAULT_NO_TARGET_DIR,
@@ -1992,6 +2133,13 @@ def parse_args() -> argparse.Namespace:
             "SCORE_TH 보정용 무표적 NPZ 폴더. 없거나 비어 있으면 경고만 남기고 "
             "score_weight가 0보다 큰 Hybrid 학습은 실패한다."
         ),
+    )
+    parser.add_argument(
+        "--additional-no-target-dir",
+        type=Path,
+        action="append",
+        default=[],
+        help="기존 무표적 Dataset에 더할 새 Hard Negative 경로(반복 가능)",
     )
     parser.add_argument(
         "--init-checkpoint",
@@ -2107,6 +2255,24 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--epochs", type=int, default=DEFAULT_EPOCHS)
     parser.add_argument("--patience", type=int, default=DEFAULT_PATIENCE)
     parser.add_argument("--batch-size", type=int, default=32)
+    parser.add_argument(
+        "--balance-train-classes",
+        action=argparse.BooleanOptionalAction,
+        default=True,
+        help="Train에서 target/no-target 항목 수를 결정론적으로 1:1 oversampling",
+    )
+    parser.add_argument(
+        "--hard-negative-top-fraction",
+        type=float,
+        default=0.0,
+        help="초기 checkpoint 점수가 높은 Train 무표적 상위 비율을 반복 학습",
+    )
+    parser.add_argument(
+        "--hard-negative-repeats",
+        type=int,
+        default=1,
+        help="선택된 Train Hard Negative의 총 반복 횟수",
+    )
     parser.add_argument("--learning-rate", type=float, default=DEFAULT_LEARNING_RATE)
     parser.add_argument("--weight-decay", type=float, default=1e-4)
     parser.add_argument("--seed", type=int, default=42)
@@ -2178,6 +2344,10 @@ def parse_args() -> argparse.Namespace:
         parser.error("--patience는 1 이상이어야 합니다.")
     if args.batch_size < 1:
         parser.error("--batch-size는 1 이상이어야 합니다.")
+    if not 0.0 <= args.hard_negative_top_fraction <= 1.0:
+        parser.error("--hard-negative-top-fraction은 0~1이어야 합니다.")
+    if args.hard_negative_repeats < 1:
+        parser.error("--hard-negative-repeats는 1 이상이어야 합니다.")
     if args.learning_rate <= 0:
         parser.error("--learning-rate는 0보다 커야 합니다.")
     if args.weight_decay < 0:

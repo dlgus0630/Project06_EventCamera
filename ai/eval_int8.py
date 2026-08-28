@@ -20,6 +20,7 @@ from dataset import (
     HEATMAP_CELL_SIZE,
     HEATMAP_WIDTH,
     inspect_dataset_directory,
+    inspect_no_target_directory,
 )
 from export_b_delivery import (
     build_quantization,
@@ -28,6 +29,13 @@ from export_b_delivery import (
     run_integer_inference,
 )
 from train import INPUT_NORMALIZATION
+from v04_retrain_contract import (
+    MODEL_VERSION,
+    assert_external_sessions_absent,
+    manifest_samples,
+    project_path_key,
+    sample_path_index,
+)
 
 
 def _target_from_cell(heatmap_x: int, heatmap_y: int) -> tuple[int, int]:
@@ -88,17 +96,35 @@ def evaluate(split_paths: list[Path], model, quantization) -> dict[str, float]:
         "int8_target_y_mae_px": float(np.mean(int8_dy)),
         "int8_target_mean_mae_px": float(np.mean(int8_dx + int8_dy)),
         "fp32_int8_cell_agreement": agree / n,
+        "fp32_to_int8_accuracy_drop": (fp32_hit - int8_hit) / n,
     }
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="FP32 vs INT8 정확도 실측")
     parser.add_argument("--checkpoint", type=Path,
-                        default=Path("weights/tiny_cnn_fp32_model_v03.pt"))
+                        default=Path("weights/tiny_cnn_fp32_model_v04.pt"))
     parser.add_argument("--dataset-dir", type=Path,
                         default=Path("ai/dataset_samples_target_v03_strict"))
+    parser.add_argument(
+        "--additional-dataset-dir",
+        type=Path,
+        action="append",
+        default=[Path("ai/dataset_samples_target_v04_private")],
+    )
+    parser.add_argument(
+        "--no-target-dir",
+        type=Path,
+        default=Path("ai/no_target_samples_v03"),
+    )
+    parser.add_argument(
+        "--additional-no-target-dir",
+        type=Path,
+        action="append",
+        default=[Path("ai/no_target_samples_v04_private")],
+    )
     parser.add_argument("--split-manifest", type=Path,
-                        default=Path("results/model_v03_split.json"))
+                        default=Path("results/model_v04_split.json"))
     parser.add_argument(
         "--calibration-split-manifest",
         type=Path,
@@ -107,34 +133,84 @@ def main() -> None:
     )
     parser.add_argument("--split", default="test",
                         choices=("train", "validation", "test"))
+    parser.add_argument(
+        "--calibration-mode",
+        choices=("target_only", "target_plus_motion_negative"),
+        default=None,
+    )
     parser.add_argument("--output", type=Path,
-                        default=Path("results/model_v03_int8_accuracy.json"))
+                        default=Path("results/model_v04_int8_accuracy.json"))
     args = parser.parse_args()
+    if args.split == "test" and args.output.exists():
+        raise FileExistsError(
+            "INT8 strict Test 재실행을 막기 위해 기존 결과를 덮어쓰지 않습니다: "
+            f"{args.output}"
+        )
 
     checkpoint, model = load_model(args.checkpoint)
-    _, valid_samples, errors, _ = inspect_dataset_directory(args.dataset_dir)
+    if checkpoint.get("model_version") != MODEL_VERSION:
+        raise RuntimeError("INT8 평가는 model_v04 checkpoint만 허용합니다.")
+    valid_samples = []
+    errors = []
+    for directory in dict.fromkeys(
+        [args.dataset_dir, *args.additional_dataset_dir]
+    ):
+        _, samples, directory_errors, _ = inspect_dataset_directory(directory)
+        valid_samples.extend(samples)
+        errors.extend(directory_errors)
     if errors:
         raise RuntimeError(f"Dataset 검증 오류: {errors[0]}")
+    no_target_samples = []
+    no_target_errors = []
+    for directory in dict.fromkeys(
+        [args.no_target_dir, *args.additional_no_target_dir]
+    ):
+        _, samples, directory_errors = inspect_no_target_directory(directory)
+        no_target_samples.extend(samples)
+        no_target_errors.extend(directory_errors)
+    if no_target_errors:
+        raise RuntimeError(f"No-target Dataset 검증 오류: {no_target_errors[0]}")
+    assert_external_sessions_absent([*valid_samples, *no_target_samples])
     manifest = json.loads(args.split_manifest.read_text(encoding="utf-8"))
+    if manifest.get("model_version") != MODEL_VERSION:
+        raise RuntimeError("Split Manifest가 model_v04가 아닙니다.")
+    calibration_mode = args.calibration_mode or manifest.get("calibration_mode")
+    if calibration_mode not in {"target_only", "target_plus_motion_negative"}:
+        raise RuntimeError("Split Manifest에 선택된 Calibration mode가 없습니다.")
+    if args.split == "test":
+        if manifest.get("test_status") != "EVALUATED_ONCE_FINAL":
+            raise RuntimeError("FP32 최종 Test 승격 전에는 INT8 Test를 실행할 수 없습니다.")
+        if manifest.get("calibration_mode") != calibration_mode:
+            raise RuntimeError(
+                "Validation에서 선택한 Calibration mode와 다릅니다: "
+                f"선택={manifest.get('calibration_mode')}, 요청={calibration_mode}"
+            )
     calibration_manifest_path = (
         args.calibration_split_manifest or args.split_manifest
     )
     calibration_manifest = json.loads(
         calibration_manifest_path.read_text(encoding="utf-8")
     )
-    samples_by_path = {sample.path: sample for sample in valid_samples}
-    calibration_paths = [
-        Path(p) for p in calibration_manifest["splits"]["train"]
-    ]
-    missing_calibration = [p for p in calibration_paths if p not in samples_by_path]
-    if missing_calibration:
-        raise RuntimeError(
-            f"Quantization Calibration Sample 누락: {missing_calibration[0]}"
+    if calibration_manifest.get("model_version") != MODEL_VERSION:
+        raise RuntimeError("Calibration Split Manifest가 model_v04가 아닙니다.")
+    samples_by_path = sample_path_index(valid_samples)
+    calibration_samples = manifest_samples(
+        samples_by_path,
+        calibration_manifest["splits"]["train"],
+        "Quantization Calibration target",
+    )
+    if calibration_mode == "target_plus_motion_negative":
+        no_target_by_path = sample_path_index(no_target_samples)
+        calibration_samples.extend(
+            manifest_samples(
+                no_target_by_path,
+                calibration_manifest["no_target_splits"]["train"],
+                "Quantization Calibration no-target",
+            )
         )
-    calibration_samples = [samples_by_path[p] for p in calibration_paths]
     quantization = build_quantization(model, calibration_samples)
 
-    paths = [Path(p) for p in manifest["splits"][args.split]]
+    paths = [project_path_key(p) for p in manifest["splits"][args.split]]
     metrics = evaluate(paths, model, quantization)
 
     print(f"Split={args.split}  Sample={metrics['samples']}")
@@ -149,8 +225,10 @@ def main() -> None:
     payload = {
         "model_version": checkpoint.get("model_version"),
         "base_spec_version": checkpoint.get("base_spec_version"),
+        "checkpoint": str(args.checkpoint),
+        "split_manifest": str(args.split_manifest),
         "split": args.split,
-        "quantization_calibration_split": "train_target",
+        "quantization_calibration_split": calibration_mode,
         "quantization_calibration_manifest": str(calibration_manifest_path),
         "quantization_calibration_sample_count": len(calibration_samples),
         **metrics,

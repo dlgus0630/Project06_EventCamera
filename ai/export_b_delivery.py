@@ -38,13 +38,13 @@ from dataset import (
 from train import INPUT_NORMALIZATION, TinyCNN
 
 
-# 2026-08-25 최종 v03: 독립 촬영 Session Split, Target-Event 정렬 필터,
-# 무표적 Hybrid Loss 및 Train 전용 증강을 반영한다.
+# 2026-08-28 model_v04: 새 Hard Negative/Target Session과 Validation-only
+# 후보·Calibration 선택을 반영한다.
 # 공통 지침 §13 Version Lock — 네 가지는 반드시 함께 올린다. 혼용 금지.
-DELIVERY_MODEL_VERSION = "model_v03"
-DELIVERY_WEIGHT_VERSION = "weight_v03"
-DELIVERY_GOLDEN_VERSION = "golden_v03"
-DELIVERY_TEST_VECTOR_VERSION = "testvec_v03"
+DELIVERY_MODEL_VERSION = "model_v04"
+DELIVERY_WEIGHT_VERSION = "weight_v04"
+DELIVERY_GOLDEN_VERSION = "golden_v04"
+DELIVERY_TEST_VECTOR_VERSION = "testvec_v04"
 SHIFT_BITS = 24
 # case01 합성 경계 텐서 파라미터.
 # 변 자극 진폭을 낮게 두는 이유는 build_boundary_case_tensor() docstring 참고.
@@ -566,7 +566,7 @@ def build_golden_manifest_markdown(
             "```bash",
             "./.venv/bin/python ai/export_b_delivery.py \\",
             f"    --checkpoint weights/tiny_cnn_fp32_{DELIVERY_MODEL_VERSION}.pt \\",
-            "    --dataset-dir ai/dataset_samples_target_v03",
+            "    --dataset-dir ai/dataset_samples_target_v04_private",
             "```",
             "",
             "정수 추론 경로는 결정론적이라 같은 checkpoint 에서 항상 같은 byte 가 나온다.",
@@ -666,9 +666,9 @@ def build_handoff_markdown(
     if compatibility_metrics:
         compatibility_rows = [
             f"| v02 기존 Test 재평가 FP32 | {compatibility_metrics['fp32_cell_accuracy']:.4f} | "
-            f"기존 random Test {compatibility_metrics['samples']} Sample · v03 Weight |",
+            f"기존 random Test {compatibility_metrics['samples']} Sample · v04 Weight |",
             f"| v02 기존 Test 재평가 INT8 | {compatibility_metrics['int8_cell_accuracy']:.4f} | "
-            "v03 전달 Quantization 기준 |",
+            "v04 전달 Quantization 기준 |",
         ]
     else:
         compatibility_rows = []
@@ -856,38 +856,18 @@ def build_handoff_markdown(
             "### 4.5 생성 명령과 random seed",
             "",
             "```bash",
-            "# 1단계: 엄격 Session split + 위치 backbone 학습 (Test-blind)",
-            "./.venv/bin/python ai/train.py --dataset-dir ai/dataset_samples_target_v03_strict \\",
-            "    --no-target-dir ai/no_target_samples_v03 --no-freeze-backbone \\",
-            "    --split-strategy session --samples-per-cell 0 \\",
-            "    --min-active-pixels 8 --max-active-pixels 1200 \\",
-            "    --min-target-positive-pixels 4 --min-target-event-pixels 8 \\",
-            "    --min-target-event-ratio 0.10 --require-target-positive-argmax \\",
-            "    --loss hybrid --localization-weight 2 --score-weight 0 \\",
-            "    --learning-rate 0.0002 --epochs 350 --patience 80 \\",
-            "    --augment-train-d4 --no-evaluate-test \\",
-            "    --output-model weights/strict_candidates/c5_pureloc_seed42.pt",
-            "# 2단계: 위치 정확도 보존 + 아주 작은 score 규제 (Test-blind)",
-            "./.venv/bin/python ai/train.py --dataset-dir ai/dataset_samples_target_v03_strict \\",
-            "    --no-target-dir ai/no_target_samples_v03 --no-freeze-backbone \\",
-            "    --split-strategy session --samples-per-cell 0 \\",
-            "    --min-active-pixels 8 --max-active-pixels 1200 \\",
-            "    --min-target-positive-pixels 4 --min-target-event-pixels 8 \\",
-            "    --min-target-event-ratio 0.10 --require-target-positive-argmax \\",
-            "    --init-checkpoint weights/strict_candidates/c5_pureloc_seed42.pt \\",
-            "    --loss hybrid --localization-weight 2 --score-weight 0.01 \\",
-            "    --learning-rate 0.00001 --epochs 200 --patience 80 \\",
-            "    --augment-train-d4 --no-evaluate-test \\",
-            "    --output-model weights/strict_candidates/c5_score_gentle.pt",
-            "# 후보 선택 후 strict_test를 1회만 열어 FP32/INT8 평가",
-            "./.venv/bin/python ai/eval_int8.py \\",
-            "    --checkpoint weights/tiny_cnn_fp32_model_v03.pt \\",
-            "    --dataset-dir ai/dataset_samples_target_v03_strict \\",
-            "    --split-manifest results/model_v03_split.json --split test",
-            "./.venv/bin/python ai/calibrate_score_th.py --evaluation-split validation",
-            "./.venv/bin/python ai/export_b_delivery.py \\",
-            "    --dataset-dir ai/dataset_samples_target_v03_strict",
-            "./.venv/bin/python ai/verify_b_delivery.py --archive results/b_deliver_v03.zip",
+            "# A/B/C 후보는 Validation-only로 비교한다.",
+            "PYTHONPATH=ai ./.venv/bin/python ai/run_v04_candidates.py",
+            "PYTHONPATH=ai ./.venv/bin/python ai/compare_v04_candidates.py",
+            "PYTHONPATH=ai ./.venv/bin/python ai/compare_v04_int8_calibration.py",
+            "PYTHONPATH=ai ./.venv/bin/python ai/select_v04_temporal_gate.py",
+            "# 선택 완료 후 strict Test와 외부 Test를 각각 한 번만 연다.",
+            "PYTHONPATH=ai ./.venv/bin/python ai/finalize_v04_candidate.py",
+            "PYTHONPATH=ai ./.venv/bin/python ai/calibrate_score_th.py",
+            "PYTHONPATH=ai ./.venv/bin/python ai/eval_int8.py",
+            "PYTHONPATH=ai ./.venv/bin/python ai/eval_temporal_external_v04.py --confirm-final",
+            "PYTHONPATH=ai ./.venv/bin/python ai/package_v04_delivery.py",
+            "PYTHONPATH=ai ./.venv/bin/python ai/verify_b_delivery.py",
             "```",
             f"FP32 학습 seed는 `{seed}`, 선택 checkpoint의 best epoch는 `{best_epoch}`다. "
             f"현재 전달물은 고정된 {DELIVERY_MODEL_VERSION} checkpoint에서 재생성한다.",
@@ -976,8 +956,9 @@ def build_handoff_markdown(
             f"- Requant Shift `{SHIFT_BITS}` 와 §4.3 Multiplier 를 RTL Parameter 에 반영한다",
             "- `test_vectors/case00~case02` 로 `tb/npu/` 회귀를 재실행하고 §5.2 checksum 과 "
             "bit-exact 비교 결과를 기록한다",
-            "- **이 전달물은 v02의 실제 표적 Label을 유지하면서 Target-Event 정렬 필터와 "
-            "무표적 fine-tuning을 추가한 v03 후보이다.** A 회귀가 통과한 뒤에만 v02를 대체한다",
+            "- **이 전달물은 실제 파랑 마커 Label을 유지하면서 새 Target/Hard Negative "
+            "Session과 Validation-only 선택을 반영한 v04 후보이다.** A 회귀가 통과한 뒤에만 "
+            "v03을 대체한다",
             "",
             "### C Event Window/Polarity 영향",
             "",
@@ -1049,7 +1030,7 @@ def build_handoff_markdown(
             "- **가능성이 큰 요인.** v02는 무표적을 학습하지 않았고, 현재 데이터는 독립 촬영 "
             "Session 사이의 Event 에너지 분포 차이가 크다. 또한 bias 없는 ReLU CNN의 양의 동차성은 "
             "절대 score를 입력 크기에 민감하게 만든다. 어느 하나를 단일 원인으로 단정하지 않는다.",
-            "- **v03 보완.** Target Cell Event 품질 Gate와 촬영 Session Split을 "
+            "- **v04 보완.** Target Cell Event 품질 Gate와 촬영 Session Split을 "
             "적용했다. 1단계에서 전체 Conv1~4를 위치 Cross-Entropy 중심으로 "
             "학습하고, 2단계에서 위치 정확도를 보존하는 작은 score 규제 "
             "가중치 0.01을 적용했다. Train에만 D4를 사용했고 극성 교환은 "
@@ -1139,17 +1120,17 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--checkpoint",
         type=Path,
-        default=Path("weights/tiny_cnn_fp32_model_v03.pt"),
+        default=Path("weights/tiny_cnn_fp32_model_v04.pt"),
     )
     parser.add_argument(
         "--dataset-dir",
         type=Path,
-        default=Path("ai/dataset_samples_target_v03_strict"),
+        default=Path("ai/dataset_samples_target_v04_private"),
     )
     parser.add_argument(
         "--split-manifest",
         type=Path,
-        default=Path("results/model_v03_split.json"),
+        default=Path("results/model_v04_split.json"),
     )
     parser.add_argument(
         "--workspace-root",
@@ -1159,12 +1140,12 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--archive-output",
         type=Path,
-        default=Path("results/b_deliver_v03.zip"),
+        default=Path("results/b_deliver_v04.zip"),
     )
     parser.add_argument(
         "--score-calibration",
         type=Path,
-        default=Path("results/model_v03_score_th_calibration.json"),
+        default=Path("results/model_v04_score_th_calibration.json"),
     )
     return parser.parse_args()
 
