@@ -1,0 +1,15 @@
+{
+  "experiment_id": "E2_MASK_X1_FP32",
+  "validation_sample_count": 1128,
+  "d_cell_histogram": {
+    "0": 1010,
+    "1": 118
+  },
+  "pixel_error_histogram": {
+    "0": 1010,
+    "8": 118
+  },
+  "median_px": 0.0,
+  "p95_px": 8.0,
+  "external_test_used": false
+}

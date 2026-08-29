@@ -1,0 +1,187 @@
+{
+  "config_id": "color_masked_event_v01",
+  "document_reference": "A_TO_B_V06_SAME_DAY_FINAL_DECISION_001 §6",
+  "dilation_radius_px": 4,
+  "dataset_root": "ai/v06_dataset_private",
+  "raw_root": "ai/v06_raw_private",
+  "output_root": "ai/v06_masked_private",
+  "mask_source": "current_color_frame_plus_session_color_gate_candidate",
+  "ground_truth_keys_not_used_to_build_mask": [
+    "heatmap_xy",
+    "tensor_xy",
+    "target_xy",
+    "source_xy",
+    "label_heatmap",
+    "label_cell_xy",
+    "label_source",
+    "target_present_ground_truth"
+  ],
+  "ground_truth_read_after_mask_only_for_integrity_metadata": [
+    "heatmap_xy"
+  ],
+  "ground_truth_used_for_mask": false,
+  "external_test_used": false,
+  "sessions": [
+    {
+      "session_id": "demo_blue_01_target_train_004",
+      "sample_count": 1739,
+      "unique_current_frames": 1739,
+      "empty_mask_sample_count": 0,
+      "empty_masked_tensor_sample_count": 0,
+      "color_gate": {
+        "hue_low": 88,
+        "hue_high": 118,
+        "saturation_minimum": 120,
+        "value_minimum": 100,
+        "minimum_area": 250.0,
+        "maximum_area": 12000.0,
+        "morphology_kernel_size": 3,
+        "morphology_open_iterations": 1,
+        "morphology_close_iterations": 1
+      },
+      "mask_pixel_count": {
+        "median": 156.0,
+        "p10": 94.0,
+        "p90": 190.0
+      },
+      "active_pixel_count_median_original_npz_field": 223.0,
+      "active_pixel_count_median_recomputed": 223.0,
+      "masked_active_pixel_count_median": 50.0,
+      "masked_active_pixel_count": {
+        "median": 50.0,
+        "p10": 14.0,
+        "p90": 93.0
+      }
+    },
+    {
+      "session_id": "demo_blue_01_target_train_supp_002",
+      "sample_count": 1154,
+      "unique_current_frames": 1154,
+      "empty_mask_sample_count": 0,
+      "empty_masked_tensor_sample_count": 0,
+      "color_gate": {
+        "hue_low": 88,
+        "hue_high": 118,
+        "saturation_minimum": 120,
+        "value_minimum": 100,
+        "minimum_area": 250.0,
+        "maximum_area": 12000.0,
+        "morphology_kernel_size": 3,
+        "morphology_open_iterations": 1,
+        "morphology_close_iterations": 1
+      },
+      "mask_pixel_count": {
+        "median": 156.0,
+        "p10": 119.30000000000001,
+        "p90": 180.0
+      },
+      "active_pixel_count_median_original_npz_field": 183.5,
+      "active_pixel_count_median_recomputed": 183.5,
+      "masked_active_pixel_count_median": 50.0,
+      "masked_active_pixel_count": {
+        "median": 50.0,
+        "p10": 20.0,
+        "p90": 82.0
+      }
+    },
+    {
+      "session_id": "demo_blue_01_notarget_train_004",
+      "sample_count": 599,
+      "unique_current_frames": 599,
+      "empty_mask_sample_count": 599,
+      "empty_masked_tensor_sample_count": 599,
+      "color_gate": {
+        "hue_low": 88,
+        "hue_high": 118,
+        "saturation_minimum": 120,
+        "value_minimum": 100,
+        "minimum_area": 250.0,
+        "maximum_area": 12000.0,
+        "morphology_kernel_size": 3,
+        "morphology_open_iterations": 1,
+        "morphology_close_iterations": 1
+      },
+      "mask_pixel_count": {
+        "median": 0.0,
+        "p10": 0.0,
+        "p90": 0.0
+      },
+      "active_pixel_count_median_original_npz_field": 0.0,
+      "active_pixel_count_median_recomputed": 0.0,
+      "masked_active_pixel_count_median": 0.0,
+      "masked_active_pixel_count": {
+        "median": 0.0,
+        "p10": 0.0,
+        "p90": 0.0
+      }
+    },
+    {
+      "session_id": "demo_blue_01_target_validation_002",
+      "sample_count": 1128,
+      "unique_current_frames": 1128,
+      "empty_mask_sample_count": 0,
+      "empty_masked_tensor_sample_count": 0,
+      "color_gate": {
+        "hue_low": 88,
+        "hue_high": 118,
+        "saturation_minimum": 120,
+        "value_minimum": 100,
+        "minimum_area": 250.0,
+        "maximum_area": 12000.0,
+        "morphology_kernel_size": 3,
+        "morphology_open_iterations": 1,
+        "morphology_close_iterations": 1
+      },
+      "mask_pixel_count": {
+        "median": 168.0,
+        "p10": 132.7,
+        "p90": 189.0
+      },
+      "active_pixel_count_median_original_npz_field": 98.0,
+      "active_pixel_count_median_recomputed": 98.0,
+      "masked_active_pixel_count_median": 21.0,
+      "masked_active_pixel_count": {
+        "median": 21.0,
+        "p10": 10.0,
+        "p90": 36.0
+      }
+    },
+    {
+      "session_id": "demo_blue_01_notarget_validation_006",
+      "sample_count": 599,
+      "unique_current_frames": 599,
+      "empty_mask_sample_count": 599,
+      "empty_masked_tensor_sample_count": 599,
+      "color_gate": {
+        "hue_low": 88,
+        "hue_high": 118,
+        "saturation_minimum": 120,
+        "value_minimum": 100,
+        "minimum_area": 250.0,
+        "maximum_area": 12000.0,
+        "morphology_kernel_size": 3,
+        "morphology_open_iterations": 1,
+        "morphology_close_iterations": 1
+      },
+      "mask_pixel_count": {
+        "median": 0.0,
+        "p10": 0.0,
+        "p90": 0.0
+      },
+      "active_pixel_count_median_original_npz_field": 0.0,
+      "active_pixel_count_median_recomputed": 0.0,
+      "masked_active_pixel_count_median": 0.0,
+      "masked_active_pixel_count": {
+        "median": 0.0,
+        "p10": 0.0,
+        "p90": 0.0
+      }
+    }
+  ],
+  "totals": {
+    "session_count": 5,
+    "sample_count": 5219,
+    "empty_mask_sample_count": 1198,
+    "empty_masked_tensor_sample_count": 1198
+  }
+}

@@ -1,0 +1,2 @@
+status,source,reason,external_test_used
+NOT_AVAILABLE,results/v06_same_day/e1_x2_capacity_probe_source.json,"x2 checkpoint was not preserved; retraining is prohibited by A section 5",false

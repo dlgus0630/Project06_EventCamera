@@ -1,0 +1,73 @@
+{
+  "document_reference": "A_TO_B_V06_SAME_DAY_FINAL_DECISION_001",
+  "profile_id": "DEMO_BLUE_01",
+  "final_decision": "FAIL-INPUT-LABEL",
+  "final_decision_count": 1,
+  "external_test_540_used_count": 0,
+  "dataset_manifest_sha256": "519f254ad1117b845ecce62accabc0f2d05897f9cceac45ef6fcef4c45f2b895",
+  "frozen_split_sha256": "85881a95914736f777c6f0f892d9749fcf7fb0c29422b2d87e7139e23c4b2bec",
+  "candidates": {
+    "BASE-X1-FULL": {
+      "train_cell_accuracy": 0.7061873487729001,
+      "validation_cell_accuracy": 0.625886524822695,
+      "validation_median_px": 0.0,
+      "validation_p95_px": 32.0,
+      "status": "BASELINE_FAIL"
+    },
+    "BASE-X1-QF": {
+      "train_cell_accuracy": 0.7832699619771863,
+      "validation_cell_accuracy": 0.7756410256410257,
+      "validation_median_px": 0.0,
+      "validation_p95_px": 24.0,
+      "status": "DIAGNOSTIC_ONLY_POSTHOC_NOT_FINAL"
+    },
+    "E1_CAPACITY_X2": {
+      "train_cell_accuracy": 0.996889042516419,
+      "validation_cell_accuracy": 0.4326241134751773,
+      "validation_median_px": null,
+      "validation_p95_px": null,
+      "checkpoint_found": false,
+      "independent_re_evaluation_performed": false,
+      "status": "FAIL_FROM_PRESERVED_VALIDATION_ACCURACY",
+      "note": "The preserved Validation accuracy is already below 90%. The missing checkpoint is reported and was not recreated because retraining is prohibited."
+    },
+    "E2_MASK_X1_FP32": {
+      "train_cell_accuracy": 0.8745247148288974,
+      "validation_cell_accuracy": 0.8953900709219859,
+      "validation_median_px": 0.0,
+      "validation_p95_px": 8.0,
+      "validation_zero_sample_cell_count": 0,
+      "train_validation_session_overlap_count": 0,
+      "color_gate_tpr": 0.9958333333333333,
+      "color_gate_fpr": 0.0,
+      "fp32_gate_pass": false,
+      "failed_gates": [
+        "validation_cell_accuracy_gte_0_90"
+      ],
+      "status": "FAIL_FP32"
+    },
+    "E2_MASK_X1_INT8": {
+      "executed": false,
+      "status": "NOT_RUN_BY_SPEC",
+      "reason": "E2 FP32 failed; A section 6.4 prohibits INT8/QAT."
+    }
+  },
+  "branch_evaluation": {
+    "e2_fp32_pass": false,
+    "e2_int8_pass": false,
+    "e1_x2_validation_pass": false,
+    "selected_branch": 4,
+    "selected_branch_condition": "E2 x1 FAIL and E1 x2 Validation FAIL"
+  },
+  "prohibited_actions_confirmed_not_performed": {
+    "external_test_opened": false,
+    "post_result_split_change": false,
+    "post_result_hsv_change": false,
+    "post_result_dilation_change": false,
+    "int8_or_qat_on_fp32_fail": false,
+    "additional_model_candidate": false,
+    "recapture_after_final_document": false,
+    "a_or_c_interface_change": false
+  },
+  "conclusion": "The masked x1 candidate missed the 90% FP32 Cell Accuracy gate (89.5390%), while the preserved x2 capacity probe also failed independent-session Validation (43.2624%). Stop same-day retraining/recapture and return input/label/session generalization evidence to A."
+}

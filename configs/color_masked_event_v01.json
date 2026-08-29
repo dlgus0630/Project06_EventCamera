@@ -1,0 +1,55 @@
+{
+  "config_id": "color_masked_event_v01",
+  "document_reference": "A_TO_B_V06_SAME_DAY_FINAL_DECISION_001 §6",
+  "profile_id": "DEMO_BLUE_01",
+  "purpose": "Current Color Frame의 표적 Mask 밖 Event를 0으로 만들어 x1 NPU가 위치만 추론하게 한다.",
+  "frozen_before_any_result": true,
+  "frozen_at_utc": "2026-08-29",
+  "hsv_gate": {
+    "source": "ai/v06_raw_private/<session>/session.json color_gate_candidate",
+    "note": "촬영 시점에 고정된 Color Gate 설정을 그대로 쓴다. 본 실험에서 새로 정하지 않는다.",
+    "hue_low": 88,
+    "hue_high": 118,
+    "saturation_minimum": 120,
+    "value_minimum": 100,
+    "minimum_area": 250.0,
+    "maximum_area": 12000.0,
+    "morphology_kernel_size": 3,
+    "morphology_open_iterations": 1,
+    "morphology_close_iterations": 1
+  },
+  "mask_pipeline": {
+    "step_1": "Current Color Frame(640x480)에서 위 HSV Gate로 표적 Blob Mask를 만든다.",
+    "step_2": "Mask를 64x64로 축소한다 (cv2.INTER_AREA 후 >0 이면 1).",
+    "step_3": "64x64 Mask를 dilation_radius_px 반경으로 팽창한다.",
+    "step_4": "Positive/Negative Event Tensor에서 Mask 밖 값을 0으로 만든다.",
+    "resize_interpolation": "INTER_AREA",
+    "resize_threshold": 0,
+    "dilation_radius_px": 4,
+    "dilation_kernel": "cv2.MORPH_ELLIPSE 9x9 (반경 4, 64x64 Tensor 좌표계)",
+    "dilation_iterations": 1
+  },
+  "dilation_rationale": {
+    "note": "Mask는 Current Frame에서만 만들지만 Event Tensor는 Previous->Current 차분이라 이전 위치 Event가 함께 들어 있다. 팽창 반경은 그 이전 위치를 덮도록 실측 이동량으로 정했다.",
+    "motion_speed_px_per_frame_measured_on": "frozen split 4021 sample (train+validation)",
+    "motion_speed_median_px": 1.0,
+    "motion_speed_p95_px": 2.0,
+    "motion_speed_p99_px": 4.0,
+    "motion_speed_max_px": 6.0,
+    "chosen_radius_px": 4,
+    "chosen_because": "p99 이동량 4px를 덮는 최소 반경. 정확도를 보고 고른 값이 아니다."
+  },
+  "constraints": {
+    "ground_truth_used_for_mask": false,
+    "per_frame_human_edit": false,
+    "identical_logic_for_train_validation_runtime": true,
+    "changes_tensor_channel_meaning": false,
+    "changes_cnn_shape": false,
+    "color_center_copied_to_label_or_npu_output_or_servo": false,
+    "external_test_used": false
+  },
+  "no_target_frames": {
+    "behavior": "Color Gate가 표적을 찾지 못하면 Mask는 전부 0이고 Event Tensor도 전부 0이 된다.",
+    "note": "무표적 Sample의 Score 학습 의미가 유지되도록 Mask 적용 후에도 Sample을 버리지 않는다."
+  }
+}

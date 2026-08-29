@@ -1,0 +1,32 @@
+{
+  "experiment_id": "E1_CAPACITY_X2",
+  "scope": "diagnostic_only_not_a_deliverable",
+  "dataset_manifest_sha256": "519f254ad1117b845ecce62accabc0f2d05897f9cceac45ef6fcef4c45f2b895",
+  "split_sha256": "85881a95914736f777c6f0f892d9749fcf7fb0c29422b2d87e7139e23c4b2bec",
+  "source_metrics_path": "results/v06_same_day/e1_x2_capacity_probe_source.json",
+  "source_metrics_sha256": "2a3e598937d1cde5839de3e49522b5f93378494574a8afe5a7e9e129cd0679cf",
+  "architecture": "TinyCNN hidden channels x2; stride/kernel/output unchanged",
+  "checkpoint_found": false,
+  "checkpoint_sha256": null,
+  "independent_re_evaluation_performed": false,
+  "independent_re_evaluation_reason": "The reported x2 capacity-probe checkpoint was not preserved. A §5 allows evaluation only when the existing checkpoint is present and prohibits retraining.",
+  "seed": 42,
+  "epoch": 120,
+  "best_epoch": null,
+  "train_cell_accuracy": 0.996889042516419,
+  "validation_cell_accuracy": 0.4326241134751773,
+  "validation_median_px": null,
+  "validation_p95_px": null,
+  "score_auc": null,
+  "per_cell_count": null,
+  "per_cell_correct": null,
+  "validation_gate": {
+    "cell_accuracy_gte_0_90": false,
+    "p95_lte_8_px": null,
+    "pass": false,
+    "reason": "The preserved validation accuracy alone is below 90%; missing p95 cannot reverse this FAIL."
+  },
+  "evidence_status": "INCOMPLETE_CHECKPOINT_NOT_FOUND",
+  "deployment_allowed": false,
+  "external_test_used": false
+}

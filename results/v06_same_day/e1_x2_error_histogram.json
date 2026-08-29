@@ -1,0 +1,8 @@
+{
+  "experiment_id": "E1_CAPACITY_X2",
+  "status": "NOT_AVAILABLE",
+  "reason": "The x2 checkpoint was not preserved, so a per-frame error histogram cannot be reproduced without prohibited retraining.",
+  "source_validation_cell_accuracy": 0.4326241134751773,
+  "source_metrics_path": "results/v06_same_day/e1_x2_capacity_probe_source.json",
+  "external_test_used": false
+}

@@ -1,0 +1,26 @@
+{
+  "scope": "diagnostic_only_not_a_deliverable",
+  "external_test_used": false,
+  "note": "정본 CNN 형상은 변경하지 않았다. 채널 폭만 바꾼 진단 실험이다.",
+  "epochs": 120,
+  "results": [
+    {
+      "parameters": 5936,
+      "width": 1,
+      "train_fit": 0.9343242309021776,
+      "val": 0.46187943262411346
+    },
+    {
+      "parameters": 23392,
+      "width": 2,
+      "train_fit": 0.996889042516419,
+      "val": 0.4326241134751773
+    },
+    {
+      "parameters": 92864,
+      "width": 4,
+      "train_fit": 1.0,
+      "val": 0.42730496453900707
+    }
+  ]
+}
