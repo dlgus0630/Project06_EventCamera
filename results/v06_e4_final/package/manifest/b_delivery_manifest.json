@@ -196,7 +196,7 @@
   "external_test_used": false,
   "score_th": 0,
   "b_repo_branch": "demo-blue-01-e4-radius1",
-  "b_repo_commit": "a3f87747389f8df45b1a08401b89a319054217d2",
+  "b_repo_commit": "1d4421b394e7d675a784ecebd246af718024e142",
   "source_approval_commit": "487b2a02dcbfb77fb77a6b591b0d20215f1ae3fa",
   "checkpoint_sha256": "578d3aaa8ce20ff038c45d290e4b6d8cf6c2ab6ddfcfaed28a5f448754436a96",
   "approval_document": "A_TO_B_V06_E4_DEMO_FINAL_APPROVAL_001",
