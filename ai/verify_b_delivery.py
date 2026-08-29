@@ -132,7 +132,20 @@ def expected_members(root: Path, demo_only: bool = False) -> list[Path]:
 
 
 def verify(root: Path, archive: Path, demo_only: bool = False) -> None:
-    manifest = json.loads((root / "results/b_delivery_manifest.json").read_text())
+    # DEMO 최종 패키지는 A_TO_B_V06_E4_DEMO_FINAL_APPROVAL_001 §6 구조를 따라
+    # manifest/ 아래에 둔다. FINAL 경로는 기존대로 results/ 를 먼저 본다.
+    manifest_candidates = [root / "results/b_delivery_manifest.json"]
+    if demo_only:
+        manifest_candidates.insert(0, root / "manifest/b_delivery_manifest.json")
+    for manifest_path in manifest_candidates:
+        if manifest_path.is_file():
+            break
+    else:
+        raise AssertionError(
+            "b_delivery_manifest.json을 찾을 수 없습니다: "
+            + ", ".join(str(p) for p in manifest_candidates)
+        )
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     scales = json.loads((root / "weights/scales.json").read_text(encoding="utf-8"))
     versions = (
         scales["model_version"],
@@ -257,10 +270,10 @@ def verify(root: Path, archive: Path, demo_only: bool = False) -> None:
             raise AssertionError(f"result_xy 불일치: {case_name}")
         case_results[case_name] = result
 
-    if not demo_only and (
+    # b_repo_commit 은 FINAL packaging 단계에서 기록된다. DEMO 라도 값이 있으면 검증한다.
+    if (not demo_only or manifest.get("b_repo_commit")) and (
         re.fullmatch(r"[0-9a-f]{40}", str(manifest.get("b_repo_commit", ""))) is None
     ):
-        # b_repo_commit 은 FINAL packaging 단계에서 기록된다.
         raise AssertionError("B repo commit hash 형식 오류")
     if manifest["case_results"] != case_results:
         raise AssertionError("Manifest case_results 불일치")
@@ -273,12 +286,20 @@ def verify(root: Path, archive: Path, demo_only: bool = False) -> None:
     ]
     if missing_required:
         raise AssertionError(f"필수 전달 파일 누락: {missing_required[0]}")
-    manifest_path = root / "results/b_delivery_manifest.json"
-    # FINAL ZIP 은 manifest 자신을 포함한다. DEMO_ONLY ZIP 은 export 단계 산출물이라
-    # manifest 가 ZIP 바깥에 있다.
-    members = (
-        list(manifest_members) if demo_only else [*manifest_members, manifest_path]
-    )
+    # FINAL ZIP 은 manifest 자신을 포함한다. DEMO 는 두 경우가 있다.
+    #   export 단계 산출물  : manifest 가 ZIP 바깥에 있다.
+    #   최종 납품 패키지     : A §6 구조에 따라 manifest/ 가 ZIP 안에 있다.
+    # 실제 ZIP 구성에 맞춰 기대 목록을 만든다.
+    with ZipFile(archive) as zip_probe:
+        archive_names = set(zip_probe.namelist())
+    self_referential = []
+    if demo_only:
+        for candidate in (manifest_path, root / "manifest/manifest.sha256"):
+            if candidate.is_file() and str(candidate.relative_to(root)) in archive_names:
+                self_referential.append(candidate)
+    else:
+        self_referential.append(manifest_path)
+    members = [*manifest_members, *self_referential]
     member_names = [str(path.relative_to(root)) for path in members]
     with ZipFile(archive) as zip_file:
         if sorted(zip_file.namelist()) != sorted(member_names):
@@ -286,7 +307,7 @@ def verify(root: Path, archive: Path, demo_only: bool = False) -> None:
         for path, name in zip(members, member_names):
             if zip_file.read(name) != path.read_bytes():
                 raise AssertionError(f"ZIP과 작업 파일 불일치: {name}")
-            if path != manifest_path and manifest_hashes.get(name) != sha256(path):
+            if path not in self_referential and manifest_hashes.get(name) != sha256(path):
                 raise AssertionError(f"Manifest checksum 불일치: {name}")
 
     sidecar = archive.with_suffix(archive.suffix + ".sha256")
@@ -318,17 +339,32 @@ def verify(root: Path, archive: Path, demo_only: bool = False) -> None:
     if demo_only:
         print(f"[DEMO_ONLY] model_version={model_version} demo_only={scales.get('demo_only')!r}")
         print(f"[DEMO_ONLY] checkpoint={checkpoint_path}")
-        for note in (
+        # 아래 안내는 실제로 무엇을 했는지에 맞춰 출력한다. 하드코딩하면 최종 패키지에서
+        # 이미 수행한 검사를 "건너뛰었다"고 잘못 보고하게 된다.
+        notes = [
             "weights/tiny_cnn_fp32_model_v04.pt 전달물 사본 존재 검사 — "
             "대신 manifest.checkpoint_path 저장소 원본으로 Weight 재계산 대조를 수행했다.",
             "provenance/case00_source.npz 전달물 사본 존재 검사 — "
             "대신 manifest.case_sources.case00 저장소 원본과 CHW 바이트 대조를 수행했다.",
             "handoff/B_TO_A_V05_RESPONSE_001.md / results/model_v04_*.json 필수 파일 "
             "존재 검사 — FINAL packaging 단계 산출물이라 DEMO 전달물에 없다.",
-            "manifest.b_repo_commit 40자리 hash 형식 검사 — FINAL packaging 단계에서 기록된다.",
-            "ZIP 안에 b_delivery_manifest.json 포함 검사 — DEMO ZIP 은 export 단계 산출물이다.",
-            "ZIP .sha256 sidecar 검사 — 파일이 없어 건너뛰었다(있으면 그대로 검증한다).",
-        ):
+        ]
+        if manifest.get("b_repo_commit"):
+            print("[DEMO_ONLY][VERIFIED] manifest.b_repo_commit 40자리 hash 형식 검사 PASS")
+        else:
+            notes.append("manifest.b_repo_commit 형식 검사 — 필드가 없어 건너뛰었다.")
+        if str(manifest_path.relative_to(root)) in archive_names:
+            print("[DEMO_ONLY][VERIFIED] ZIP 안에 b_delivery_manifest.json 포함 확인")
+        else:
+            notes.append(
+                "ZIP 안에 b_delivery_manifest.json 포함 검사 — "
+                "이 ZIP 은 manifest 가 바깥에 있는 export 단계 산출물이다."
+            )
+        if sidecar.is_file():
+            print("[DEMO_ONLY][VERIFIED] ZIP .sha256 sidecar 검증 PASS")
+        else:
+            notes.append("ZIP .sha256 sidecar 검사 — 파일이 없어 건너뛰었다.")
+        for note in notes:
             print(f"[DEMO_ONLY][SKIPPED-FINAL-ONLY] {note}")
 
 

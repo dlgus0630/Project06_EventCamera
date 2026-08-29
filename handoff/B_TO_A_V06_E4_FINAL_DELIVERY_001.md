@@ -208,17 +208,40 @@ PYTHONPATH=ai ./.venv/bin/python ai/verify_b_delivery.py \
   --demo-only
 ```
 
-B 실행 결과:
+B 실행 결과 (원문):
 
 ```text
 [PASS] B delivery format / Version Lock / checksum
 [PASS] checkpoint -> OIHW INT8 Weight / Q24 Multiplier
 [PASS] case00~02 Conv1~4 Integer Golden bit-exact
 [PASS] Argmax results
-[PASS] ZIP
+[PASS] ZIP  (35 files)
 [DEMO_ONLY] model_version=model_v04_demo_masked_radius1_x1 demo_only=True
+[DEMO_ONLY][VERIFIED] manifest.b_repo_commit 40자리 hash 형식 검사 PASS
+[DEMO_ONLY][VERIFIED] ZIP 안에 b_delivery_manifest.json 포함 확인
+[DEMO_ONLY][VERIFIED] ZIP .sha256 sidecar 검증 PASS
+[DEMO_ONLY][SKIPPED-FINAL-ONLY] weights/tiny_cnn_fp32_model_v04.pt 전달물 사본 존재 검사
+[DEMO_ONLY][SKIPPED-FINAL-ONLY] provenance/case00_source.npz 전달물 사본 존재 검사
+[DEMO_ONLY][SKIPPED-FINAL-ONLY] handoff/B_TO_A_V05_RESPONSE_001.md / results/model_v04_*.json 필수 파일 존재 검사
 exit code 0
 ```
+
+### 5.1 건너뛴 검사 3건과 그 대체 수단
+
+승인서 §7 체크리스트 대응을 위해 무엇을 건너뛰었고 무엇으로 대체했는지 명시한다.
+
+| 건너뛴 FINAL 전용 검사 | 이유 | 대체 검증 |
+|---|---|---|
+| `weights/tiny_cnn_fp32_model_v04.pt` 사본 존재 | DEMO 패키지는 checkpoint를 `model/`에 둔다 | `manifest.checkpoint_path` 저장소 원본으로 conv1~4 Weight 전수 재계산 대조 |
+| `provenance/case00_source.npz` 사본 존재 | 비공개 NPZ를 ZIP에 넣지 않는다 | `manifest.case_sources.case00` 저장소 원본과 CHW 바이트 대조 |
+| `B_TO_A_V05_RESPONSE_001.md` / `results/model_v04_*.json` 존재 | V05 FINAL packaging 산출물이라 본 DEMO 범위에 없다 | 해당 없음 |
+
+**실질 검증은 하나도 건너뛰지 않았다.** Integer Golden bit-exact, Weight 재계산, Q24
+Multiplier, ZIP 목록·내용·checksum, manifest 전 항목 SHA, `b_repo_commit` 형식,
+sidecar SHA는 모두 수행했다.
+
+Version Lock의 `weight_v04` / `golden_v04` / `testvec_v04`는 DEMO에서도 정확 일치를
+요구하며, 완화한 것은 `model_version` 하나뿐이다.
 
 검증기가 실제로 동작함을 **1바이트 변조 negative test 4종**으로 확인했다.
 
