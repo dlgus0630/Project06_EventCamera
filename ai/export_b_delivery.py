@@ -411,6 +411,11 @@ def save_result_text(path: Path, result_summary: dict[str, int]) -> None:
 
 def build_scales_json(
     quantization: dict[str, LayerQuantization],
+    *,
+    demo_only: bool = False,
+    demo_model_version: str | None = None,
+    demo_profile_id: str | None = None,
+    demo_input_preprocess: str | None = None,
 ) -> dict[str, object]:
     layers_json: dict[str, object] = {}
     running_input_scale = 1.0 / INPUT_NORMALIZATION
@@ -436,7 +441,7 @@ def build_scales_json(
         }
         running_input_scale = layer_quantization.output_scale
 
-    return {
+    scales_json: dict[str, object] = {
         "base_spec_version": BASE_SPEC_VERSION,
         "freeze_documents": list(FREEZE_DOCUMENTS),
         "model_version": DELIVERY_MODEL_VERSION,
@@ -448,6 +453,19 @@ def build_scales_json(
         "shift": SHIFT_BITS,
         "layers": layers_json,
     }
+    if demo_only:
+        # DEMO_ONLY 전달물 표식. FINAL 경로(demo_only=False)는 이 분기를 타지 않으므로
+        # 기존 key/값은 그대로 유지된다. model_version만 DEMO 값으로 덮어쓴다.
+        scales_json.update(
+            {
+                "model_version": demo_model_version,
+                "profile_id": demo_profile_id,
+                "demo_only": True,
+                "input_preprocess": demo_input_preprocess,
+                "external_test_used_for_selection": False,
+            }
+        )
+    return scales_json
 
 
 def sha256_file(path: Path) -> str:
@@ -575,6 +593,95 @@ def build_golden_manifest_markdown(
     return "\n".join(lines) + "\n"
 
 
+def load_demo_calibration_samples(
+    calibration_paths: list[Path],
+    *,
+    quality: dict[str, object],
+    allow_empty_event_tensor: bool,
+) -> list[DatasetSampleInfo]:
+    """DEMO_ONLY: Train Split Sample을 각자의 원본 Session 폴더에서 직접 읽는다.
+
+    FINAL 경로는 Train Split이 `--dataset-dir` 한 폴더 안에 모두 있다고 가정한다.
+    DEMO에서는 `--dataset-dir`가 Validation Session이고 Train Split은 다른 두
+    Session 폴더에 있으므로, Split Manifest가 지목한 경로의 상위 폴더를 그대로
+    검사한다. 검증(inspect_dataset_directory)과 품질 필터
+    (build_quality_distribution)는 FINAL과 같은 함수를 그대로 써서 Scale이
+    동일한 규칙으로 계산되게 하고, 하나라도 빠지면 조용히 넘어가지 않고 실패한다.
+    """
+    directories = sorted({path.parent for path in calibration_paths})
+    accepted_by_path: dict[Path, DatasetSampleInfo] = {}
+    for directory in directories:
+        _, valid_samples, errors, _ = inspect_dataset_directory(
+            directory,
+            allow_empty_event_tensor=allow_empty_event_tensor,
+        )
+        if errors:
+            error_summary = "; ".join(
+                f"{path.name}: {message}" for path, message in errors
+            )
+            raise RuntimeError(
+                "DEMO Calibration Dataset 검증 오류가 있어 전달물을 만들 수 "
+                f"없습니다: {directory}: {error_summary}"
+            )
+        accepted_samples, _, _ = build_quality_distribution(
+            valid_samples,
+            minimum_active_pixels=int(quality["minimum_active_pixels"]),
+            maximum_active_pixels=int(quality["maximum_active_pixels"]),
+            minimum_target_positive_pixels=int(
+                quality.get("minimum_target_positive_pixels", 0)
+            ),
+            require_target_positive_argmax=bool(
+                quality.get("require_target_positive_argmax", False)
+            ),
+            minimum_target_event_pixels=int(
+                quality.get("minimum_target_event_pixels", 0)
+            ),
+            minimum_target_event_ratio=float(
+                quality.get("minimum_target_event_ratio", 0.0)
+            ),
+        )
+        for sample in accepted_samples:
+            accepted_by_path[sample.path] = sample
+
+    missing = [path for path in calibration_paths if path not in accepted_by_path]
+    if missing:
+        raise RuntimeError(
+            f"DEMO Quantization Calibration Sample 누락 {len(missing)}개: {missing[0]}"
+        )
+    return [accepted_by_path[path] for path in calibration_paths]
+
+
+def build_demo_banner_lines(demo_context: dict[str, object]) -> list[str]:
+    """DEMO_ONLY Handoff 배너. 무엇을 건너뛰었는지 문서 최상단에 그대로 적는다."""
+    lines = [
+        "",
+        "> ## [DEMO_ONLY] 시연 전용 산출물 — 최종 전달물 아님",
+        ">",
+        "> - 이 산출물은 **DEMO_ONLY** 다 (`demo_only=true`, "
+        f"`profile_id={demo_context.get('profile_id')}`, "
+        f"`model_version={demo_context.get('model_version')}`, "
+        f"`input_preprocess={demo_context.get('input_preprocess')}`).",
+        "> - **외부 Test Set은 한 번도 평가하지 않았다.** 후보 선택·Quantization "
+        "Calibration·case 선정 어디에도 외부 Test를 쓰지 않았다 "
+        "(`external_test_used_for_selection=false`). 따라서 Test 관련 수치는 "
+        "전부 `NOT_EVALUATED` 이며, 이 문서의 Test 칸에 적힌 숫자는 없다.",
+        f"> - `case00` 은 held-out Test Split이 아니라 "
+        f"**{demo_context.get('case00_source_split')} Split** 에서 골랐다.",
+        "> - 건너뛴 FINAL 전용 점검:",
+    ]
+    for item in demo_context.get("skipped_final_only_checks", []):
+        lines.append(f">   - {item}")
+    lines.extend(
+        [
+            ">",
+            "> A 회귀 승인 근거나 `docs/integration_manifest.md` 버전 갱신 근거로 "
+            "쓸 수 없다. 최종 전달물은 외부 Test 평가를 거친 FINAL 경로로 다시 "
+            "생성해야 한다.",
+        ]
+    )
+    return lines
+
+
 def build_handoff_markdown(
     checkpoint_path: Path,
     dataset_directory: Path,
@@ -600,6 +707,7 @@ def build_handoff_markdown(
     weight_checksums: list[tuple[str, int, str]],
     input_checksums: list[tuple[str, int, str]],
     golden_checksums: list[tuple[str, int, str]],
+    demo_context: dict[str, object] | None = None,
 ) -> str:
     """handoff/README.md 가 정한 B 용 9절 구조로 Handoff 문서를 만든다.
 
@@ -618,6 +726,14 @@ def build_handoff_markdown(
 
     validation_metrics = checkpoint["validation_metrics"]
     test_metrics = checkpoint["test_metrics"]
+    # 외부 Test를 평가하지 않은 checkpoint는 test_metrics가 None이다.
+    # 그럴듯한 숫자를 만들어 넣지 않고 NOT_EVALUATED로 남긴다.
+    if test_metrics is None:
+        test_cell_accuracy_text = "NOT_EVALUATED"
+        test_mean_mae_text = "NOT_EVALUATED"
+    else:
+        test_cell_accuracy_text = f"{test_metrics['cell_accuracy']:.4f}"
+        test_mean_mae_text = f"{test_metrics['target_mean_mae_px']:.3f} px"
     training = checkpoint.get("training", {})
     split_counts = training.get("split_counts", {})
     seed = training.get("seed", "PENDING")
@@ -935,8 +1051,8 @@ def build_handoff_markdown(
             f"`ai/train.py` best epoch {best_epoch} |",
             f"| Validation Target Mean MAE | {validation_metrics['target_mean_mae_px']:.3f} px | "
             "같은 실행 |",
-            f"| Test Cell Accuracy | {test_metrics['cell_accuracy']:.4f} | 같은 실행 |",
-            f"| Test Target Mean MAE | {test_metrics['target_mean_mae_px']:.3f} px | 같은 실행 |",
+            f"| Test Cell Accuracy | {test_cell_accuracy_text} | 같은 실행 |",
+            f"| Test Target Mean MAE | {test_mean_mae_text} | 같은 실행 |",
             *accuracy_rows,
             *compatibility_rows,
             *latency_rows,
@@ -995,7 +1111,7 @@ def build_handoff_markdown(
             f"- Train/Validation/Test는 {split_counts.get('train', 'PENDING')} / "
             f"{split_counts.get('validation', 'PENDING')} / {split_counts.get('test', 'PENDING')}이며, "
             "촬영 Session metadata의 역할에 따라 Train/Validation/Test를 격리했다.",
-            f"- 엄격 필터 Test Cell Accuracy는 {test_metrics['cell_accuracy']:.4f}다. "
+            f"- 엄격 필터 Test Cell Accuracy는 {test_cell_accuracy_text}다. "
             "v02의 전체 1280 Sample random split 수치와 모집단이 달라 직접적인 절대 비교에는 제한이 있다.",
             "",
             "### 8.2 `SCORE_TH` 실측 — held-out 분리 한계 확인",
@@ -1072,6 +1188,9 @@ def build_handoff_markdown(
             "- [ ] A NPU TB 비교 결과 또는 전달 요청 — §7 승인 1번 대기 중",
         ]
     )
+    if demo_context is not None:
+        # DEMO_ONLY 배너는 제목 바로 아래(문서 최상단)에 넣는다.
+        lines[1:1] = build_demo_banner_lines(demo_context)
     return "\n".join(lines) + "\n"
 
 
@@ -1081,8 +1200,9 @@ def build_delivery_manifest(
     case_summaries: dict[str, dict[str, int]],
     case_sources: dict[str, str],
     delivery_checksums: list[tuple[str, int, str]],
+    demo_context: dict[str, object] | None = None,
 ) -> dict[str, object]:
-    return {
+    manifest: dict[str, object] = {
         "base_spec_version": BASE_SPEC_VERSION,
         "freeze_documents": list(FREEZE_DOCUMENTS),
         "checkpoint_path": str(checkpoint_path),
@@ -1098,6 +1218,10 @@ def build_delivery_manifest(
             for path, size, digest in delivery_checksums
         ],
     }
+    if demo_context is not None:
+        # DEMO_ONLY provenance. FINAL 경로는 demo_context=None 이라 그대로다.
+        manifest.update(demo_context)
+    return manifest
 
 
 def create_archive(
@@ -1147,6 +1271,37 @@ def parse_args() -> argparse.Namespace:
         type=Path,
         default=Path("results/model_v04_score_th_calibration.json"),
     )
+    parser.add_argument(
+        "--allow-empty-event-tensor",
+        action="store_true",
+        help=(
+            "Event가 0인 Target Sample을 오류로 보지 않는다. Color Mask 반경을 줄이면 "
+            "Event가 사라지는 Sample이 생기는데, 이를 버리면 동결 Split이 바뀌므로 "
+            "분모에 그대로 남기기 위한 명시적 허용이다."
+        ),
+    )
+    parser.add_argument(
+        "--demo-only",
+        action="store_true",
+        default=False,
+        help=(
+            "DEMO_ONLY 시연 산출물을 만든다. 외부 Test Set을 절대 열지 않고, "
+            "외부 Test 평가를 전제로 한 FINAL 전용 점검을 건너뛴다. 건너뛴 항목은 "
+            "scales.json / b_delivery_manifest.json / Handoff 배너에 모두 기록된다."
+        ),
+    )
+    parser.add_argument(
+        "--demo-model-version",
+        default="model_v04_demo_masked_radius1_x1",
+    )
+    parser.add_argument(
+        "--demo-profile-id",
+        default="DEMO_BLUE_01",
+    )
+    parser.add_argument(
+        "--demo-input-preprocess",
+        default="color_masked_event_v02_radius1",
+    )
     return parser.parse_args()
 
 
@@ -1157,7 +1312,10 @@ def main() -> None:
     score_calibration = load_score_calibration(args.score_calibration)
 
     checkpoint, model = load_model(checkpoint_path)
-    _, valid_samples, errors, _ = inspect_dataset_directory(args.dataset_dir)
+    _, valid_samples, errors, _ = inspect_dataset_directory(
+        args.dataset_dir,
+        allow_empty_event_tensor=args.allow_empty_event_tensor,
+    )
     if errors:
         error_summary = "; ".join(
             f"{path.name}: {message}" for path, message in errors
@@ -1182,8 +1340,51 @@ def main() -> None:
     split_manifest = json.loads(args.split_manifest.read_text(encoding="utf-8"))
     if split_manifest.get("model_version") != DELIVERY_MODEL_VERSION:
         raise RuntimeError("Split Manifest Version이 전달물과 다릅니다.")
-    if split_manifest.get("test_status") != "EVALUATED_ONCE_FINAL":
+    if args.demo_only:
+        # DEMO_ONLY: 최종 Test 평가 상태 Gate 대신, 외부 Test를 쓰지 않았다는 것을
+        # 적극적으로 확인한다. key 누락(None)과 True는 모두 실패다.
+        if split_manifest.get("test_evaluated") is not False:
+            raise RuntimeError(
+                "DEMO_ONLY 전달물은 외부 Test 미평가 Split(test_evaluated=false)만 "
+                "허용합니다: test_evaluated="
+                f"{split_manifest.get('test_evaluated')!r}"
+            )
+    elif split_manifest.get("test_status") != "EVALUATED_ONCE_FINAL":
         raise RuntimeError("Split Manifest의 최종 Test 평가 상태가 확정되지 않았습니다.")
+
+    demo_context: dict[str, object] | None = None
+    if args.demo_only:
+        demo_context = {
+            "demo_only": True,
+            "model_version": args.demo_model_version,
+            "profile_id": args.demo_profile_id,
+            "input_preprocess": args.demo_input_preprocess,
+            "external_test_used_for_selection": False,
+            "external_test_evaluated": False,
+            "split_manifest_test_evaluated": split_manifest.get("test_evaluated"),
+            "test_metrics": "NOT_EVALUATED",
+            "case00_source_split": "validation",
+            "case00_source_note": (
+                "case00은 held-out 외부 Test Split이 아니라 Validation Split에서 "
+                "선택했다."
+            ),
+            "skipped_final_only_checks": [
+                "Split Manifest 최종 Test 평가 상태(test_status) Gate — 대신 "
+                "test_evaluated is False 를 확인했다.",
+                "case00 후보를 held-out 외부 Test Split에서 고르는 절차 — 대신 "
+                "Validation Split에서 골랐다 (외부 Test는 열지 않았다).",
+                "Quantization Calibration Sample을 --dataset-dir 한 폴더 안에서만 "
+                "수집하는 절차 — 대신 Split Manifest의 Train Split 경로가 있는 원본 "
+                "Session 폴더에서 같은 검증·품질필터로 직접 읽었다.",
+                "checkpoint.test_metrics 기반 Test Cell Accuracy / Test Target Mean "
+                "MAE 기재 — checkpoint.test_metrics 가 None 이라 NOT_EVALUATED 로 "
+                "적었다 (수치를 만들어 넣지 않았다).",
+                "INT8 Test 실측·CPU Latency·Train History provenance 반영 — 해당 "
+                "results/*.json 이 없어 PENDING 으로 남았다.",
+                "provenance checksum 기준 경로 — staging workspace 대신 저장소 "
+                "root 기준으로 계산했다 (원본 파일은 저장소에만 있다).",
+            ],
+        }
     quality = split_manifest["quality_range"]
     accepted_samples, rejected_samples, _ = build_quality_distribution(
         valid_samples,
@@ -1204,14 +1405,23 @@ def main() -> None:
     )
     accepted_by_path = {sample.path: sample for sample in accepted_samples}
     calibration_paths = [Path(path) for path in split_manifest["splits"]["train"]]
-    missing_calibration = [
-        path for path in calibration_paths if path not in accepted_by_path
-    ]
-    if missing_calibration:
-        raise RuntimeError(
-            f"Quantization Calibration Sample 누락: {missing_calibration[0]}"
+    if args.demo_only:
+        # DEMO_ONLY: Train Split은 --dataset-dir(Validation Session) 밖의 Session
+        # 폴더에 있다. 원본 경로에서 직접 읽되 검증·품질필터는 FINAL과 동일하다.
+        calibration_samples = load_demo_calibration_samples(
+            calibration_paths,
+            quality=quality,
+            allow_empty_event_tensor=args.allow_empty_event_tensor,
         )
-    calibration_samples = [accepted_by_path[path] for path in calibration_paths]
+    else:
+        missing_calibration = [
+            path for path in calibration_paths if path not in accepted_by_path
+        ]
+        if missing_calibration:
+            raise RuntimeError(
+                f"Quantization Calibration Sample 누락: {missing_calibration[0]}"
+            )
+        calibration_samples = [accepted_by_path[path] for path in calibration_paths]
     quantization = build_quantization(model, calibration_samples)
 
     # INT8 실측치와 Train Accuracy는 있으면 읽고, 없으면 추정하지 않고 미측정으로 남긴다.
@@ -1304,17 +1514,31 @@ def main() -> None:
         weights_dir / "requant_M.mem",
         "\n".join(f"{int(value):08X}" for value in requant_m) + "\n",
     )
-    write_json(weights_dir / "scales.json", build_scales_json(quantization))
+    write_json(
+        weights_dir / "scales.json",
+        build_scales_json(
+            quantization,
+            demo_only=args.demo_only,
+            demo_model_version=args.demo_model_version if args.demo_only else None,
+            demo_profile_id=args.demo_profile_id if args.demo_only else None,
+            demo_input_preprocess=(
+                args.demo_input_preprocess if args.demo_only else None
+            ),
+        ),
+    )
 
+    # DEMO_ONLY 는 외부 Test Split을 열지 않는다. case00 후보는 Validation Split.
+    case00_split_name = "validation" if args.demo_only else "test"
+    case00_split_label = "Validation" if args.demo_only else "Test"
     delivery_test_paths = [
-        Path(path) for path in split_manifest["splits"]["test"]
+        Path(path) for path in split_manifest["splits"][case00_split_name]
     ]
     missing_delivery_test = [
         path for path in delivery_test_paths if path not in accepted_by_path
     ]
     if missing_delivery_test:
         raise RuntimeError(
-            f"case00 후보 Test Sample 누락: {missing_delivery_test[0]}"
+            f"case00 후보 {case00_split_label} Sample 누락: {missing_delivery_test[0]}"
         )
     delivery_test_samples = [
         accepted_by_path[path] for path in delivery_test_paths
@@ -1328,6 +1552,9 @@ def main() -> None:
         "case01": "synthetic_boundary_corner",
         "case02": "synthetic_zero_input",
     }
+    if args.demo_only:
+        # case00이 어느 Split에서 나왔는지 산출물에 남긴다.
+        case_sources["case00_split"] = case00_split_name
     case_summaries: dict[str, dict[str, int]] = {}
 
     for case_name, sample_info in selected_cases.items():
@@ -1427,8 +1654,14 @@ def main() -> None:
         for path in (int8_path, history_path, latency_path)
         if path.exists()
     )
+    if args.demo_only:
+        # DEMO_ONLY: checkpoint/split/calibration 원본은 staging workspace가 아니라
+        # 저장소 root 아래에 있다. 기준 경로를 저장소 root로 바꿔 상대경로를 남긴다.
+        provenance_root = Path.cwd()
+    else:
+        provenance_root = workspace_root
     provenance_checksums = collect_checksums(
-        workspace_root,
+        provenance_root,
         provenance_paths,
     )
 
@@ -1457,6 +1690,7 @@ def main() -> None:
         weight_checksums=weight_checksums,
         input_checksums=input_checksums,
         golden_checksums=golden_checksums,
+        demo_context=demo_context,
     )
     write_text(handoff_dir / "B_MODEL_HANDOFF.md", handoff_text)
 
@@ -1484,6 +1718,7 @@ def main() -> None:
         case_summaries=case_summaries,
         case_sources=case_sources,
         delivery_checksums=delivery_checksums,
+        demo_context=demo_context,
     )
     write_json(results_dir / "b_delivery_manifest.json", manifest)
     create_archive(args.archive_output, workspace_root, archive_members)

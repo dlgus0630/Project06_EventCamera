@@ -1576,7 +1576,8 @@ def run_training(args: argparse.Namespace) -> None:
         if not dataset_directory.exists():
             raise RuntimeError(f"Target Dataset 경로가 없습니다: {dataset_directory}")
         paths, samples, directory_errors, _ = inspect_dataset_directory(
-            dataset_directory
+            dataset_directory,
+            allow_empty_event_tensor=args.min_active_pixels == 0,
         )
         sample_paths.extend(paths)
         valid_samples.extend(samples)

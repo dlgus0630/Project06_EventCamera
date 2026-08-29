@@ -1136,7 +1136,11 @@ def save_dataset_sample(
     return output_path
 
 
-def validate_dataset_sample(sample_path: Path) -> DatasetSampleInfo:
+def validate_dataset_sample(
+    sample_path: Path,
+    *,
+    allow_empty_event_tensor: bool = False,
+) -> DatasetSampleInfo:
     """NPZ 한 개가 Common Spec v1.5 논리 Dataset 규격과 맞는지 검사한다.
 
     이 검사는 B의 Python 내부 논리 형식만 확인한다. 아직 TBD인 FPGA 물리
@@ -1258,7 +1262,9 @@ def validate_dataset_sample(sample_path: Path) -> DatasetSampleInfo:
         sample_index = int(sample["sample_index"])
         if not 0 <= noise_threshold <= SIGNED_INT8_MAX:
             raise ValueError("noise_threshold는 0~127 범위여야 합니다.")
-        if active_pixel_count <= 0:
+        if active_pixel_count < 0 or (
+            active_pixel_count == 0 and not allow_empty_event_tensor
+        ):
             raise ValueError("Event Tensor가 비어 있는 Sample입니다.")
         measured_active_pixel_count = int(np.count_nonzero(input_tensor))
         if active_pixel_count != measured_active_pixel_count:
@@ -1427,6 +1433,8 @@ def validate_dataset_sample(sample_path: Path) -> DatasetSampleInfo:
 
 def inspect_dataset_directory(
     output_directory: Path,
+    *,
+    allow_empty_event_tensor: bool = False,
 ) -> tuple[list[Path], list[DatasetSampleInfo], list[tuple[Path, str]], np.ndarray]:
     """Dataset 폴더를 검사하고 파일·정상 Sample·오류·분포를 반환한다."""
     sample_paths = sorted(output_directory.glob("sample_*.npz"))
@@ -1436,7 +1444,10 @@ def inspect_dataset_directory(
 
     for sample_path in sample_paths:
         try:
-            sample_info = validate_dataset_sample(sample_path)
+            sample_info = validate_dataset_sample(
+                sample_path,
+                allow_empty_event_tensor=allow_empty_event_tensor,
+            )
         except (OSError, ValueError, KeyError) as error:
             errors.append((sample_path, str(error)))
             continue
@@ -1639,8 +1650,8 @@ def build_quality_distribution(
     minimum_target_event_ratio: float = 0.0,
 ) -> tuple[list[DatasetSampleInfo], list[DatasetSampleInfo], np.ndarray]:
     """전체 활성량과 Target 정렬 품질을 적용한 8×8 분포를 생성한다."""
-    if minimum_active_pixels < 1:
-        raise ValueError("minimum_active_pixels는 1 이상이어야 합니다.")
+    if minimum_active_pixels < 0:
+        raise ValueError("minimum_active_pixels는 0 이상이어야 합니다.")
     if maximum_active_pixels < minimum_active_pixels:
         raise ValueError(
             "maximum_active_pixels는 minimum_active_pixels 이상이어야 합니다."

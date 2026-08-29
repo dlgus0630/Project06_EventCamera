@@ -238,6 +238,15 @@ def parse_args() -> argparse.Namespace:
         type=Path,
         default=Path("results/model_v04_score_th_calibration_report.md"),
     )
+    parser.add_argument(
+        "--allow-empty-event-tensor",
+        action="store_true",
+        help=(
+            "Event가 0인 Target Sample을 오류로 보지 않는다. Color Mask 반경을 줄이면 "
+            "Event가 사라지는 Sample이 생기는데, 이를 버리면 동결 Split이 바뀌므로 "
+            "분모에 그대로 남기기 위한 명시적 허용이다."
+        ),
+    )
     return parser.parse_args()
 
 
@@ -255,7 +264,10 @@ def main() -> None:
     target_errors = []
     target_directories = [args.target_dir, *args.additional_target_dir]
     for directory in dict.fromkeys(target_directories):
-        _, samples, errors, _ = inspect_dataset_directory(directory)
+        _, samples, errors, _ = inspect_dataset_directory(
+            directory,
+            allow_empty_event_tensor=args.allow_empty_event_tensor,
+        )
         target_samples.extend(samples)
         target_errors.extend(errors)
     no_target_samples = []

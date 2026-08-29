@@ -18,6 +18,8 @@ ai/no_target_samples_v04_private/
 ai/temporal_gate_validation_v04_private/
 ai/v06_raw_private/
 ai/v06_dataset_private/
+ai/v06_masked_private/
+ai/v06_masked_radius1_private/
 archive/
 
 # Intermediate training candidates

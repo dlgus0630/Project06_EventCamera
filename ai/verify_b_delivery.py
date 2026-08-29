@@ -15,6 +15,8 @@ import numpy as np
 import torch
 
 
+REPO_ROOT = Path(__file__).resolve().parent.parent
+
 LAYERS = ("conv1", "conv2", "conv3", "conv4")
 WEIGHT_SHAPES = {
     "conv1": (8, 2, 3, 3),
@@ -99,13 +101,15 @@ def requantize_exact(accumulator: np.ndarray, multiplier: int, relu: bool) -> np
     return np.clip(rounded, 0 if relu else -128, 127).astype(np.int32)
 
 
-def expected_members(root: Path) -> list[Path]:
+def expected_members(root: Path, demo_only: bool = False) -> list[Path]:
     members = [
         *(root / "weights").glob("conv*_weight_int8.mem"),
-        root / "weights/tiny_cnn_fp32_model_v04.pt",
         root / "weights/requant_M.mem",
         root / "weights/scales.json",
     ]
+    if not demo_only:
+        # FINAL 전달물은 packaging 단계가 checkpoint 사본을 전달물 안에 넣는다.
+        members.append(root / "weights/tiny_cnn_fp32_model_v04.pt")
     members = sorted(members, key=lambda path: str(path.relative_to(root)))
     for case_name in ("case00", "case01", "case02"):
         for file_name in (
@@ -118,13 +122,17 @@ def expected_members(root: Path) -> list[Path]:
         ):
             members.append(root / "test_vectors" / case_name / file_name)
     members.append(root / "handoff/B_MODEL_HANDOFF.md")
-    members.append(root / "handoff/B_TO_A_V05_RESPONSE_001.md")
-    members.extend(root / "results" / name for name in REQUIRED_RESULT_FILES)
-    members.append(root / "provenance/case00_source.npz")
+    if not demo_only:
+        # 아래 3종은 FINAL packaging 단계(package_v04_delivery.py)가 만드는 산출물이다.
+        # DEMO_ONLY 전달물은 export 단계까지만 거치므로 애초에 존재하지 않는다.
+        members.append(root / "handoff/B_TO_A_V05_RESPONSE_001.md")
+        members.extend(root / "results" / name for name in REQUIRED_RESULT_FILES)
+        members.append(root / "provenance/case00_source.npz")
     return members
 
 
-def verify(root: Path, archive: Path) -> None:
+def verify(root: Path, archive: Path, demo_only: bool = False) -> None:
+    manifest = json.loads((root / "results/b_delivery_manifest.json").read_text())
     scales = json.loads((root / "weights/scales.json").read_text(encoding="utf-8"))
     versions = (
         scales["model_version"],
@@ -132,7 +140,21 @@ def verify(root: Path, archive: Path) -> None:
         scales["golden_version"],
         scales["test_vector_version"],
     )
-    if versions != ("model_v04", "weight_v04", "golden_v04", "testvec_v04"):
+    # weight/golden/testvec 3종은 DEMO 여부와 무관하게 항상 정확히 일치를 요구한다.
+    if versions[1:] != ("weight_v04", "golden_v04", "testvec_v04"):
+        raise AssertionError(f"Version Lock 불일치: {versions}")
+    model_version = versions[0]
+    is_demo_label = model_version.startswith("model_v04_")
+    if demo_only:
+        if model_version != "model_v04" and not is_demo_label:
+            raise AssertionError(f"Version Lock 불일치: {versions}")
+        if is_demo_label and scales.get("demo_only") is not True:
+            raise AssertionError(
+                "DEMO 라벨인데 scales.json demo_only 가 true 가 아니다: "
+                f"model_version={model_version!r} "
+                f"demo_only={scales.get('demo_only')!r}"
+            )
+    elif model_version != "model_v04":
         raise AssertionError(f"Version Lock 불일치: {versions}")
 
     requant_lines = (root / "weights/requant_M.mem").read_text(encoding="ascii").splitlines()
@@ -142,8 +164,14 @@ def verify(root: Path, archive: Path) -> None:
         raise AssertionError("requant_M.mem 형식 오류")
     multipliers = dict(zip(LAYERS, (int(line, 16) for line in requant_lines)))
 
+    if demo_only:
+        # DEMO_ONLY 전달물에는 checkpoint 사본이 없다. Manifest 가 지목한 저장소
+        # 원본을 읽어 checkpoint→Weight 재계산 대조를 FINAL 과 동일하게 수행한다.
+        checkpoint_path = REPO_ROOT / manifest["checkpoint_path"]
+    else:
+        checkpoint_path = root / "weights/tiny_cnn_fp32_model_v04.pt"
     checkpoint = torch.load(
-        root / "weights/tiny_cnn_fp32_model_v04.pt",
+        checkpoint_path,
         map_location="cpu",
         weights_only=False,
     )
@@ -229,22 +257,28 @@ def verify(root: Path, archive: Path) -> None:
             raise AssertionError(f"result_xy 불일치: {case_name}")
         case_results[case_name] = result
 
-    manifest = json.loads((root / "results/b_delivery_manifest.json").read_text())
-    if re.fullmatch(r"[0-9a-f]{40}", str(manifest.get("b_repo_commit", ""))) is None:
+    if not demo_only and (
+        re.fullmatch(r"[0-9a-f]{40}", str(manifest.get("b_repo_commit", ""))) is None
+    ):
+        # b_repo_commit 은 FINAL packaging 단계에서 기록된다.
         raise AssertionError("B repo commit hash 형식 오류")
     if manifest["case_results"] != case_results:
         raise AssertionError("Manifest case_results 불일치")
     manifest_hashes = {item["path"]: item["sha256"] for item in manifest["files"]}
 
     manifest_members = [root / item["path"] for item in manifest["files"]]
-    required_members = expected_members(root)
+    required_members = expected_members(root, demo_only=demo_only)
     missing_required = [
         path for path in required_members if path not in manifest_members
     ]
     if missing_required:
         raise AssertionError(f"필수 전달 파일 누락: {missing_required[0]}")
     manifest_path = root / "results/b_delivery_manifest.json"
-    members = [*manifest_members, manifest_path]
+    # FINAL ZIP 은 manifest 자신을 포함한다. DEMO_ONLY ZIP 은 export 단계 산출물이라
+    # manifest 가 ZIP 바깥에 있다.
+    members = (
+        list(manifest_members) if demo_only else [*manifest_members, manifest_path]
+    )
     member_names = [str(path.relative_to(root)) for path in members]
     with ZipFile(archive) as zip_file:
         if sorted(zip_file.namelist()) != sorted(member_names):
@@ -256,14 +290,18 @@ def verify(root: Path, archive: Path) -> None:
                 raise AssertionError(f"Manifest checksum 불일치: {name}")
 
     sidecar = archive.with_suffix(archive.suffix + ".sha256")
-    if not sidecar.is_file():
-        raise AssertionError(f"ZIP SHA sidecar 누락: {sidecar}")
-    sidecar_fields = sidecar.read_text(encoding="ascii").split()
-    if sidecar_fields != [sha256(archive), archive.name]:
-        raise AssertionError("ZIP SHA sidecar 불일치")
+    # sidecar 는 FINAL packaging 단계 산출물이다. DEMO 라도 있으면 그대로 검증한다.
+    if sidecar.is_file() or not demo_only:
+        if not sidecar.is_file():
+            raise AssertionError(f"ZIP SHA sidecar 누락: {sidecar}")
+        sidecar_fields = sidecar.read_text(encoding="ascii").split()
+        if sidecar_fields != [sha256(archive), archive.name]:
+            raise AssertionError("ZIP SHA sidecar 불일치")
 
     source = Path(manifest["case_sources"]["case00"])
-    with np.load(root / source, allow_pickle=False) as sample:
+    # DEMO_ONLY 는 case00 원본을 전달물에 복사하지 않고 저장소 경로를 기록한다.
+    source_path = (REPO_ROOT / source) if demo_only else (root / source)
+    with np.load(source_path, allow_pickle=False) as sample:
         source_chw = np.transpose(sample["input_tensor"], (2, 0, 1)).reshape(-1)
     delivered_input = read_hex_bytes(
         root / "test_vectors/case00/input_event.hex",
@@ -277,6 +315,21 @@ def verify(root: Path, archive: Path) -> None:
     print("[PASS] case00~02 Conv1~4 Integer Golden bit-exact")
     print(f"[PASS] Argmax results: {case_results}")
     print(f"[PASS] ZIP {archive} ({len(member_names)} files)")
+    if demo_only:
+        print(f"[DEMO_ONLY] model_version={model_version} demo_only={scales.get('demo_only')!r}")
+        print(f"[DEMO_ONLY] checkpoint={checkpoint_path}")
+        for note in (
+            "weights/tiny_cnn_fp32_model_v04.pt 전달물 사본 존재 검사 — "
+            "대신 manifest.checkpoint_path 저장소 원본으로 Weight 재계산 대조를 수행했다.",
+            "provenance/case00_source.npz 전달물 사본 존재 검사 — "
+            "대신 manifest.case_sources.case00 저장소 원본과 CHW 바이트 대조를 수행했다.",
+            "handoff/B_TO_A_V05_RESPONSE_001.md / results/model_v04_*.json 필수 파일 "
+            "존재 검사 — FINAL packaging 단계 산출물이라 DEMO 전달물에 없다.",
+            "manifest.b_repo_commit 40자리 hash 형식 검사 — FINAL packaging 단계에서 기록된다.",
+            "ZIP 안에 b_delivery_manifest.json 포함 검사 — DEMO ZIP 은 export 단계 산출물이다.",
+            "ZIP .sha256 sidecar 검사 — 파일이 없어 건너뛰었다(있으면 그대로 검증한다).",
+        ):
+            print(f"[DEMO_ONLY][SKIPPED-FINAL-ONLY] {note}")
 
 
 def main() -> None:
@@ -289,8 +342,17 @@ def main() -> None:
         type=Path,
         default=Path("results/b_deliver_v04.zip"),
     )
+    parser.add_argument(
+        "--demo-only",
+        action="store_true",
+        help=(
+            "DEMO_ONLY 전달물을 검증한다. model_version 만 DEMO 라벨(model_v04_*)을 "
+            "허용하고, FINAL packaging 단계 산출물 존재 검사를 건너뛴다. Golden "
+            "bit-exact / Weight 재계산 / requant Q24 검증은 그대로 수행한다."
+        ),
+    )
     args = parser.parse_args()
-    verify(args.root.resolve(), args.archive.resolve())
+    verify(args.root.resolve(), args.archive.resolve(), demo_only=args.demo_only)
 
 
 if __name__ == "__main__":

@@ -7,11 +7,16 @@ import argparse
 import hashlib
 import json
 import shutil
+import subprocess
 import tempfile
+import threading
 import time
 from collections import Counter
 from dataclasses import asdict
+from http import HTTPStatus
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from urllib.parse import parse_qs, urlparse
 
 import cv2
 
@@ -40,6 +45,107 @@ CELL_GUIDE_ORDER = tuple(
     for cell_y in range(8)
     for cell_x in (range(8) if cell_y % 2 == 0 else range(7, -1, -1))
 )
+
+
+class BrowserPreviewState:
+    """Local-only MJPEG Preview와 명시적 Start/Stop 상태."""
+
+    def __init__(self) -> None:
+        self.lock = threading.Lock()
+        self.jpeg: bytes | None = None
+        self.start_requested = False
+        self.stop_requested = False
+        self.running = True
+
+    def update_jpeg(self, jpeg: bytes) -> None:
+        with self.lock:
+            self.jpeg = jpeg
+
+    def snapshot(self) -> tuple[bytes | None, bool]:
+        with self.lock:
+            return self.jpeg, self.running
+
+
+class BrowserPreviewHandler(BaseHTTPRequestHandler):
+    server: "BrowserPreviewServer"
+
+    def log_message(self, format: str, *args) -> None:
+        return
+
+    def do_GET(self) -> None:
+        parsed = urlparse(self.path)
+        if parsed.path == "/":
+            body = """<!doctype html>
+<html><head><meta charset=\"utf-8\"><title>DEMO_BLUE_01 Camera</title>
+<style>body{background:#111;color:#eee;font-family:sans-serif;text-align:center}
+img{max-width:94vw;max-height:78vh;border:2px solid #666}
+button{font-size:24px;padding:12px 28px;margin:12px}.start{background:#2a5;color:white}
+.stop{background:#b33;color:white}</style></head><body>
+<h2>DEMO_BLUE_01 Raw-preserving Capture</h2>
+<img src=\"/stream.mjpg\"><div>
+<button class=\"start\" onclick=\"location.href='/action?cmd=start'\">Start recording</button>
+<button class=\"stop\" onclick=\"location.href='/action?cmd=stop'\">Stop / cancel</button>
+</div><p>Start 후 모든 Frame을 저장합니다. NEXT Cell과 marker_area를 영상에서 확인하세요.</p>
+</body></html>""".encode("utf-8")
+            self.send_response(HTTPStatus.OK)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
+        if parsed.path == "/action":
+            command = parse_qs(parsed.query).get("cmd", [""])[0]
+            with self.server.state.lock:
+                if command == "start":
+                    self.server.state.start_requested = True
+                    self.server.state.stop_requested = False
+                elif command == "stop":
+                    self.server.state.stop_requested = True
+            self.send_response(HTTPStatus.SEE_OTHER)
+            self.send_header("Location", "/")
+            self.end_headers()
+            return
+        if parsed.path == "/stream.mjpg":
+            self.send_response(HTTPStatus.OK)
+            self.send_header("Cache-Control", "no-cache, no-store, must-revalidate")
+            self.send_header("Pragma", "no-cache")
+            self.send_header("Content-Type", "multipart/x-mixed-replace; boundary=frame")
+            self.end_headers()
+            try:
+                while True:
+                    jpeg, running = self.server.state.snapshot()
+                    if not running:
+                        break
+                    if jpeg is not None:
+                        self.wfile.write(b"--frame\r\nContent-Type: image/jpeg\r\n")
+                        self.wfile.write(f"Content-Length: {len(jpeg)}\r\n\r\n".encode())
+                        self.wfile.write(jpeg)
+                        self.wfile.write(b"\r\n")
+                    time.sleep(0.05)
+            except (BrokenPipeError, ConnectionResetError):
+                pass
+            return
+        if parsed.path == "/snapshot.jpg":
+            jpeg, running = self.server.state.snapshot()
+            if jpeg is None or not running:
+                self.send_error(HTTPStatus.SERVICE_UNAVAILABLE, "Preview frame not ready")
+                return
+            self.send_response(HTTPStatus.OK)
+            self.send_header("Cache-Control", "no-cache, no-store, must-revalidate")
+            self.send_header("Content-Type", "image/jpeg")
+            self.send_header("Content-Length", str(len(jpeg)))
+            self.end_headers()
+            self.wfile.write(jpeg)
+            return
+        self.send_error(HTTPStatus.NOT_FOUND)
+
+
+class BrowserPreviewServer(ThreadingHTTPServer):
+    daemon_threads = True
+
+    def __init__(self, address: tuple[str, int], state: BrowserPreviewState):
+        self.state = state
+        super().__init__(address, BrowserPreviewHandler)
 
 
 def sha256_file(path: Path) -> str:
@@ -85,6 +191,8 @@ def validate_session_arguments(args: argparse.Namespace) -> None:
         raise ValueError("guide-cell-goal은 1 이상이어야 합니다.")
     if args.guide_area_minimum < 0 or args.guide_area_maximum <= args.guide_area_minimum:
         raise ValueError("guide area 범위가 올바르지 않습니다.")
+    if not 0 <= args.browser_port <= 65535:
+        raise ValueError("browser-port는 0~65535여야 합니다.")
     if args.profile_id == "DEMO_BLUE_01":
         if args.camera_motion != "fixed":
             raise ValueError("DEMO_BLUE_01은 camera-motion=fixed여야 합니다.")
@@ -145,6 +253,7 @@ def finalize_session(
                 args.guide_area_maximum,
             ],
             "frame_storage_depends_on_guidance": False,
+            "browser_preview_port": args.browser_port or None,
             "color_cell_frame_counts": {
                 f"{cell_x},{cell_y}": guided_cell_counts[(cell_x, cell_y)]
                 for cell_y in range(8)
@@ -197,7 +306,39 @@ def capture_session(args: argparse.Namespace) -> Path:
     )
     capture = open_camera(config)
     print(f"카메라: {camera_status(capture, config.device)}")
-    print("원본 보존 촬영: s=시작, q=시작 전 취소/시작 후 조기 완료")
+    browser_state: BrowserPreviewState | None = None
+    browser_server: BrowserPreviewServer | None = None
+    browser_thread: threading.Thread | None = None
+    if args.browser_port:
+        browser_state = BrowserPreviewState()
+        browser_server = BrowserPreviewServer(("127.0.0.1", args.browser_port), browser_state)
+        browser_thread = threading.Thread(target=browser_server.serve_forever, daemon=True)
+        browser_thread.start()
+        print(
+            f"브라우저 Preview: http://127.0.0.1:{browser_server.server_port} "
+            "(Start recording / Stop 버튼)",
+            flush=True,
+        )
+        if args.open_browser:
+            subprocess.Popen(
+                ["xdg-open", f"http://127.0.0.1:{browser_server.server_port}/"],
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+            )
+    else:
+        print("원본 보존 촬영: s=시작, q=시작 전 취소/시작 후 조기 완료")
+    preview_window = "V06 Raw-preserving Capture"
+    mask_window = "V06 Shared Color Gate Mask"
+    if not args.browser_port:
+        cv2.namedWindow(preview_window, cv2.WINDOW_NORMAL)
+        cv2.resizeWindow(preview_window, 960, 720)
+        cv2.moveWindow(preview_window, 40, 40)
+        cv2.namedWindow(mask_window, cv2.WINDOW_NORMAL)
+        cv2.resizeWindow(mask_window, 480, 360)
+        cv2.moveWindow(mask_window, 1020, 40)
+        if hasattr(cv2, "WND_PROP_TOPMOST"):
+            cv2.setWindowProperty(preview_window, cv2.WND_PROP_TOPMOST, 1)
+            cv2.setWindowProperty(mask_window, cv2.WND_PROP_TOPMOST, 1)
     started = False
     completed = False
     frame_records: list[dict[str, object]] = []
@@ -279,13 +420,61 @@ def capture_session(args: argparse.Namespace) -> Path:
                 (0, 255, 0) if started else (0, 255, 255),
                 2,
             )
-            cv2.imshow("V06 Raw-preserving Capture", preview)
-            cv2.imshow("V06 Shared Color Gate Mask", mask)
-            key = cv2.waitKey(1) & 0xFF
+            if args.target_present_ground_truth == 0:
+                phase_boundary = args.frame_count // 2
+                if not started or len(frame_records) < phase_boundary:
+                    phase_text = (
+                        f"PHASE 1: EMPTY ONLY - DO NOT MOVE "
+                        f"({len(frame_records)}/{phase_boundary})"
+                    )
+                    phase_color = (0, 0, 255)
+                else:
+                    phase_text = (
+                        "PHASE 2: MOVE NON-BLUE HAND + WHITE OBJECT "
+                        f"({len(frame_records) - phase_boundary}/"
+                        f"{args.frame_count - phase_boundary})"
+                    )
+                    phase_color = (0, 255, 0)
+                cv2.rectangle(preview, (5, 68), (preview_width - 5, 104), (0, 0, 0), -1)
+                cv2.putText(
+                    preview,
+                    phase_text,
+                    (12, 94),
+                    cv2.FONT_HERSHEY_SIMPLEX,
+                    0.62,
+                    phase_color,
+                    2,
+                )
+            if browser_state is not None:
+                encoded_ok, encoded = cv2.imencode(
+                    ".jpg", preview, [cv2.IMWRITE_JPEG_QUALITY, 85]
+                )
+                if not encoded_ok:
+                    raise RuntimeError("브라우저 Preview JPEG 인코딩 실패")
+                encoded_bytes = encoded.tobytes()
+                browser_state.update_jpeg(encoded_bytes)
+                if args.preview_snapshot_output:
+                    snapshot_path = args.preview_snapshot_output.resolve()
+                    snapshot_path.parent.mkdir(parents=True, exist_ok=True)
+                    temporary_snapshot = snapshot_path.with_name(
+                        f".{snapshot_path.name}.tmp"
+                    )
+                    temporary_snapshot.write_bytes(encoded_bytes)
+                    temporary_snapshot.replace(snapshot_path)
+                key = 0xFF
+            else:
+                cv2.imshow(preview_window, preview)
+                cv2.imshow(mask_window, mask)
+                key = cv2.waitKey(1) & 0xFF
             if not started:
+                if browser_state is not None and browser_state.stop_requested:
+                    raise KeyboardInterrupt
                 if key == ord("q"):
                     raise KeyboardInterrupt
-                if key != ord("s"):
+                if browser_state is not None:
+                    if not browser_state.start_requested:
+                        continue
+                elif key != ord("s"):
                     continue
                 started = True
 
@@ -329,6 +518,12 @@ def capture_session(args: argparse.Namespace) -> Path:
             if len(frame_records) >= args.frame_count:
                 completed = True
                 break
+            if (
+                browser_state is not None
+                and browser_state.stop_requested
+                and len(frame_records) >= 2
+            ):
+                break
             if key == ord("q") and len(frame_records) >= 2:
                 break
     except KeyboardInterrupt:
@@ -337,7 +532,16 @@ def capture_session(args: argparse.Namespace) -> Path:
             raise RuntimeError("촬영 시작 전에 취소했습니다.") from None
     finally:
         capture.release()
-        cv2.destroyAllWindows()
+        if browser_state is not None:
+            with browser_state.lock:
+                browser_state.running = False
+        if browser_server is not None:
+            browser_server.shutdown()
+            browser_server.server_close()
+        if browser_thread is not None:
+            browser_thread.join(timeout=2.0)
+        if not args.browser_port:
+            cv2.destroyAllWindows()
 
     finalize_session(
         staging_directory=staging_directory,
@@ -384,6 +588,22 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--guide-cell-goal", type=int, default=20)
     parser.add_argument("--guide-area-minimum", type=float, default=900.0)
     parser.add_argument("--guide-area-maximum", type=float, default=2500.0)
+    parser.add_argument(
+        "--browser-port",
+        type=int,
+        default=0,
+        help="0이면 OpenCV 창, 1~65535면 localhost MJPEG 브라우저 Preview",
+    )
+    parser.add_argument(
+        "--open-browser",
+        action="store_true",
+        help="browser-port URL을 기본 브라우저에서 자동으로 연다",
+    )
+    parser.add_argument(
+        "--preview-snapshot-output",
+        type=Path,
+        help="브라우저 Preview 최신 화면을 JPEG로 계속 갱신하는 진단 경로",
+    )
     return parser.parse_args()
 
 

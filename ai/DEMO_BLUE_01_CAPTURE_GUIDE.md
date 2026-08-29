@@ -20,8 +20,9 @@ A/C RTL·Register·Tensor·CNN 변경 금지
 1. 표적은 **무광 단색 파란 Label 1개**가 붙은 흰 물체를 쓴다. 흰 물체와 손은
    화면에 나와도 되지만 Label을 가리면 안 된다.
 2. 화면 안에 다른 파랑·청록 물체, 파란 옷/장갑, 파란 반사광을 전부 치운다.
-3. 배경은 회색·베이지·흰색처럼 단순한 고정 배경을 권장한다. 색 자체는 고정 규칙이
-   아니지만 파랑/청록과 유광 검정은 피한다.
+3. 이번 촬영의 배경은 **무광 흰색으로 고정**한다. 주름·무늬·유광 반사가 없는 흰 종이
+   또는 흰 보드를 쓰고, 배경이 하얗게 날아가지 않도록 균일하게 밝힌다. 베이지색 배경과
+   섞어 촬영하지 않는다.
 4. 조명과 카메라는 촬영 중 움직이지 않는다. 자동 보정을 새로 적용하지 않고 현재의
    선명한 원본 설정을 유지한다. 카메라 고정 후 책상을 건드리지 않는다.
 5. Marker 면은 카메라와 최대한 평행하게 둔다. 찌그러진 사다리꼴이나 반사가 생기지
@@ -42,7 +43,7 @@ PYTHONPATH=ai ./.venv/bin/python ai/collect_v06_session.py \
   --camera-motion fixed \
   --motion-speed-bin medium \
   --profile-id DEMO_BLUE_01 \
-  --environment-note "DEMO_ONLY matte single blue marker, simple fixed background, fixed light, slow-medium guided 64-cell scan, laser OFF" \
+  --environment-note "DEMO_ONLY matte single blue marker, matte white fixed background, fixed even light, slow-medium guided 64-cell scan, laser OFF" \
   --frame-count 1800 \
   --guide-balanced-cells \
   --guide-cell-goal 20 \
@@ -82,7 +83,7 @@ PYTHONPATH=ai ./.venv/bin/python ai/collect_v06_session.py \
   --camera-motion fixed \
   --motion-speed-bin medium \
   --profile-id DEMO_BLUE_01 \
-  --environment-note "DEMO_ONLY no blue target, simple fixed background, empty scene then non-blue hand and white carrier, laser OFF" \
+  --environment-note "DEMO_ONLY no blue target, matte white fixed background, empty scene then non-blue hand and white carrier, laser OFF" \
   --frame-count 600
 ```
 
@@ -106,7 +107,7 @@ PYTHONPATH=ai ./.venv/bin/python ai/collect_v06_session.py \
   --camera-motion fixed \
   --motion-speed-bin medium \
   --profile-id DEMO_BLUE_01 \
-  --environment-note "DEMO_ONLY independent validation, matte single blue marker, reinstalled simple fixed background, fixed light, laser OFF" \
+  --environment-note "DEMO_ONLY independent validation, matte single blue marker, reinstalled matte white fixed background, fixed even light, laser OFF" \
   --frame-count 1200 \
   --guide-balanced-cells \
   --guide-cell-goal 12 \
@@ -124,7 +125,7 @@ PYTHONPATH=ai ./.venv/bin/python ai/collect_v06_session.py \
   --camera-motion fixed \
   --motion-speed-bin medium \
   --profile-id DEMO_BLUE_01 \
-  --environment-note "DEMO_ONLY independent no-target validation, fixed simple background, non-blue hand and white carrier, laser OFF" \
+  --environment-note "DEMO_ONLY independent no-target validation, matte white fixed background, non-blue hand and white carrier, laser OFF" \
   --frame-count 600
 ```
 

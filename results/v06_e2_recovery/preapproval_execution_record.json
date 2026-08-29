@@ -1,0 +1,45 @@
+{
+  "experiment_id": "E4_E2_RADIUS1_X1_FP32",
+  "candidate_count_authorized": 1,
+  "candidate_count_started": 1,
+  "authorization": {
+    "source": "user_direct_instruction_in_current_session",
+    "authorized_at_local": "2026-08-29T23:09:36+09:00",
+    "scope": "Diagnose E2/E3 and train exactly one recovery candidate"
+  },
+  "single_change": {
+    "name": "color_mask_dilation_radius_px",
+    "e2_value": 4,
+    "candidate_value": 1
+  },
+  "split_preservation": {
+    "min_active_pixels": 0,
+    "reason": "Keep all 4021 frozen target samples after radius-1 masking; do not post-hoc drop 1 train and 2 validation zero-event samples"
+  },
+  "frozen_inputs": {
+    "dataset_manifest_sha256": "519f254ad1117b845ecce62accabc0f2d05897f9cceac45ef6fcef4c45f2b895",
+    "frozen_split_sha256": "85881a95914736f777c6f0f892d9749fcf7fb0c29422b2d87e7139e23c4b2bec",
+    "model_v03_init_sha256": "7592abb6ee06a3b41650e8013aefc4f4dcfbb556d1fc3cc66e7e185ab627ff53",
+    "e2_reference_checkpoint_sha256": "849667c5928c1c40a6e1859fc3b4309e7c46b883ffc648ae1f8b60189ab041f2",
+    "train_py_sha256": "280e7675cdbea4ec04a817ae9e64b35e77297602edd4d80c747b0dc3e70adfe4",
+    "dataset_py_sha256": "b1e2b50866bf398ed14934d390a9ce6243fbbadb28dc82a1664bf812ede36afc",
+    "radius1_config_sha256": "f6533bc7a8fe97e915ddd8dab7ff397086501a248eb142728c708ab222e47036",
+    "training_command_sha256": "e344b9e5bb5cf8a4f103ff18b48dbfd23f19dbb97e42eaf541635ef2a675c951"
+  },
+  "preflight": {
+    "generated_session_count": 5,
+    "generated_sample_count": 5219,
+    "target_sample_count": 4021,
+    "no_target_sample_count": 1198,
+    "external_test_used": false,
+    "v06_pipeline_self_test": "PASS",
+    "python_compile": "PASS",
+    "empty_target_preservation_test": "PASS: default 1126+2 errors; explicit allow-empty 1128+0 errors",
+    "pre_epoch_launch_checks": [
+      "First launch stopped before epoch 1 because the original sample validator rejected 3 empty target tensors; no checkpoint/history created.",
+      "Second launch passed sample validation and stopped before epoch 1 because the quality filter required minimum_active_pixels >= 1; no checkpoint/history created."
+    ]
+  },
+  "training_started": true,
+  "training_started_at_local": "2026-08-29T23:16:14+09:00"
+}

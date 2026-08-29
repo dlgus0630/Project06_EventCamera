@@ -138,6 +138,15 @@ def main() -> None:
         choices=("target_only", "target_plus_motion_negative"),
         default=None,
     )
+    parser.add_argument(
+        "--allow-empty-event-tensor",
+        action="store_true",
+        help=(
+            "Event가 0인 Target Sample을 오류로 보지 않는다. Color Mask 반경을 줄이면 "
+            "Event가 사라지는 Sample이 생기는데, 이를 버리면 동결 Split이 바뀌므로 "
+            "분모에 그대로 남기기 위한 명시적 허용이다."
+        ),
+    )
     parser.add_argument("--output", type=Path,
                         default=Path("results/model_v04_int8_accuracy.json"))
     args = parser.parse_args()
@@ -155,7 +164,10 @@ def main() -> None:
     for directory in dict.fromkeys(
         [args.dataset_dir, *args.additional_dataset_dir]
     ):
-        _, samples, directory_errors, _ = inspect_dataset_directory(directory)
+        _, samples, directory_errors, _ = inspect_dataset_directory(
+            directory,
+            allow_empty_event_tensor=args.allow_empty_event_tensor,
+        )
         valid_samples.extend(samples)
         errors.extend(directory_errors)
     if errors:

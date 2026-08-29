@@ -1,0 +1,71 @@
+{
+  "selection_mode": "v06_pareto",
+  "weighted_sum_used": false,
+  "final_selection_pending_int8_validation": true,
+  "candidate_count": 3,
+  "candidates": [
+    {
+      "rank": 1,
+      "epoch": 175,
+      "checkpoint": "results/v06_same_day/e2_mask_x1_pareto/pareto_01_epoch_0175.pt",
+      "validation_metrics": {
+        "loss": 2.5259894878103615,
+        "cell_accuracy": 0.8953900709219859,
+        "positive_cell_accuracy": 0.8953900709219859,
+        "target_x_mae_px": 0.20567375886524822,
+        "target_y_mae_px": 0.6524822695035462,
+        "target_mean_mae_px": 0.42907801418439717,
+        "positive_max_score_mean": 12.037937360452421,
+        "negative_max_score_mean": 0.0,
+        "score_margin": 12.037937360452421,
+        "score_auc": 1.0,
+        "true_positive_rate_at_zero": 1.0,
+        "false_positive_rate_at_zero": 0.0,
+        "positive_sample_count": 1128,
+        "negative_sample_count": 599
+      }
+    },
+    {
+      "rank": 2,
+      "epoch": 188,
+      "checkpoint": "results/v06_same_day/e2_mask_x1_pareto/pareto_02_epoch_0188.pt",
+      "validation_metrics": {
+        "loss": 2.5081710297038393,
+        "cell_accuracy": 0.8918439716312057,
+        "positive_cell_accuracy": 0.8918439716312057,
+        "target_x_mae_px": 0.24113475177304963,
+        "target_y_mae_px": 0.6453900709219859,
+        "target_mean_mae_px": 0.44326241134751776,
+        "positive_max_score_mean": 12.012393569269925,
+        "negative_max_score_mean": 0.0,
+        "score_margin": 12.012393569269925,
+        "score_auc": 1.0,
+        "true_positive_rate_at_zero": 1.0,
+        "false_positive_rate_at_zero": 0.0,
+        "positive_sample_count": 1128,
+        "negative_sample_count": 599
+      }
+    },
+    {
+      "rank": 3,
+      "epoch": 183,
+      "checkpoint": "results/v06_same_day/e2_mask_x1_pareto/pareto_03_epoch_0183.pt",
+      "validation_metrics": {
+        "loss": 2.4902273072765686,
+        "cell_accuracy": 0.8891843971631206,
+        "positive_cell_accuracy": 0.8891843971631206,
+        "target_x_mae_px": 0.2624113475177305,
+        "target_y_mae_px": 0.6453900709219859,
+        "target_mean_mae_px": 0.45390070921985815,
+        "positive_max_score_mean": 12.3335049541284,
+        "negative_max_score_mean": 0.0,
+        "score_margin": 12.3335049541284,
+        "score_auc": 1.0,
+        "true_positive_rate_at_zero": 1.0,
+        "false_positive_rate_at_zero": 0.0,
+        "positive_sample_count": 1128,
+        "negative_sample_count": 599
+      }
+    }
+  ]
+}

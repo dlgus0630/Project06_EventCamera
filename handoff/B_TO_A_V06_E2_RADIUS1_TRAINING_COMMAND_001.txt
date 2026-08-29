@@ -1,0 +1,24 @@
+PYTHONPATH=ai ./.venv/bin/python ai/train.py \
+  --dataset-dir ai/v06_masked_radius1_private/demo_blue_01_target_train_004 \
+  --additional-dataset-dir ai/v06_masked_radius1_private/demo_blue_01_target_train_supp_002 \
+  --additional-dataset-dir ai/v06_masked_radius1_private/demo_blue_01_target_validation_002 \
+  --no-target-dir ai/v06_masked_radius1_private/demo_blue_01_notarget_train_004 \
+  --additional-no-target-dir ai/v06_masked_radius1_private/demo_blue_01_notarget_validation_006 \
+  --init-checkpoint weights/tiny_cnn_fp32_model_v03.pt \
+  --loss hybrid --localization-weight 8 --score-weight 1 \
+  --positive-margin 1 --negative-margin 0.5 \
+  --distance-aware-neighbor-weight 0 \
+  --selection-mode v06_pareto --selection-auc-weight 0 \
+  --learning-rate 0.0002 --epochs 200 --patience 200 --seed 42 \
+  --split-strategy session --samples-per-cell 0 \
+  --min-active-pixels 0 --max-active-pixels 8192 \
+  --min-target-positive-pixels 0 --min-target-event-pixels 0 \
+  --min-target-event-ratio 0 --min-train-target-event-ratio 0 \
+  --no-require-target-positive-argmax --argmax-diagnostic-only \
+  --balance-train-classes --no-evaluate-test --no-freeze-backbone \
+  --augment-train-d4 \
+  --output-model results/v06_e2_recovery/e4_e2_radius1_x1_checkpoint.pt \
+  --pareto-output-dir results/v06_e2_recovery/e4_e2_radius1_x1_pareto \
+  --split-manifest results/v06_e2_recovery/e4_e2_radius1_x1_split.json \
+  --history-output results/v06_e2_recovery/e4_e2_radius1_x1_history.json \
+  --report-output results/v06_e2_recovery/e4_e2_radius1_x1_report.md

@@ -1,0 +1,64 @@
+{
+  "scope": "v06_raw_color_validation_only",
+  "frame_count": 1800,
+  "external_test_used": false,
+  "threshold_tuned_on_test": false,
+  "fixed_color_gate_candidate": {
+    "hue_low": 88,
+    "hue_high": 118,
+    "saturation_minimum": 120,
+    "value_minimum": 100,
+    "minimum_area": 250.0,
+    "maximum_area": 12000.0,
+    "morphology_kernel_size": 3,
+    "morphology_open_iterations": 1,
+    "morphology_close_iterations": 1
+  },
+  "confusion_matrix": {
+    "target_present": {
+      "present": 1195,
+      "absent": 5
+    },
+    "target_absent": {
+      "present": 0,
+      "absent": 600
+    }
+  },
+  "overall": {
+    "tp": 1195,
+    "fn": 5,
+    "fp": 0,
+    "tn": 600,
+    "tpr_recall": 0.9958333333333333,
+    "fpr": 0.0,
+    "precision": 1.0
+  },
+  "by_camera_motion": {
+    "fixed": {
+      "tp": 1195,
+      "fn": 5,
+      "fp": 0,
+      "tn": 600,
+      "tpr_recall": 0.9958333333333333,
+      "fpr": 0.0,
+      "precision": 1.0
+    },
+    "moving": {
+      "tp": 0,
+      "fn": 0,
+      "fp": 0,
+      "tn": 0,
+      "tpr_recall": 0.0,
+      "fpr": 0.0,
+      "precision": 0.0
+    }
+  },
+  "false_negative_frames": [
+    "/home/dlgus0630/workspace/AI/Project06_EventCamera/ai/v06_raw_private/demo_blue_01_target_validation_002/frames/frame_000467.png",
+    "/home/dlgus0630/workspace/AI/Project06_EventCamera/ai/v06_raw_private/demo_blue_01_target_validation_002/frames/frame_000468.png",
+    "/home/dlgus0630/workspace/AI/Project06_EventCamera/ai/v06_raw_private/demo_blue_01_target_validation_002/frames/frame_000469.png",
+    "/home/dlgus0630/workspace/AI/Project06_EventCamera/ai/v06_raw_private/demo_blue_01_target_validation_002/frames/frame_000470.png",
+    "/home/dlgus0630/workspace/AI/Project06_EventCamera/ai/v06_raw_private/demo_blue_01_target_validation_002/frames/frame_000471.png"
+  ],
+  "false_positive_frames": []
+}

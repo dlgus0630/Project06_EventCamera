@@ -44,10 +44,14 @@ from verify_v04_relaxed_d1 import verify_dataset
 
 
 EXPERIMENTS = ("strict_baseline", "relaxed_d1")
+ARTIFACT_NAMES = {
+    "strict_baseline": "strict_baseline_bal",
+    "relaxed_d1": "relaxed_d1_bal300",
+}
 RESULT_DIRECTORY = ROOT / "results/v05_relaxed_d1_ablation"
 WEIGHT_DIRECTORY = ROOT / "weights/v05_relaxed_d1_ablation"
-DEFAULT_OUTPUT = RESULT_DIRECTORY / "validation_comparison.json"
-DEFAULT_REPORT = ROOT / "handoff/B_TO_A_V05_RELAXED_D1_RESULT_001.md"
+DEFAULT_OUTPUT = RESULT_DIRECTORY / "validation_int8_diagnostic_rebuild.json"
+DEFAULT_REPORT = RESULT_DIRECTORY / "validation_int8_diagnostic_rebuild.md"
 
 
 def load_all_samples():
@@ -303,19 +307,36 @@ Calibration은 두 실험 모두 같은 규칙인 `target_plus_motion_negative`�
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="V05 Validation-only ablation 비교")
+    parser = argparse.ArgumentParser(
+        description="V05 종료 후 별도 INT8 진단 재구성(공식 V05 판정에는 미사용)"
+    )
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument("--report", type=Path, default=DEFAULT_REPORT)
+    parser.add_argument(
+        "--include-int8-diagnostic",
+        action="store_true",
+        help=(
+            "FP32에서 중단한 공식 V05 결과와 분리해 사후 INT8 진단을 실행한다. "
+            "외부 Test는 여전히 사용하지 않는다."
+        ),
+    )
     args = parser.parse_args()
     verify_external_lock()
+    if not args.include_int8_diagnostic:
+        raise RuntimeError(
+            "공식 V05는 FP32 Gate 실패로 INT8를 실행하지 않았습니다. "
+            "사후 진단이 정말 필요할 때만 --include-int8-diagnostic을 지정하세요. "
+            "출력은 handoff 문서를 덮어쓰지 않습니다."
+        )
     verify_complete_dataset()
     relaxed_manifest = verify_dataset(require_complete=True)
     targets, no_targets = load_all_samples()
 
     records = []
     for experiment in EXPERIMENTS:
-        checkpoint_path = WEIGHT_DIRECTORY / f"{experiment}.pt"
-        split_path = RESULT_DIRECTORY / f"{experiment}_split.json"
+        artifact_name = ARTIFACT_NAMES[experiment]
+        checkpoint_path = WEIGHT_DIRECTORY / f"{artifact_name}.pt"
+        split_path = RESULT_DIRECTORY / f"{artifact_name}_split.json"
         if not checkpoint_path.is_file() or not split_path.is_file():
             raise FileNotFoundError(f"실험 산출물 누락: {experiment}")
         split = json.loads(split_path.read_text(encoding="utf-8"))
@@ -398,7 +419,8 @@ def main() -> None:
             "initial_checkpoint": "weights/v04_candidates/candidate_b.pt",
             "learning_rate": 0.00002,
             "localization_weight": 8.0,
-            "score_weight": 0.5,
+            "score_weight": 4.0,
+            "epochs": 300,
             "d4_augmentation": True,
         },
         "dataset": {

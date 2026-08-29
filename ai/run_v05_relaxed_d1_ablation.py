@@ -23,11 +23,16 @@ from verify_v04_relaxed_d1 import verify_dataset
 
 RESULT_DIRECTORY = Path("results/v05_relaxed_d1_ablation")
 WEIGHT_DIRECTORY = Path("weights/v05_relaxed_d1_ablation")
+ARTIFACT_NAMES = {
+    "strict_baseline": "strict_baseline_bal",
+    "relaxed_d1": "relaxed_d1_bal300",
+}
 
 
 def command_for(experiment: str) -> list[str]:
-    if experiment not in {"strict_baseline", "relaxed_d1"}:
+    if experiment not in ARTIFACT_NAMES:
         raise ValueError(f"알 수 없는 실험: {experiment}")
+    artifact_name = ARTIFACT_NAMES[experiment]
     command = [
         sys.executable,
         "ai/train.py",
@@ -46,7 +51,7 @@ def command_for(experiment: str) -> list[str]:
         "--localization-weight",
         "8",
         "--score-weight",
-        "0.5",
+        "4",
         "--positive-margin",
         "1",
         "--negative-margin",
@@ -56,9 +61,9 @@ def command_for(experiment: str) -> list[str]:
         "--learning-rate",
         "0.00002",
         "--epochs",
-        "200",
+        "300",
         "--patience",
-        "50",
+        "300",
         "--seed",
         "42",
         "--split-strategy",
@@ -80,13 +85,13 @@ def command_for(experiment: str) -> list[str]:
         "--no-freeze-backbone",
         "--augment-train-d4",
         "--output-model",
-        str(WEIGHT_DIRECTORY / f"{experiment}.pt"),
+        str(WEIGHT_DIRECTORY / f"{artifact_name}.pt"),
         "--split-manifest",
-        str(RESULT_DIRECTORY / f"{experiment}_split.json"),
+        str(RESULT_DIRECTORY / f"{artifact_name}_split.json"),
         "--history-output",
-        str(RESULT_DIRECTORY / f"{experiment}_history.json"),
+        str(RESULT_DIRECTORY / f"{artifact_name}_history.json"),
         "--report-output",
-        str(RESULT_DIRECTORY / f"{experiment}_report.md"),
+        str(RESULT_DIRECTORY / f"{artifact_name}_report.md"),
     ]
     if experiment == "strict_baseline":
         command.extend(
@@ -135,7 +140,7 @@ def main() -> None:
         command = command_for(experiment)
         print(
             f"[{experiment}] seed=42 / init=candidate_b / lr=2e-5 / "
-            "loc=8 / score=0.5 / D4=True / Test=NOT_EVALUATED"
+            "loc=8 / score=4 / epochs=300 / D4=True / Test=NOT_EVALUATED"
         )
         if args.dry_run:
             print(" ".join(command))

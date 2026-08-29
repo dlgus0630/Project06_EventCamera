@@ -193,6 +193,10 @@ def main() -> None:
     parser.add_argument("--metrics-output", type=Path, required=True)
     parser.add_argument("--per-frame-output", type=Path, required=True)
     parser.add_argument("--histogram-output", type=Path, required=True)
+    parser.add_argument("--experiment-id", default="E2_MASK_X1_FP32")
+    parser.add_argument("--model-candidate", default="model_v04_demo_masked_x1")
+    parser.add_argument("--input-preprocess", default="color_masked_event_v01")
+    parser.add_argument("--deployment", default="PS-managed INPUT_SRC=0 demo only")
     args = parser.parse_args()
 
     candidate_split = read_json(args.split)
@@ -251,11 +255,11 @@ def main() -> None:
         "color_gate_fpr_lte_0_01": color_fpr <= 0.01,
     }
     metrics: dict[str, Any] = {
-        "experiment_id": "E2_MASK_X1_FP32",
+        "experiment_id": args.experiment_id,
         "profile_id": "DEMO_BLUE_01",
-        "model_candidate": "model_v04_demo_masked_x1",
-        "input_preprocess": "color_masked_event_v01",
-        "deployment": "PS-managed INPUT_SRC=0 demo only",
+        "model_candidate": args.model_candidate,
+        "input_preprocess": args.input_preprocess,
+        "deployment": args.deployment,
         "dataset_manifest_sha256": sha256_file(args.dataset_manifest),
         "split_sha256": sha256_file(args.frozen_split),
         "e2_split_sha256": sha256_file(args.split),
@@ -293,7 +297,7 @@ def main() -> None:
     }
 
     histogram = {
-        "experiment_id": "E2_MASK_X1_FP32",
+        "experiment_id": args.experiment_id,
         "validation_sample_count": val_total,
         "d_cell_histogram": {
             str(key): value

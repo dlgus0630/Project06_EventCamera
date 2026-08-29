@@ -1,0 +1,17 @@
+{
+  "experiment_id": "E4_E2_RADIUS1_X1_FP32",
+  "validation_sample_count": 1128,
+  "d_cell_histogram": {
+    "0": 1045,
+    "1": 81,
+    "7": 2
+  },
+  "pixel_error_histogram": {
+    "0": 1045,
+    "8": 81,
+    "56": 2
+  },
+  "median_px": 0.0,
+  "p95_px": 8.0,
+  "external_test_used": false
+}

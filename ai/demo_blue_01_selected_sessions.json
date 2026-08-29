@@ -1,0 +1,16 @@
+{
+  "selection_id": "demo_blue_01_selected_sessions_001",
+  "profile_id": "DEMO_BLUE_01",
+  "scope": "DEMO_ONLY",
+  "external_test_used": false,
+  "train": [
+    "demo_blue_01_target_train_004",
+    "demo_blue_01_target_train_supp_002",
+    "demo_blue_01_notarget_train_004"
+  ],
+  "validation": [
+    "demo_blue_01_target_validation_002",
+    "demo_blue_01_notarget_validation_006"
+  ],
+  "test": []
+}

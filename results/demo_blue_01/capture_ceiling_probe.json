@@ -1,0 +1,106 @@
+{
+  "scope": "diagnostic_only_not_a_candidate",
+  "external_test_used": false,
+  "validation_session_used": false,
+  "note": "Train Session 2개 교차만 사용. Validation/Test 미접근.",
+  "clean_definition": "positive_argmax_distance <= 1",
+  "epochs": 200,
+  "results": [
+    {
+      "arm": "004/all",
+      "train_sample_count": 1739,
+      "final": {
+        "holdout_all": 0.6741767764298093,
+        "holdout_clean": 0.6787878787878788
+      },
+      "max": {
+        "holdout_all": 0.6741767764298093,
+        "holdout_clean": 0.6787878787878788
+      },
+      "train_session": "demo_blue_01_target_train_004",
+      "holdout_session": "demo_blue_01_target_train_supp_002",
+      "holdout_all_count": 1154,
+      "holdout_clean_count": 990
+    },
+    {
+      "arm": "004/clean",
+      "train_sample_count": 987,
+      "final": {
+        "holdout_all": 0.6161178509532063,
+        "holdout_clean": 0.6252525252525253
+      },
+      "max": {
+        "holdout_all": 0.6161178509532063,
+        "holdout_clean": 0.6252525252525253
+      },
+      "train_session": "demo_blue_01_target_train_004",
+      "holdout_session": "demo_blue_01_target_train_supp_002",
+      "holdout_all_count": 1154,
+      "holdout_clean_count": 990
+    },
+    {
+      "arm": "004/matched",
+      "train_sample_count": 987,
+      "final": {
+        "holdout_all": 0.610051993067591,
+        "holdout_clean": 0.6090909090909091
+      },
+      "max": {
+        "holdout_all": 0.610051993067591,
+        "holdout_clean": 0.6101010101010101
+      },
+      "train_session": "demo_blue_01_target_train_004",
+      "holdout_session": "demo_blue_01_target_train_supp_002",
+      "holdout_all_count": 1154,
+      "holdout_clean_count": 990
+    },
+    {
+      "arm": "002/all",
+      "train_sample_count": 1154,
+      "final": {
+        "holdout_all": 0.4732604945370903,
+        "holdout_clean": 0.5714285714285714
+      },
+      "max": {
+        "holdout_all": 0.4732604945370903,
+        "holdout_clean": 0.5734549138804458
+      },
+      "train_session": "demo_blue_01_target_train_supp_002",
+      "holdout_session": "demo_blue_01_target_train_004",
+      "holdout_all_count": 1739,
+      "holdout_clean_count": 987
+    },
+    {
+      "arm": "002/clean",
+      "train_sample_count": 990,
+      "final": {
+        "holdout_all": 0.45313398504887864,
+        "holdout_clean": 0.574468085106383
+      },
+      "max": {
+        "holdout_all": 0.45313398504887864,
+        "holdout_clean": 0.5754812563323202
+      },
+      "train_session": "demo_blue_01_target_train_supp_002",
+      "holdout_session": "demo_blue_01_target_train_004",
+      "holdout_all_count": 1739,
+      "holdout_clean_count": 987
+    },
+    {
+      "arm": "002/matched",
+      "train_sample_count": 990,
+      "final": {
+        "holdout_all": 0.47211040828062106,
+        "holdout_clean": 0.5754812563323202
+      },
+      "max": {
+        "holdout_all": 0.47211040828062106,
+        "holdout_clean": 0.5754812563323202
+      },
+      "train_session": "demo_blue_01_target_train_supp_002",
+      "holdout_session": "demo_blue_01_target_train_004",
+      "holdout_all_count": 1739,
+      "holdout_clean_count": 987
+    }
+  ]
+}

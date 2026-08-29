@@ -42,7 +42,7 @@ PROJECT_ROOT = _AI_DIRECTORY.parent
 # 외부 Test 경로는 어떤 이유로도 열지 않는다 (v04_retrain_contract.EXTERNAL_SEQUENCE_DIRECTORY).
 FORBIDDEN_EXTERNAL_DIRECTORY = (PROJECT_ROOT / "ai/temporal_sequences_v03_private").resolve()
 
-CONFIG_ID = "color_masked_event_v01"
+DEFAULT_CONFIG_ID = "color_masked_event_v01"
 TENSOR_SHAPE = (64, 64, 2)
 MASK_SHAPE = (64, 64)
 TENSOR_KEY = "input_tensor"
@@ -133,8 +133,9 @@ def apply_mask(tensor_hwc: np.ndarray, mask: np.ndarray) -> np.ndarray:
 # ---------------------------------------------------------------------------
 def load_masked_config(path: Path) -> dict:
     payload = json.loads(Path(path).read_text(encoding="utf-8"))
-    if payload.get("config_id") != CONFIG_ID:
-        raise ValueError(f"config_id가 {CONFIG_ID}이 아닙니다: {payload.get('config_id')}")
+    config_id = payload.get("config_id")
+    if not isinstance(config_id, str) or not config_id.startswith("color_masked_event_v"):
+        raise ValueError(f"유효하지 않은 color mask config_id입니다: {config_id}")
     if not payload.get("frozen_before_any_result"):
         raise ValueError("확정되지 않은 Config입니다.")
     return payload
@@ -179,6 +180,7 @@ def process_session(
     raw_root: Path,
     output_root: Path,
     radius: int,
+    config_id: str = DEFAULT_CONFIG_ID,
 ) -> dict:
     dataset_session = assert_outside_external_test(dataset_root / session_id)
     raw_session = assert_outside_external_test(raw_root / session_id)
@@ -298,7 +300,7 @@ def process_session(
             )
         payload["masked_active_pixel_count"] = np.array(masked_active_pixel_count, dtype=np.int32)
         payload["mask_pixel_count"] = np.array(mask_pixel_count, dtype=np.int32)
-        payload["color_masked_config_id"] = np.array(CONFIG_ID)
+        payload["color_masked_config_id"] = np.array(config_id)
 
         destination = output_session / sample_path.name
         temporary = destination.with_name(f".{destination.name}.tmp")
@@ -374,6 +376,7 @@ def main() -> int:
     arguments = parser.parse_args()
 
     config = load_masked_config(arguments.config)
+    config_id = str(config["config_id"])
     radius = int(config["mask_pipeline"]["dilation_radius_px"])
 
     dataset_root = assert_outside_external_test(arguments.dataset_root)
@@ -392,6 +395,7 @@ def main() -> int:
                 raw_root=raw_root,
                 output_root=output_root,
                 radius=radius,
+                config_id=config_id,
             )
         )
 
@@ -400,7 +404,7 @@ def main() -> int:
     total_empty_tensors = sum(item["empty_masked_tensor_sample_count"] for item in session_reports)
 
     report = {
-        "config_id": CONFIG_ID,
+        "config_id": config_id,
         "document_reference": config.get("document_reference"),
         "dilation_radius_px": radius,
         "dataset_root": str(dataset_root.relative_to(PROJECT_ROOT)),
