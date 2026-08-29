@@ -1,0 +1,15 @@
+{
+  "experiment_id": "E3_BOUNDARY_X1_FP32",
+  "validation_sample_count": 1128,
+  "d_cell_histogram": {
+    "0": 875,
+    "1": 253
+  },
+  "pixel_error_histogram": {
+    "0": 875,
+    "8": 253
+  },
+  "median_px": 0.0,
+  "p95_px": 8.0,
+  "external_test_used": false
+}

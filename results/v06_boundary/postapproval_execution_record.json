@@ -1,0 +1,65 @@
+{
+  "experiment_id": "E3_BOUNDARY_X1_FP32",
+  "status": "COMPLETED_FAIL_BOUNDARY_X1",
+  "approval": {
+    "document_path": "handoff/A_TO_B_V06_BOUNDARY_TRAINING_APPROVAL_001.md",
+    "sha256": "5f32025c7e22ffcf2144aa2c707992612e57526ea9d390bc139fdda8d6d1a179",
+    "decision": "APPROVED WITH FIXED CONDITIONS",
+    "approval_base_commit": "eefda0774d99d3d948557aaeb10a6525598c61c0",
+    "approved_to_train": true
+  },
+  "execution": {
+    "repository_head_before_execution": "eefda0774d99d3d948557aaeb10a6525598c61c0",
+    "precheck_started_at_kst": "2026-08-29T22:04:06+09:00",
+    "precheck_completed_at_kst": "2026-08-29T22:04:39+09:00",
+    "training_started_at_kst": "2026-08-29T22:05:06+09:00",
+    "training_completed_at_kst": "2026-08-29T22:14:28+09:00",
+    "candidate_count": 1,
+    "candidate_index": 1,
+    "external_test_540_access_count": 0,
+    "training_command_exit_code": 0
+  },
+  "frozen_sha256": {
+    "dataset_manifest": "519f254ad1117b845ecce62accabc0f2d05897f9cceac45ef6fcef4c45f2b895",
+    "frozen_split": "85881a95914736f777c6f0f892d9749fcf7fb0c29422b2d87e7139e23c4b2bec",
+    "color_mask_config": "379a19068efc7e70db3d6f781006a7c526cda94af55e74b9188b5ffa510c51eb",
+    "model_v03_init_checkpoint": "7592abb6ee06a3b41650e8013aefc4f4dcfbb556d1fc3cc66e7e185ab627ff53",
+    "train_py": "37df9d59c67f4a65b58e61d0b7ced776902075bf276d86e5f9e795200c457ba7",
+    "e2_reference_checkpoint": "849667c5928c1c40a6e1859fc3b4309e7c46b883ffc648ae1f8b60189ab041f2",
+    "execution_command": "b2f05e4df898e73e561c274557f3c1b5299a4693d1f1bf396547f0aa6d838e06"
+  },
+  "precheck": {
+    "approval_document_present": true,
+    "approval_sha_recorded": true,
+    "request_package_sha_all_match": true,
+    "all_frozen_sha_match": true,
+    "external_test_path_opened": false,
+    "previous_e3_checkpoint_present": false,
+    "pass": true
+  },
+  "authorized_training_change": {
+    "distance_aware_neighbor_weight_before": 0.0,
+    "distance_aware_neighbor_weight_e3": 0.25,
+    "other_training_behavior_changes": 0
+  },
+  "result": {
+    "best_epoch": 109,
+    "train_exact_cell_accuracy": 0.6602143104044245,
+    "validation_exact_correct_count": 875,
+    "validation_sample_count": 1128,
+    "validation_exact_cell_accuracy": 0.775709219858156,
+    "validation_median_px": 0.0,
+    "validation_p95_px": 8.0,
+    "validation_zero_sample_cell_count": 0,
+    "color_gate_tpr": 0.9958333333333333,
+    "color_gate_fpr": 0.0,
+    "fp32_gate_pass": false,
+    "failed_gate": "validation_exact_cell_accuracy_gte_0_90",
+    "final_decision": "FAIL-BOUNDARY-X1",
+    "int8_ptq_executed": false,
+    "qat_executed": false,
+    "int8_skip_reason": "FP32 Gate failed; approval section 5.1 prohibits INT8/PTQ/QAT.",
+    "additional_candidate_executed": false,
+    "external_test_540_access_count": 0
+  }
+}
