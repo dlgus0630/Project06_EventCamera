@@ -65,6 +65,34 @@ Train target+motion-negative Calibration 조합이었다.
 현재 정본은 계속 v03이며 자세한 수치와 다음 조치는
 `handoff/B_TO_A_V05_INTERIM_FAILURE_001.md`에 기록한다.
 
+## V06 A/C 보존형 재설계 상태
+
+V06은 색상이 없는 Event Tensor 하나에 파란 표적 존재 판정까지 맡기지 않는다.
+
+```text
+PS Color Presence Gate  -> 파란 Target Marker 존재 확인
+INT8 TinyCNN/NPU        -> color_present=1일 때 8x8 위치 추론
+Combined Reference      -> color_present && npu_score > normal_score_th
+```
+
+기존 A NPU RTL, C RTL, Register Map, `64x64x2` Tensor, 4-Layer/5,936 Weight,
+OIHW/Q24/Golden 형식은 바꾸지 않는다. V06 원본 보존 Train/Validation과 R0~R3를
+평가한 결과 Color Presence는 통과했지만 R1 RTL-INT8 위치 정확도 `63.61%`, p95
+`48 px`로 실패했다. fixed/slow-medium/simple 부분집합도 `60.93%`, p95 `48 px`라
+필수 1회 진단의 분기는 `NEED-STRUCTURE-CR`이다. 외부 Test 540개는 계속 잠겨 있다.
+
+- 재촬영 절차: `ai/V06_REDESIGN_RUNBOOK.md`
+- 원본 보존 수집: `ai/collect_v06_session.py`
+- Offline Builder: `ai/build_v06_dataset.py`
+- 공통 Color Gate: `ai/color_presence_gate.py`
+- Color Validation: `ai/eval_v06_color_gate.py`
+- R0/R1/R2/R3 실행: `ai/run_v06_candidates.py`
+- QAT Calibration 비교: `ai/prepare_v06_qat_scales.py`
+- FP32/RTL-INT8 Combined Validation: `ai/eval_v06_combined.py`
+- 1회 위치 진단: `ai/diagnose_v06_localization.py`
+- 위치 진단 회신: `handoff/B_TO_A_V06_LOCALIZATION_DIAGNOSTIC_001.md`
+- 별도 시연 촬영: `ai/DEMO_BLUE_01_CAPTURE_GUIDE.md` (`DEMO_ONLY`)
+
 ## 저장소 구성
 
 ```text
@@ -96,6 +124,7 @@ python -m pip install -r requirements.txt
 ```bash
 PYTHONPATH=ai ./.venv/bin/python ai/train.py --mode self-test
 PYTHONPATH=ai ./.venv/bin/python ai/test_v04_retrain_pipeline.py
+PYTHONPATH=ai ./.venv/bin/python ai/test_v06_pipeline.py
 PYTHONPATH=ai ./.venv/bin/python ai/verify_v04_dataset.py --mode preflight
 ```
 
@@ -110,6 +139,6 @@ bit-exact로 검증합니다.
 손·배경 움직임과 파란 표적을 안정적으로 분리하지 못합니다. Held-out Validation의
 무표적 판별 AUC는 0.2972이며, 자세한 조건은 `handoff/B_MODEL_HANDOFF.md`를 참조합니다.
 model_v04 후보는 새 Hard Negative 학습으로 연속 Validation TPR을 95% 이상으로
-올렸지만 FPR과 위치 일반화 기준을 충족하지 못했다. 동일 strict 품질 Gate가 빠른
-움직임에서 이벤트 최대 Cell과 현재 마커 Cell이 다른 Frame을 제외하므로, 다음 학습에는
-해당 Training-only Frame을 사용할 수 있는지 A의 Dataset Gate 승인이 필요하다.
+올렸지만 FPR과 위치 일반화 기준을 충족하지 못했다. V06은 exact Argmax를 저장 Gate에서
+제거하고 진단 d 분포로만 남기며, 원본 Color Presence와 Event 위치 추론을 분리한다.
+현재는 대표 원본 Session이 없으므로 성능 PASS를 주장하지 않는다.

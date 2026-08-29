@@ -1,0 +1,96 @@
+{
+  "base_spec_version": "common_v1.5",
+  "freeze_documents": [
+    "D3_FREEZE_APPROVAL_A_TO_B_001.md",
+    "D3_FREEZE_REQUEST_A_001.md",
+    "B_TO_A_DELIVERY_SPEC.md"
+  ],
+  "model_version": "model_v04",
+  "weight_version": "weight_v04",
+  "golden_version": "golden_v04",
+  "test_vector_version": "testvec_v04",
+  "tensor_order": "CHW",
+  "rounding": "ties_away_from_zero",
+  "shift": 24,
+  "layers": {
+    "conv1": {
+      "cin": 2,
+      "cout": 8,
+      "k": 3,
+      "stride": 2,
+      "pad": 1,
+      "in_hw": 64,
+      "out_hw": 32,
+      "relu": true,
+      "input_scale": 0.007874015748031496,
+      "weight_scale": 0.006626457679928757,
+      "output_scale": 0.01774784335939903,
+      "multiplier": 49323,
+      "shift": 24,
+      "clamp": [
+        0,
+        127
+      ]
+    },
+    "conv2": {
+      "cin": 8,
+      "cout": 16,
+      "k": 3,
+      "stride": 2,
+      "pad": 1,
+      "in_hw": 32,
+      "out_hw": 16,
+      "relu": true,
+      "input_scale": 0.01774784335939903,
+      "weight_scale": 0.005236336096065251,
+      "output_scale": 0.013968700499046506,
+      "multiplier": 111619,
+      "shift": 24,
+      "clamp": [
+        0,
+        127
+      ]
+    },
+    "conv3": {
+      "cin": 16,
+      "cout": 32,
+      "k": 3,
+      "stride": 2,
+      "pad": 1,
+      "in_hw": 16,
+      "out_hw": 8,
+      "relu": true,
+      "input_scale": 0.013968700499046506,
+      "weight_scale": 0.005513975470084843,
+      "output_scale": 0.025061149296798105,
+      "multiplier": 51563,
+      "shift": 24,
+      "clamp": [
+        0,
+        127
+      ]
+    },
+    "conv4": {
+      "cin": 32,
+      "cout": 1,
+      "k": 1,
+      "stride": 1,
+      "pad": 0,
+      "in_hw": 8,
+      "out_hw": 8,
+      "relu": false,
+      "input_scale": 0.025061149296798105,
+      "weight_scale": 0.0054978897252420745,
+      "output_scale": 0.13088034081646777,
+      "multiplier": 17662,
+      "shift": 24,
+      "clamp": [
+        -128,
+        127
+      ]
+    }
+  },
+  "v06_calibration_mode": "target_only",
+  "calibration_sample_count": 1609,
+  "external_test_used": false
+}

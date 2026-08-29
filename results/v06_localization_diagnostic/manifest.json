@@ -1,0 +1,531 @@
+{
+  "document_reference": "A_TO_B_V06_LOCALIZATION_DIAGNOSTIC_001",
+  "scope": "one-shot required diagnostic; selected Train/Validation only",
+  "created_local_date": "2026-08-29",
+  "git_head_before_commit": "f7790439f20d630a9c9adba3a9fdf461090023bf",
+  "git_dirty_before_commit": true,
+  "git_dirty_paths_before_commit": [
+    "M  .gitignore",
+    "M  README.md",
+    "A  ai/DEMO_BLUE_01_CAPTURE_GUIDE.md",
+    "A  ai/V06_REDESIGN_RUNBOOK.md",
+    "A  ai/build_v06_dataset.py",
+    "A  ai/collect_v06_session.py",
+    "A  ai/color_presence_gate.py",
+    " M ai/compare_v05_relaxed_d1_ablation.py",
+    "M  ai/dataset.py",
+    "AM ai/diagnose_v06_localization.py",
+    "A  ai/eval_v06_color_gate.py",
+    "A  ai/eval_v06_combined.py",
+    "A  ai/eval_v06_strict_regression.py",
+    "A  ai/prepare_v06_qat_scales.py",
+    " M ai/run_v05_relaxed_d1_ablation.py",
+    "A  ai/run_v06_candidates.py",
+    "A  ai/test_v06_pipeline.py",
+    "M  ai/train.py",
+    "A  ai/v06_selected_sessions.json",
+    " M handoff/B_TO_A_V05_RELAXED_D1_COVER_001.md",
+    " M handoff/B_TO_A_V05_RELAXED_D1_RESULT_001.md",
+    "A  handoff/B_TO_A_V06_LOCALIZATION_DIAGNOSTIC_001.md",
+    "A  handoff/B_TO_A_V06_REDESIGN_CHECKPOINT_001.md",
+    "A  results/v06_candidates/dataset_inventory.json",
+    "A  results/v06_candidates/qat_scale_comparison.json",
+    "A  results/v06_candidates/qat_scales_target_only.json",
+    "A  results/v06_candidates/qat_scales_target_plus_motion_negative.json",
+    "A  results/v06_candidates/r0_random_exact_combined_floor.json",
+    "A  results/v06_candidates/r0_random_exact_history.json",
+    "A  results/v06_candidates/r0_random_exact_report.md",
+    "A  results/v06_candidates/r0_random_exact_split.json",
+    "A  results/v06_candidates/r0_random_exact_strict_regression.json",
+    "A  results/v06_candidates/r1_v03_exact_combined_floor.json",
+    "A  results/v06_candidates/r1_v03_exact_history.json",
+    "A  results/v06_candidates/r1_v03_exact_report.md",
+    "A  results/v06_candidates/r1_v03_exact_split.json",
+    "A  results/v06_candidates/r1_v03_exact_strict_regression.json",
+    "A  results/v06_candidates/r2_random_soft_qat_combined_floor.json",
+    "A  results/v06_candidates/r2_random_soft_qat_history.json",
+    "A  results/v06_candidates/r2_random_soft_qat_report.md",
+    "A  results/v06_candidates/r2_random_soft_qat_split.json",
+    "A  results/v06_candidates/r2_random_soft_qat_strict_regression.json",
+    "A  results/v06_candidates/r3_r1_exact_qat_combined_floor.json",
+    "A  results/v06_candidates/r3_r1_exact_qat_history.json",
+    "A  results/v06_candidates/r3_r1_exact_qat_report.md",
+    "A  results/v06_candidates/r3_r1_exact_qat_split.json",
+    "A  results/v06_candidates/r3_r1_exact_qat_strict_regression.json",
+    "A  results/v06_color_gate_validation.json",
+    "A  results/v06_localization_diagnostic/color_false_frames/index.json",
+    "A  results/v06_localization_diagnostic/color_false_frames/v06_nt_n3_val_frame_000279.png",
+    "A  results/v06_localization_diagnostic/color_false_frames/v06_nt_n3_val_frame_000284.png",
+    "A  results/v06_localization_diagnostic/dataset_inventory.json",
+    "A  results/v06_localization_diagnostic/decision.json",
+    "A  results/v06_localization_diagnostic/error_histogram.json",
+    "A  results/v06_localization_diagnostic/failure_montage/failure_001_v06_tp_t2_val_frame_000182.png",
+    "A  results/v06_localization_diagnostic/failure_montage/failure_002_v06_tp_t4_val_frame_000007.png",
+    "A  results/v06_localization_diagnostic/failure_montage/failure_003_v06_tp_t4_val_frame_000169.png",
+    "A  results/v06_localization_diagnostic/failure_montage/failure_004_v06_tp_t4_val_frame_000175.png",
+    "A  results/v06_localization_diagnostic/failure_montage/failure_005_v06_tp_t1_val_r04_frame_000174.png",
+    "A  results/v06_localization_diagnostic/failure_montage/failure_006_v06_tp_t1_val_r04_frame_000175.png",
+    "A  results/v06_localization_diagnostic/failure_montage/failure_007_v06_tp_t2_val_frame_000068.png",
+    "A  results/v06_localization_diagnostic/failure_montage/failure_008_v06_tp_t3_val_frame_000007.png",
+    "A  results/v06_localization_diagnostic/failure_montage/failure_009_v06_tp_t3_val_frame_000293.png",
+    "A  results/v06_localization_diagnostic/failure_montage/failure_010_v06_tp_t4_val_frame_000176.png",
+    "A  results/v06_localization_diagnostic/failure_montage/failure_011_v06_tp_t4_val_frame_000295.png",
+    "A  results/v06_localization_diagnostic/failure_montage/failure_012_v06_tp_t1_val_r04_frame_000182.png",
+    "A  results/v06_localization_diagnostic/failure_montage/failure_013_v06_tp_t1_val_r04_frame_000181.png",
+    "A  results/v06_localization_diagnostic/failure_montage/failure_014_v06_tp_t4_val_frame_000177.png",
+    "A  results/v06_localization_diagnostic/failure_montage/failure_015_v06_tp_t1_val_r04_frame_000170.png",
+    "A  results/v06_localization_diagnostic/failure_montage/failure_016_v06_tp_t2_val_frame_000180.png",
+    "A  results/v06_localization_diagnostic/failure_montage/failure_017_v06_tp_t2_val_frame_000201.png",
+    "A  results/v06_localization_diagnostic/failure_montage/failure_018_v06_tp_t4_val_frame_000162.png",
+    "A  results/v06_localization_diagnostic/failure_montage/failure_019_v06_tp_cell_supp_val_001_frame_000047.png",
+    "A  results/v06_localization_diagnostic/failure_montage/failure_020_v06_tp_cell_supp_val_001_frame_000064.png",
+    "A  results/v06_localization_diagnostic/failure_montage/failure_021_v06_tp_cell_supp_val_001_frame_000114.png",
+    "A  results/v06_localization_diagnostic/failure_montage/failure_022_v06_tp_cell_supp_val_001_frame_000116.png",
+    "A  results/v06_localization_diagnostic/failure_montage/failure_023_v06_tp_t2_val_frame_000176.png",
+    "A  results/v06_localization_diagnostic/failure_montage/failure_024_v06_tp_t2_val_frame_000260.png",
+    "A  results/v06_localization_diagnostic/failure_montage/failure_025_v06_tp_t3_val_frame_000009.png",
+    "A  results/v06_localization_diagnostic/failure_montage/failure_026_v06_tp_t3_val_frame_000296.png",
+    "A  results/v06_localization_diagnostic/failure_montage/failure_027_v06_tp_t4_val_frame_000288.png",
+    "A  results/v06_localization_diagnostic/failure_montage/failure_028_v06_tp_cell_supp_val_001_frame_000067.png",
+    "A  results/v06_localization_diagnostic/failure_montage/failure_029_v06_tp_cell_supp_val_001_frame_000072.png",
+    "A  results/v06_localization_diagnostic/failure_montage/failure_030_v06_tp_t3_val_frame_000006.png",
+    "A  results/v06_localization_diagnostic/failure_montage/failure_031_v06_tp_cell_supp_val_001_frame_000009.png",
+    "A  results/v06_localization_diagnostic/failure_montage/failure_032_v06_tp_cell_supp_val_001_frame_000053.png",
+    "A  results/v06_localization_diagnostic/failure_montage/failure_033_v06_tp_cell_supp_val_001_frame_000071.png",
+    "A  results/v06_localization_diagnostic/failure_montage/failure_034_v06_tp_t2_val_frame_000178.png",
+    "A  results/v06_localization_diagnostic/failure_montage/failure_035_v06_tp_t2_val_frame_000259.png",
+    "A  results/v06_localization_diagnostic/failure_montage/failure_036_v06_tp_t3_val_frame_000273.png",
+    "A  results/v06_localization_diagnostic/failure_montage/failure_037_v06_tp_t3_val_frame_000285.png",
+    "A  results/v06_localization_diagnostic/failure_montage/failure_038_v06_tp_t3_val_frame_000286.png",
+    "A  results/v06_localization_diagnostic/failure_montage/failure_039_v06_tp_cell_supp_val_001_frame_000011.png",
+    "A  results/v06_localization_diagnostic/failure_montage/failure_040_v06_tp_cell_supp_val_001_frame_000016.png",
+    "A  results/v06_localization_diagnostic/failure_montage/failure_041_v06_tp_cell_supp_val_001_frame_000122.png",
+    "A  results/v06_localization_diagnostic/failure_montage/failure_042_v06_tp_t1_val_r04_frame_000127.png",
+    "A  results/v06_localization_diagnostic/failure_montage/failure_043_v06_tp_t2_val_frame_000196.png",
+    "A  results/v06_localization_diagnostic/failure_montage/failure_044_v06_tp_t3_val_frame_000274.png",
+    "A  results/v06_localization_diagnostic/failure_montage/failure_045_v06_tp_cell_supp_val_001_frame_000128.png",
+    "A  results/v06_localization_diagnostic/failure_montage/failure_046_v06_tp_t2_val_frame_000056.png",
+    "A  results/v06_localization_diagnostic/failure_montage/failure_047_v06_tp_t2_val_frame_000258.png",
+    "A  results/v06_localization_diagnostic/failure_montage/failure_048_v06_tp_t3_val_frame_000284.png",
+    "A  results/v06_localization_diagnostic/failure_montage/failure_049_v06_tp_cell_supp_val_001_frame_000008.png",
+    "A  results/v06_localization_diagnostic/failure_montage/failure_050_v06_tp_cell_supp_val_001_frame_000049.png",
+    "A  results/v06_localization_diagnostic/failure_montage/failure_051_v06_tp_cell_supp_val_001_frame_000069.png",
+    "A  results/v06_localization_diagnostic/failure_montage/failure_052_v06_tp_cell_supp_val_001_frame_000117.png",
+    "A  results/v06_localization_diagnostic/failure_montage/failure_053_v06_tp_cell_supp_val_001_frame_000133.png",
+    "A  results/v06_localization_diagnostic/failure_montage/failure_054_v06_tp_t4_val_frame_000008.png",
+    "A  results/v06_localization_diagnostic/failure_montage/failure_055_v06_tp_cell_supp_val_001_frame_000052.png",
+    "A  results/v06_localization_diagnostic/failure_montage/failure_056_v06_tp_cell_supp_val_001_frame_000065.png",
+    "A  results/v06_localization_diagnostic/failure_montage/failure_057_v06_tp_cell_supp_val_001_frame_000113.png",
+    "A  results/v06_localization_diagnostic/failure_montage/failure_058_v06_tp_cell_supp_val_001_frame_000130.png",
+    "A  results/v06_localization_diagnostic/failure_montage/failure_059_v06_tp_t2_val_frame_000250.png",
+    "A  results/v06_localization_diagnostic/failure_montage/failure_060_v06_tp_t1_val_r04_frame_000111.png",
+    "A  results/v06_localization_diagnostic/failure_montage/failure_061_v06_tp_t4_val_frame_000290.png",
+    "A  results/v06_localization_diagnostic/failure_montage/failure_062_v06_tp_cell_supp_val_001_frame_000012.png",
+    "A  results/v06_localization_diagnostic/failure_montage/failure_063_v06_tp_cell_supp_val_001_frame_000126.png",
+    "A  results/v06_localization_diagnostic/failure_montage/failure_064_v06_tp_cell_supp_val_001_frame_000007.png",
+    "A  results/v06_localization_diagnostic/failure_montage/index.json",
+    "A  results/v06_localization_diagnostic/implementation_consistency.json",
+    "A  results/v06_localization_diagnostic/manifest.json",
+    "A  results/v06_localization_diagnostic/per_condition_metrics.json",
+    "AM results/v06_localization_diagnostic/per_frame_predictions.csv",
+    "A  results/v06_localization_diagnostic/previous_vs_current_label.json",
+    "A  results/v06_localization_diagnostic/rtl_fake_quant_scales_diagnostic.json",
+    "A  results/v06_localization_diagnostic/score_threshold_diagnostic.json",
+    "A  weights/v06_candidates/r0_random_exact.pt",
+    "A  weights/v06_candidates/r1_v03_exact.pt",
+    "A  weights/v06_candidates/r2_random_soft_qat.pt",
+    "A  weights/v06_candidates/r3_r1_exact_qat.pt"
+  ],
+  "execution_command": "PYTHONPATH=ai ./.venv/bin/python ai/diagnose_v06_localization.py",
+  "diagnostic_code": {
+    "path": "ai/diagnose_v06_localization.py",
+    "sha256": "95b1455e92db4f75513585b7cd374429cb51b86aca4b5920e2fb740e1e9c3426"
+  },
+  "source_instruction": {
+    "path": "/home/dlgus0630/Downloads/A_TO_B_V06_LOCALIZATION_DIAGNOSTIC_001.md",
+    "sha256": "6ec0cb380eaffc98798f15dd053fcf4f374073e53115fa42f0cae3810c19d122"
+  },
+  "python": "3.12.3 (main, Jun 19 2026, 12:46:00) [GCC 13.3.0]",
+  "platform": "Linux-7.0.0-30-generic-x86_64-with-glibc2.39",
+  "packages": {
+    "numpy": "2.5.2",
+    "opencv": "5.0.0",
+    "torch": "2.13.0+cpu"
+  },
+  "external_test_540_used_count": 0,
+  "selection": "ai/v06_selected_sessions.json",
+  "selection_sha256": "5fa054be155d94912f22ed74491412e77381f8cf9f999cd9b0a7f727dd6f64ea",
+  "split_manifest": "results/v06_candidates/r1_v03_exact_split.json",
+  "split_manifest_sha256": "2c442583a4d2775f441222ecccbfe8792f622ac71a66505a7137e2bf8e9bd925",
+  "dataset_manifest_aggregate_sha256": "ccd8f795ddf0ec448e288cd2d86c5ec18ce41cc8d992bfcc1c995a68139effb4",
+  "checkpoint": "weights/v06_candidates/r1_v03_exact.pt",
+  "checkpoint_sha256": "5ef4866b119474da4693da18a6a745a771a84ee706bf67563b470e2a6d63c598",
+  "r0_r3_checkpoint_sha256": {
+    "weights/v06_candidates/r0_random_exact.pt": "5d90bf5f8f105877b17bebfab08058b1c178075f3496e445effe5f090dff49a9",
+    "weights/v06_candidates/r1_v03_exact.pt": "5ef4866b119474da4693da18a6a745a771a84ee706bf67563b470e2a6d63c598",
+    "weights/v06_candidates/r2_random_soft_qat.pt": "f570fdfae9be727f52bc7213c3dfb941fb6dd6aa8dc1a52c3eef49b2dace65ec",
+    "weights/v06_candidates/r3_r1_exact_qat.pt": "f71227aaeee95a7e25baba684a2a406a8727544a6c415656cb7e06fdb481b572"
+  },
+  "r0_r3_split_sha256": {
+    "results/v06_candidates/r0_random_exact_split.json": "2c442583a4d2775f441222ecccbfe8792f622ac71a66505a7137e2bf8e9bd925",
+    "results/v06_candidates/r1_v03_exact_split.json": "2c442583a4d2775f441222ecccbfe8792f622ac71a66505a7137e2bf8e9bd925",
+    "results/v06_candidates/r2_random_soft_qat_split.json": "2c442583a4d2775f441222ecccbfe8792f622ac71a66505a7137e2bf8e9bd925",
+    "results/v06_candidates/r3_r1_exact_qat_split.json": "74caf0b62d9c4cdaa823530c7c191c82bfe5f1280c2d0d97bf7972d8da8ec244"
+  },
+  "r0_r3_evaluation_json_sha256": {
+    "results/v06_candidates/r0_random_exact_combined_floor.json": "53d05f4db1b24a303b6469c208dcf25c35b3743376187afd86432778d9e5cae5",
+    "results/v06_candidates/r1_v03_exact_combined_floor.json": "20f3c6714e6b975957d8cea92f70f4d32c76e6c12df7c93d87af01d6e26245d5",
+    "results/v06_candidates/r2_random_soft_qat_combined_floor.json": "11ce3ccb9f68d560f19038569afba676f237c78aab2e21dcd6dfbb334e97a97d",
+    "results/v06_candidates/r3_r1_exact_qat_combined_floor.json": "0488eae079f1aa54f8898f2ec7c144e28fe2f012a5ea48cde775bec4ead40d1e",
+    "results/v06_candidates/r0_random_exact_strict_regression.json": "fcaa9136457188d943f316f32eb19aae040147f40384c94cc00a9804ad93e00f",
+    "results/v06_candidates/r1_v03_exact_strict_regression.json": "73d98825f6ce7115659adc0493bcfd7aa04387a7da3434f511755925ec87d26b",
+    "results/v06_candidates/r2_random_soft_qat_strict_regression.json": "f41dc53f0d4b210d9fe117ee910d9e8da666b4b6e5fb9915b726ee3c2927ef50",
+    "results/v06_candidates/r3_r1_exact_qat_strict_regression.json": "8385fc13539514cde5a28885320bdd50f060b1c08ea26d3f08583ee8ca83cc45"
+  },
+  "strict_regression": {
+    "path": "results/v06_candidates/r1_v03_exact_strict_regression.json",
+    "sha256": "73d98825f6ce7115659adc0493bcfd7aa04387a7da3434f511755925ec87d26b",
+    "result": {
+      "document_reference": "A_TO_B_V06_AC_PRESERVING_MODEL_REDESIGN_001 §10.2",
+      "scope": "existing_strict_regression_dataset_only",
+      "external_test_used": false,
+      "checkpoint": "weights/v06_candidates/r1_v03_exact.pt",
+      "calibration_split_manifest": "results/v06_candidates/r1_v03_exact_split.json",
+      "calibration_mode": "target_plus_motion_negative",
+      "calibration_sample_count": 2506,
+      "regression_directory": "ai/dataset_samples_target_v03_strict",
+      "regression_sample_count": 1664,
+      "fp32_cell_accuracy": 0.7373798076923077,
+      "int8_cell_accuracy": 0.7091346153846154,
+      "int8_target_mean_mae_px": 5.1826923076923075,
+      "fp32_int8_cell_agreement": 0.8960336538461539,
+      "fp32_to_int8_accuracy_drop_pp": 2.824519230769231,
+      "gates": {
+        "int8_cell_accuracy_ge_0_95": false,
+        "int8_target_mean_mae_le_1_0_px": false,
+        "fp32_int8_cell_agreement_ge_0_97": false,
+        "fp32_to_int8_drop_le_2_pp": false
+      },
+      "all_gates_pass": false
+    }
+  },
+  "decision": {
+    "selected_branch": "NEED-STRUCTURE-CR",
+    "reason": "fixed/slow-medium/simple subset also has cell accuracy <90% and p95 >8px",
+    "additional_candidate_count": 0,
+    "general_retraining_stopped": true,
+    "demo_profile_capture_allowed_as_separate_scope": true,
+    "formal_model_v04_final": false,
+    "external_test_used": false
+  },
+  "generated_files": {
+    "results/v06_localization_diagnostic/color_false_frames/index.json": {
+      "bytes": 1299,
+      "sha256": "d8320862d6e4638e7df59d49c942b11482c121a2e6c8be077bfc5b677b99f8e3"
+    },
+    "results/v06_localization_diagnostic/color_false_frames/v06_nt_n3_val_frame_000279.png": {
+      "bytes": 394992,
+      "sha256": "adbf3e9a4140b9b47c9a60bd26b2a28e60ac92361f53b8a9825b3cfa2f8f9a4a"
+    },
+    "results/v06_localization_diagnostic/color_false_frames/v06_nt_n3_val_frame_000284.png": {
+      "bytes": 392322,
+      "sha256": "8554b4c9143016139da09052d6c40d7fadafabffc1a8da30fb3ac19973bba73b"
+    },
+    "results/v06_localization_diagnostic/dataset_inventory.json": {
+      "bytes": 12284,
+      "sha256": "37b75fe1a059c19e0c77faef380445fd94662febde2d75c20aeecebef6f09288"
+    },
+    "results/v06_localization_diagnostic/decision.json": {
+      "bytes": 330,
+      "sha256": "77dd56094b7ecad19fd11c8678fc22a5c206817e8523576642b5f25f0de8435a"
+    },
+    "results/v06_localization_diagnostic/error_histogram.json": {
+      "bytes": 591,
+      "sha256": "91c6eda7aa339b58a039ad30baa1441e8ab382cf6481ccbbd4e8d2bdade0c619"
+    },
+    "results/v06_localization_diagnostic/failure_montage/failure_001_v06_tp_t2_val_frame_000182.png": {
+      "bytes": 281424,
+      "sha256": "53e78c83da39047505344285fdd1fc75529ec4c713585126f350a01b1f3c421f"
+    },
+    "results/v06_localization_diagnostic/failure_montage/failure_002_v06_tp_t4_val_frame_000007.png": {
+      "bytes": 269422,
+      "sha256": "f00f332c8a726f5ec60b9a4633d5adde7d51aa187289c373343c23414e06b9b4"
+    },
+    "results/v06_localization_diagnostic/failure_montage/failure_003_v06_tp_t4_val_frame_000169.png": {
+      "bytes": 266758,
+      "sha256": "02c1c7ec60ef7c8b8405ec4438bb3b69c3ece5477aecda34b5d970a335c097d3"
+    },
+    "results/v06_localization_diagnostic/failure_montage/failure_004_v06_tp_t4_val_frame_000175.png": {
+      "bytes": 266151,
+      "sha256": "2b3d0a3b5dfb59dde4930e833eef1871ca7f5761968f1ee2590528f8e16ab766"
+    },
+    "results/v06_localization_diagnostic/failure_montage/failure_005_v06_tp_t1_val_r04_frame_000174.png": {
+      "bytes": 257981,
+      "sha256": "9fab55e05f2e5aa7396eed0213d947ce355e63a4db410414f8aac79e3c6d14e4"
+    },
+    "results/v06_localization_diagnostic/failure_montage/failure_006_v06_tp_t1_val_r04_frame_000175.png": {
+      "bytes": 259239,
+      "sha256": "651c1ad17f912b8b9c0975c2d2319da60149b393934d6e6d2de8a6ab6385952a"
+    },
+    "results/v06_localization_diagnostic/failure_montage/failure_007_v06_tp_t2_val_frame_000068.png": {
+      "bytes": 304122,
+      "sha256": "c33eccd247a0a78e3dc6c24c9ee08c03a98bf8e28e8327fd69c4bc097cf719e6"
+    },
+    "results/v06_localization_diagnostic/failure_montage/failure_008_v06_tp_t3_val_frame_000007.png": {
+      "bytes": 266307,
+      "sha256": "75fddf9d6022674b2ddf9a615bf87660066a07d8ae11f58150bf92ee174a9484"
+    },
+    "results/v06_localization_diagnostic/failure_montage/failure_009_v06_tp_t3_val_frame_000293.png": {
+      "bytes": 266412,
+      "sha256": "28d04e0eecd24654737e70c3f60a30d986f4ca6eeef1f3ab19d299bfa0448c0e"
+    },
+    "results/v06_localization_diagnostic/failure_montage/failure_010_v06_tp_t4_val_frame_000176.png": {
+      "bytes": 274360,
+      "sha256": "3d4cbe3e68143b52c84a6c2c41f8fab4e05580338661f8863d002c4add08af6a"
+    },
+    "results/v06_localization_diagnostic/failure_montage/failure_011_v06_tp_t4_val_frame_000295.png": {
+      "bytes": 275018,
+      "sha256": "3740b0b5e3ec1bb104b521716aa97b54dc5ae9ad26af760766e60494a395de00"
+    },
+    "results/v06_localization_diagnostic/failure_montage/failure_012_v06_tp_t1_val_r04_frame_000182.png": {
+      "bytes": 258616,
+      "sha256": "424f2696fb9458cb6c19189db1007ec3bb4b4fb889e2811c48a61886100013f7"
+    },
+    "results/v06_localization_diagnostic/failure_montage/failure_013_v06_tp_t1_val_r04_frame_000181.png": {
+      "bytes": 257543,
+      "sha256": "dffd230cab3202aea474f648cb01a82a7c3c3b28b958e5d59f287412cf363cec"
+    },
+    "results/v06_localization_diagnostic/failure_montage/failure_014_v06_tp_t4_val_frame_000177.png": {
+      "bytes": 273798,
+      "sha256": "442a04dace2b295fae317a154d2c46f3a52db263fdbc17d33504b4afc0318ada"
+    },
+    "results/v06_localization_diagnostic/failure_montage/failure_015_v06_tp_t1_val_r04_frame_000170.png": {
+      "bytes": 268212,
+      "sha256": "1519d94f40d12775deb9172f834c877492ce8d5c46d98aa7256085b8140dec4c"
+    },
+    "results/v06_localization_diagnostic/failure_montage/failure_016_v06_tp_t2_val_frame_000180.png": {
+      "bytes": 283481,
+      "sha256": "2fddb3423aaa8b917579d7443cc4a4ea8945a026c98fe92b463f902ad3c49a3d"
+    },
+    "results/v06_localization_diagnostic/failure_montage/failure_017_v06_tp_t2_val_frame_000201.png": {
+      "bytes": 268849,
+      "sha256": "84702e7a4d05b8853506677ef747a17f2cff840fddd2549803aff2929fa233e9"
+    },
+    "results/v06_localization_diagnostic/failure_montage/failure_018_v06_tp_t4_val_frame_000162.png": {
+      "bytes": 274973,
+      "sha256": "24e4d04be38197f5529afc87b8005b9fb95f35544caa99279ceabdf0e7ef5840"
+    },
+    "results/v06_localization_diagnostic/failure_montage/failure_019_v06_tp_cell_supp_val_001_frame_000047.png": {
+      "bytes": 267183,
+      "sha256": "dac4e670887ddf75c4524c32b535ac16bdeda065fbe30e138c40ea51d022b56e"
+    },
+    "results/v06_localization_diagnostic/failure_montage/failure_020_v06_tp_cell_supp_val_001_frame_000064.png": {
+      "bytes": 260157,
+      "sha256": "8f6e6257a56b207d474ccd6623e63e5fb7dec9d8893fa245989daaf019b3b69d"
+    },
+    "results/v06_localization_diagnostic/failure_montage/failure_021_v06_tp_cell_supp_val_001_frame_000114.png": {
+      "bytes": 261043,
+      "sha256": "a8abc6430c5cb13f022a999ab6700fe3a52a48ab3f0c99dc2b1b29b6cf32ceee"
+    },
+    "results/v06_localization_diagnostic/failure_montage/failure_022_v06_tp_cell_supp_val_001_frame_000116.png": {
+      "bytes": 261848,
+      "sha256": "336a385268882695b2873ec4218c447de82580871a1e3b8a5e24b568b13d4755"
+    },
+    "results/v06_localization_diagnostic/failure_montage/failure_023_v06_tp_t2_val_frame_000176.png": {
+      "bytes": 281366,
+      "sha256": "78970077720d494f4666c47236b25663e6181f76c3184fac38436a3c8bd14c60"
+    },
+    "results/v06_localization_diagnostic/failure_montage/failure_024_v06_tp_t2_val_frame_000260.png": {
+      "bytes": 272171,
+      "sha256": "252d418a71da0af8274e07d2a78d27afd183bd761978649eafa3bfd99f254aa3"
+    },
+    "results/v06_localization_diagnostic/failure_montage/failure_025_v06_tp_t3_val_frame_000009.png": {
+      "bytes": 266854,
+      "sha256": "a379461cf1806713b615d74408c7a14e68f4b9e8c66405f129becdf72a983591"
+    },
+    "results/v06_localization_diagnostic/failure_montage/failure_026_v06_tp_t3_val_frame_000296.png": {
+      "bytes": 270362,
+      "sha256": "e8fd00c99b4fdbac6f316d7bc4c2f84973515c5c0711f62be570a44a37783392"
+    },
+    "results/v06_localization_diagnostic/failure_montage/failure_027_v06_tp_t4_val_frame_000288.png": {
+      "bytes": 274623,
+      "sha256": "bcbe1596eacb1d2a74f0790cf61eecfed2597775b34156b6ac9d296abd60a623"
+    },
+    "results/v06_localization_diagnostic/failure_montage/failure_028_v06_tp_cell_supp_val_001_frame_000067.png": {
+      "bytes": 261890,
+      "sha256": "b9ebec99b009ff9c7ac7d2be87b7ab2d045b174344100a59a19f625425827ad7"
+    },
+    "results/v06_localization_diagnostic/failure_montage/failure_029_v06_tp_cell_supp_val_001_frame_000072.png": {
+      "bytes": 265544,
+      "sha256": "6d3c1a481ed788b5fa2d1cfaf37744f5efbaf52c79f574f0dc4f6d13d42173de"
+    },
+    "results/v06_localization_diagnostic/failure_montage/failure_030_v06_tp_t3_val_frame_000006.png": {
+      "bytes": 264740,
+      "sha256": "db8daf653b449009ab2e08c2427f84927d47a4cec4668ee06dc6512c696fb043"
+    },
+    "results/v06_localization_diagnostic/failure_montage/failure_031_v06_tp_cell_supp_val_001_frame_000009.png": {
+      "bytes": 262539,
+      "sha256": "2d06457ad20c081228cbef09771ddd125962b094bde34a3f488fa15cd33ed7f5"
+    },
+    "results/v06_localization_diagnostic/failure_montage/failure_032_v06_tp_cell_supp_val_001_frame_000053.png": {
+      "bytes": 263934,
+      "sha256": "b0eaa05585919406dd3a60ae2c26b5ddb940ddaf5ef9e446693b73c8585ea5ca"
+    },
+    "results/v06_localization_diagnostic/failure_montage/failure_033_v06_tp_cell_supp_val_001_frame_000071.png": {
+      "bytes": 264005,
+      "sha256": "21f6d4a2d227f01e3053f74b2386908e12102618bcff6fe03ce6bb78058f40d1"
+    },
+    "results/v06_localization_diagnostic/failure_montage/failure_034_v06_tp_t2_val_frame_000178.png": {
+      "bytes": 279127,
+      "sha256": "f2726e121e89a45e84a73ea7bc63a0df4ff78cbb3533b67fc29a8dcd1dfedc1e"
+    },
+    "results/v06_localization_diagnostic/failure_montage/failure_035_v06_tp_t2_val_frame_000259.png": {
+      "bytes": 277154,
+      "sha256": "0ad63be4fec9e969cd7b1ec9074ebdb7032449849e2eec94318086672dc64756"
+    },
+    "results/v06_localization_diagnostic/failure_montage/failure_036_v06_tp_t3_val_frame_000273.png": {
+      "bytes": 261384,
+      "sha256": "e98b556b85bba188ec31c648dccb7af79b27992ed646a044210c7da028ed46ae"
+    },
+    "results/v06_localization_diagnostic/failure_montage/failure_037_v06_tp_t3_val_frame_000285.png": {
+      "bytes": 264071,
+      "sha256": "fc1f6125071b5aa4eaad4148dfa7ff878b0f9cff6a78ad578cbc4f2a64b7d35e"
+    },
+    "results/v06_localization_diagnostic/failure_montage/failure_038_v06_tp_t3_val_frame_000286.png": {
+      "bytes": 265341,
+      "sha256": "9f4c46e796e49c085ff2c8c06b3744d7484e651bd94ef587d6926651f66bd16d"
+    },
+    "results/v06_localization_diagnostic/failure_montage/failure_039_v06_tp_cell_supp_val_001_frame_000011.png": {
+      "bytes": 262437,
+      "sha256": "ace907eef13bc66f0bf6230e8478f62c8cf4551bb591d02a72de9c5026bfbea3"
+    },
+    "results/v06_localization_diagnostic/failure_montage/failure_040_v06_tp_cell_supp_val_001_frame_000016.png": {
+      "bytes": 273680,
+      "sha256": "b017caa9e7f2a54047df6091b79f19cdb5f1deb470eedf96b7742274373c0566"
+    },
+    "results/v06_localization_diagnostic/failure_montage/failure_041_v06_tp_cell_supp_val_001_frame_000122.png": {
+      "bytes": 258819,
+      "sha256": "93e60593d75cf1887c99adf5b7b020f546937691383c6cfe3c90b899b53bb153"
+    },
+    "results/v06_localization_diagnostic/failure_montage/failure_042_v06_tp_t1_val_r04_frame_000127.png": {
+      "bytes": 263468,
+      "sha256": "3fc5952c0d5aa92e51fd0da56a7e11a2328f73c5144a0ae063415c6a2887b0d9"
+    },
+    "results/v06_localization_diagnostic/failure_montage/failure_043_v06_tp_t2_val_frame_000196.png": {
+      "bytes": 276707,
+      "sha256": "c0ddac8a975e99c3764dcfd104fb0f250ce8214a79856cd9c45a760695b61478"
+    },
+    "results/v06_localization_diagnostic/failure_montage/failure_044_v06_tp_t3_val_frame_000274.png": {
+      "bytes": 265197,
+      "sha256": "4800295027bbc5d03275f5462d8d703b8b16388be2aa2bed6330f751d513b1b4"
+    },
+    "results/v06_localization_diagnostic/failure_montage/failure_045_v06_tp_cell_supp_val_001_frame_000128.png": {
+      "bytes": 260210,
+      "sha256": "11a96841935467147303428ae0deb1c1288ca74fc5478cd6859ea0cab4be6df1"
+    },
+    "results/v06_localization_diagnostic/failure_montage/failure_046_v06_tp_t2_val_frame_000056.png": {
+      "bytes": 281535,
+      "sha256": "dcd01d99bdd67116654d52edac58e000e2883fc2782821f8bb8e368bf1430bb7"
+    },
+    "results/v06_localization_diagnostic/failure_montage/failure_047_v06_tp_t2_val_frame_000258.png": {
+      "bytes": 281272,
+      "sha256": "995eceeeb77659e3b0f0ddd30f7037005b3347fac44bdf7e2b86ba4d1abe32f7"
+    },
+    "results/v06_localization_diagnostic/failure_montage/failure_048_v06_tp_t3_val_frame_000284.png": {
+      "bytes": 268034,
+      "sha256": "59cd38c333a8db9bd51125d80551a1122906f60e917703737300192100a3ab58"
+    },
+    "results/v06_localization_diagnostic/failure_montage/failure_049_v06_tp_cell_supp_val_001_frame_000008.png": {
+      "bytes": 262413,
+      "sha256": "491b7ec3295e4c10e8cf6f22c29ed0e66294026847e44c89ba48ccd4b8aaf539"
+    },
+    "results/v06_localization_diagnostic/failure_montage/failure_050_v06_tp_cell_supp_val_001_frame_000049.png": {
+      "bytes": 266680,
+      "sha256": "c6c029ad5ee35acf34e6f87f9cb3c04e1eb224befc966ac1c2f59ebfac99b6b1"
+    },
+    "results/v06_localization_diagnostic/failure_montage/failure_051_v06_tp_cell_supp_val_001_frame_000069.png": {
+      "bytes": 264427,
+      "sha256": "3838d9fcc09ca4f63a5204a5be990f4f3146fd81d999ec3c6582b0d6548128ae"
+    },
+    "results/v06_localization_diagnostic/failure_montage/failure_052_v06_tp_cell_supp_val_001_frame_000117.png": {
+      "bytes": 261603,
+      "sha256": "370e65e67150ef88d12c6f64729fb4c4f2b7d1ff4ca2e43e87929171d0e432bf"
+    },
+    "results/v06_localization_diagnostic/failure_montage/failure_053_v06_tp_cell_supp_val_001_frame_000133.png": {
+      "bytes": 262992,
+      "sha256": "9009729fadf358452a8604209a487339add5e6d17d0c72b9eb8708c8e404c9b7"
+    },
+    "results/v06_localization_diagnostic/failure_montage/failure_054_v06_tp_t4_val_frame_000008.png": {
+      "bytes": 270097,
+      "sha256": "82c3f539b839f77d7a217e32990541ca05911d94fad44cb13fb9a870fa756323"
+    },
+    "results/v06_localization_diagnostic/failure_montage/failure_055_v06_tp_cell_supp_val_001_frame_000052.png": {
+      "bytes": 264872,
+      "sha256": "47b9cc2d43c8d14637869cf931487b8844aaa64b89088a8eb633a37d08c9fbde"
+    },
+    "results/v06_localization_diagnostic/failure_montage/failure_056_v06_tp_cell_supp_val_001_frame_000065.png": {
+      "bytes": 260165,
+      "sha256": "e2fb2a9d881bbb12f103e196e4be79b605992d0c53fd592a5d3db682b0660dc7"
+    },
+    "results/v06_localization_diagnostic/failure_montage/failure_057_v06_tp_cell_supp_val_001_frame_000113.png": {
+      "bytes": 261435,
+      "sha256": "47c832b1a663c9e8b8a15ae6598dc76ca01aeb1f9cf8e7a571c3bc594dbc8816"
+    },
+    "results/v06_localization_diagnostic/failure_montage/failure_058_v06_tp_cell_supp_val_001_frame_000130.png": {
+      "bytes": 261341,
+      "sha256": "32182d99462791c521a91c4275b840dc074f1d37b249bc4ba11b695ba1eaa107"
+    },
+    "results/v06_localization_diagnostic/failure_montage/failure_059_v06_tp_t2_val_frame_000250.png": {
+      "bytes": 281079,
+      "sha256": "6f665406d5c6e74232c6733df61dbf5cebd2243fa9d9724dc5762dfcf9f018a0"
+    },
+    "results/v06_localization_diagnostic/failure_montage/failure_060_v06_tp_t1_val_r04_frame_000111.png": {
+      "bytes": 269257,
+      "sha256": "9c3959274c9a4cb50f85fb3904ff27f01fa233e79e1e28a5396db6619149e8c8"
+    },
+    "results/v06_localization_diagnostic/failure_montage/failure_061_v06_tp_t4_val_frame_000290.png": {
+      "bytes": 279789,
+      "sha256": "6e4a7836a58dc96e213316dde682e1bb5763ce6d98aa2828d4d34077adc4ac56"
+    },
+    "results/v06_localization_diagnostic/failure_montage/failure_062_v06_tp_cell_supp_val_001_frame_000012.png": {
+      "bytes": 264451,
+      "sha256": "4ce04d0bb6c09ae534ba65e9dbeb8c27a1df22cef09dbfce058b058737d97d8f"
+    },
+    "results/v06_localization_diagnostic/failure_montage/failure_063_v06_tp_cell_supp_val_001_frame_000126.png": {
+      "bytes": 258554,
+      "sha256": "874048bff7a223a3437eb134b32397545c15d02f539003997c234ddfa7fa7b56"
+    },
+    "results/v06_localization_diagnostic/failure_montage/failure_064_v06_tp_cell_supp_val_001_frame_000007.png": {
+      "bytes": 261616,
+      "sha256": "138bbd56970d8ed3770ba2e867be3622ba03ab4499e5615a80c9345f0ef28558"
+    },
+    "results/v06_localization_diagnostic/failure_montage/index.json": {
+      "bytes": 18298,
+      "sha256": "9526daf4452ff9b5fcb6856abfcebd49780646c51c6fa7628d7959d9c64dadf9"
+    },
+    "results/v06_localization_diagnostic/implementation_consistency.json": {
+      "bytes": 55337,
+      "sha256": "9cedeba04a2fcc5960b89ca7b5fdcdd4d7d64e10281802e95cdd13d385e4c644"
+    },
+    "results/v06_localization_diagnostic/per_condition_metrics.json": {
+      "bytes": 13226,
+      "sha256": "784932bf3ddbe39115aa971edc8139020ce991c5c2b698215dea3f0a068be8ad"
+    },
+    "results/v06_localization_diagnostic/per_frame_predictions.csv": {
+      "bytes": 330454,
+      "sha256": "37ca5cf99fad7516208c5497dd94e26438960bcba9093ab6fa97107b2db48138"
+    },
+    "results/v06_localization_diagnostic/previous_vs_current_label.json": {
+      "bytes": 893,
+      "sha256": "7df82dbde8fed0d1a1c0607c256712c8a108aeb58ce5c98ee7bdff9387bcb9e6"
+    },
+    "results/v06_localization_diagnostic/rtl_fake_quant_scales_diagnostic.json": {
+      "bytes": 773,
+      "sha256": "d7b188110e47bd0b601179004cf3a34119220f89edcd006d63adb7f69b3184d2"
+    },
+    "results/v06_localization_diagnostic/score_threshold_diagnostic.json": {
+      "bytes": 50237,
+      "sha256": "80e37e1f9dc0540060e8805f6386996f932b4ff5bbe24715179ea5dc4bf3b8f0"
+    }
+  }
+}

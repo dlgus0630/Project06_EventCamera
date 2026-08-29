@@ -1,0 +1,26 @@
+{
+  "selection_id": "v06_selected_sessions_001",
+  "external_test_used": false,
+  "train": [
+    "v06_tp_t1_train_r04",
+    "v06_tp_t2_train_r02",
+    "v06_tp_t3_train",
+    "v06_tp_t4_train",
+    "v06_tp_cell_fast_supp_train_001",
+    "v06_tp_cell_5_7_supp_train_002",
+    "v06_nt_n1_train",
+    "v06_nt_n2_train",
+    "v06_nt_n3_train"
+  ],
+  "validation": [
+    "v06_tp_t1_val_r04",
+    "v06_tp_t2_val",
+    "v06_tp_t3_val",
+    "v06_tp_t4_val",
+    "v06_tp_cell_supp_val_001",
+    "v06_nt_n1_val",
+    "v06_nt_n2_val",
+    "v06_nt_n3_val"
+  ],
+  "test": []
+}

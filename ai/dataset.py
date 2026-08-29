@@ -28,6 +28,12 @@ from pathlib import Path
 import cv2
 import numpy as np
 
+from color_presence_gate import (
+    TargetDetection,
+    build_target_marker_mask,
+    detect_target_marker,
+)
+
 
 TENSOR_HEIGHT = 64
 TENSOR_WIDTH = 64
@@ -45,8 +51,9 @@ REJECTED_LABEL_SOURCES = frozenset({"RED_LASER", "LASER", "RED_LASER_DOT"})
 NO_TARGET_SAMPLE_PURPOSE = "NO_TARGET_SCORE_TH"
 COLLECTION_VERSION = "v03_reshoot_1"
 V04_COLLECTION_VERSION = "v04_retrain_1"
+V06_COLLECTION_VERSION = "v06_raw_preserving_1"
 SUPPORTED_COLLECTION_VERSIONS = frozenset(
-    {COLLECTION_VERSION, V04_COLLECTION_VERSION}
+    {COLLECTION_VERSION, V04_COLLECTION_VERSION, V06_COLLECTION_VERSION}
 )
 CAPTURE_SPLITS = frozenset({"train", "validation", "test"})
 DEFAULT_MAXIMUM_ACTIVE_PIXELS = 1_800
@@ -66,6 +73,9 @@ GATE_PROFILE_DISTANCE_RANGES: dict[str, tuple[int, int]] = {
     "strict_d0": (0, 0),
     "relaxed_d1": (1, 1),
     "preapproval_d3": (2, 3),
+    # V06 records the argmax distance as a diagnostic and never uses it as an
+    # online/offline storage gate. An 8x8 heatmap has a maximum distance of 7.
+    "v06_diagnostic": (0, 7),
 }
 
 
@@ -109,15 +119,6 @@ class LaserDetection:
     radius: float
     circularity: float
     local_contrast: float
-
-
-@dataclass(frozen=True)
-class TargetDetection:
-    """원본 카메라 좌표계에서 검출한 실제 추적 표적 마커."""
-
-    center_x: int
-    center_y: int
-    area: float
 
 
 @dataclass(frozen=True)
@@ -767,92 +768,6 @@ def detect_red_laser(
             radius=float(radius),
             circularity=best_circularity,
             local_contrast=best_local_contrast,
-        ),
-        mask,
-    )
-
-
-def build_target_marker_mask(
-    frame_bgr: np.ndarray,
-    hue_low: int = 88,
-    hue_high: int = 118,
-    saturation_minimum: int = 120,
-    value_minimum: int = 100,
-) -> np.ndarray:
-    """실제 추적 표적의 색상 Blob 후보 Mask를 만든다.
-
-    OpenCV Hue 범위는 0~179다. ``hue_low > hue_high``이면 빨강처럼
-    0/179 경계를 지나는 범위로 처리한다. 레이저와 달리 자기발광·고명도
-    조건을 요구하지 않는다.
-    """
-    if frame_bgr.ndim != 3 or frame_bgr.shape[2] != 3:
-        raise ValueError(
-            f"BGR H×W×3 형식이 필요하지만 {frame_bgr.shape} 형식이 입력됐습니다."
-        )
-    if not 0 <= hue_low <= 179 or not 0 <= hue_high <= 179:
-        raise ValueError("target Hue는 0~179 범위여야 합니다.")
-    if not 0 <= saturation_minimum <= 255:
-        raise ValueError("target saturation_minimum은 0~255 범위여야 합니다.")
-    if not 0 <= value_minimum <= 255:
-        raise ValueError("target value_minimum은 0~255 범위여야 합니다.")
-
-    hue, saturation, value = cv2.split(cv2.cvtColor(frame_bgr, cv2.COLOR_BGR2HSV))
-    if hue_low <= hue_high:
-        hue_match = (hue >= hue_low) & (hue <= hue_high)
-    else:
-        hue_match = (hue >= hue_low) | (hue <= hue_high)
-    mask = (
-        hue_match
-        & (saturation >= saturation_minimum)
-        & (value >= value_minimum)
-    ).astype(np.uint8) * 255
-
-    kernel = np.ones((3, 3), dtype=np.uint8)
-    mask = cv2.morphologyEx(mask, cv2.MORPH_OPEN, kernel, iterations=1)
-    return cv2.morphologyEx(mask, cv2.MORPH_CLOSE, kernel, iterations=1)
-
-
-def detect_target_marker(
-    frame_bgr: np.ndarray,
-    hue_low: int = 88,
-    hue_high: int = 118,
-    saturation_minimum: int = 120,
-    value_minimum: int = 100,
-    minimum_area: float = 400.0,
-    maximum_area: float = 5_000.0,
-) -> tuple[TargetDetection | None, np.ndarray]:
-    """가장 큰 실제 표적 색상 Blob의 중심을 반환한다.
-
-    면적 하한을 레이저 점보다 크게 고정해 작은 광점을 학습 Label로
-    오인하지 않게 한다.
-    """
-    if minimum_area < 0 or maximum_area <= minimum_area:
-        raise ValueError("표적 마커 면적 범위가 올바르지 않습니다.")
-    mask = build_target_marker_mask(
-        frame_bgr,
-        hue_low=hue_low,
-        hue_high=hue_high,
-        saturation_minimum=saturation_minimum,
-        value_minimum=value_minimum,
-    )
-    contours, _ = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
-    candidates = [
-        contour
-        for contour in contours
-        if minimum_area <= float(cv2.contourArea(contour)) <= maximum_area
-    ]
-    if not candidates:
-        return None, mask
-
-    best = max(candidates, key=cv2.contourArea)
-    moments = cv2.moments(best)
-    if moments["m00"] == 0:
-        return None, mask
-    return (
-        TargetDetection(
-            center_x=int(round(moments["m10"] / moments["m00"])),
-            center_y=int(round(moments["m01"] / moments["m00"])),
-            area=float(cv2.contourArea(best)),
         ),
         mask,
     )

@@ -1,0 +1,583 @@
+{
+  "failure_count_all": 476,
+  "rendered_count": 64,
+  "all_failures_are_in_per_frame_predictions_csv": true,
+  "items": [
+    {
+      "rank": 1,
+      "image": "results/v06_localization_diagnostic/failure_montage/failure_001_v06_tp_t2_val_frame_000182.png",
+      "session_id": "v06_tp_t2_val",
+      "frame_index": 182,
+      "d_cell": 7,
+      "pixel_error": 56,
+      "score_margin": 0
+    },
+    {
+      "rank": 2,
+      "image": "results/v06_localization_diagnostic/failure_montage/failure_002_v06_tp_t4_val_frame_000007.png",
+      "session_id": "v06_tp_t4_val",
+      "frame_index": 7,
+      "d_cell": 7,
+      "pixel_error": 56,
+      "score_margin": 0
+    },
+    {
+      "rank": 3,
+      "image": "results/v06_localization_diagnostic/failure_montage/failure_003_v06_tp_t4_val_frame_000169.png",
+      "session_id": "v06_tp_t4_val",
+      "frame_index": 169,
+      "d_cell": 7,
+      "pixel_error": 56,
+      "score_margin": 0
+    },
+    {
+      "rank": 4,
+      "image": "results/v06_localization_diagnostic/failure_montage/failure_004_v06_tp_t4_val_frame_000175.png",
+      "session_id": "v06_tp_t4_val",
+      "frame_index": 175,
+      "d_cell": 7,
+      "pixel_error": 56,
+      "score_margin": 0
+    },
+    {
+      "rank": 5,
+      "image": "results/v06_localization_diagnostic/failure_montage/failure_005_v06_tp_t1_val_r04_frame_000174.png",
+      "session_id": "v06_tp_t1_val_r04",
+      "frame_index": 174,
+      "d_cell": 7,
+      "pixel_error": 56,
+      "score_margin": 1
+    },
+    {
+      "rank": 6,
+      "image": "results/v06_localization_diagnostic/failure_montage/failure_006_v06_tp_t1_val_r04_frame_000175.png",
+      "session_id": "v06_tp_t1_val_r04",
+      "frame_index": 175,
+      "d_cell": 7,
+      "pixel_error": 56,
+      "score_margin": 1
+    },
+    {
+      "rank": 7,
+      "image": "results/v06_localization_diagnostic/failure_montage/failure_007_v06_tp_t2_val_frame_000068.png",
+      "session_id": "v06_tp_t2_val",
+      "frame_index": 68,
+      "d_cell": 7,
+      "pixel_error": 56,
+      "score_margin": 1
+    },
+    {
+      "rank": 8,
+      "image": "results/v06_localization_diagnostic/failure_montage/failure_008_v06_tp_t3_val_frame_000007.png",
+      "session_id": "v06_tp_t3_val",
+      "frame_index": 7,
+      "d_cell": 7,
+      "pixel_error": 56,
+      "score_margin": 1
+    },
+    {
+      "rank": 9,
+      "image": "results/v06_localization_diagnostic/failure_montage/failure_009_v06_tp_t3_val_frame_000293.png",
+      "session_id": "v06_tp_t3_val",
+      "frame_index": 293,
+      "d_cell": 7,
+      "pixel_error": 56,
+      "score_margin": 1
+    },
+    {
+      "rank": 10,
+      "image": "results/v06_localization_diagnostic/failure_montage/failure_010_v06_tp_t4_val_frame_000176.png",
+      "session_id": "v06_tp_t4_val",
+      "frame_index": 176,
+      "d_cell": 7,
+      "pixel_error": 56,
+      "score_margin": 1
+    },
+    {
+      "rank": 11,
+      "image": "results/v06_localization_diagnostic/failure_montage/failure_011_v06_tp_t4_val_frame_000295.png",
+      "session_id": "v06_tp_t4_val",
+      "frame_index": 295,
+      "d_cell": 7,
+      "pixel_error": 56,
+      "score_margin": 2
+    },
+    {
+      "rank": 12,
+      "image": "results/v06_localization_diagnostic/failure_montage/failure_012_v06_tp_t1_val_r04_frame_000182.png",
+      "session_id": "v06_tp_t1_val_r04",
+      "frame_index": 182,
+      "d_cell": 7,
+      "pixel_error": 56,
+      "score_margin": 4
+    },
+    {
+      "rank": 13,
+      "image": "results/v06_localization_diagnostic/failure_montage/failure_013_v06_tp_t1_val_r04_frame_000181.png",
+      "session_id": "v06_tp_t1_val_r04",
+      "frame_index": 181,
+      "d_cell": 7,
+      "pixel_error": 56,
+      "score_margin": 5
+    },
+    {
+      "rank": 14,
+      "image": "results/v06_localization_diagnostic/failure_montage/failure_014_v06_tp_t4_val_frame_000177.png",
+      "session_id": "v06_tp_t4_val",
+      "frame_index": 177,
+      "d_cell": 7,
+      "pixel_error": 56,
+      "score_margin": 5
+    },
+    {
+      "rank": 15,
+      "image": "results/v06_localization_diagnostic/failure_montage/failure_015_v06_tp_t1_val_r04_frame_000170.png",
+      "session_id": "v06_tp_t1_val_r04",
+      "frame_index": 170,
+      "d_cell": 7,
+      "pixel_error": 56,
+      "score_margin": 8
+    },
+    {
+      "rank": 16,
+      "image": "results/v06_localization_diagnostic/failure_montage/failure_016_v06_tp_t2_val_frame_000180.png",
+      "session_id": "v06_tp_t2_val",
+      "frame_index": 180,
+      "d_cell": 6,
+      "pixel_error": 48,
+      "score_margin": 0
+    },
+    {
+      "rank": 17,
+      "image": "results/v06_localization_diagnostic/failure_montage/failure_017_v06_tp_t2_val_frame_000201.png",
+      "session_id": "v06_tp_t2_val",
+      "frame_index": 201,
+      "d_cell": 6,
+      "pixel_error": 48,
+      "score_margin": 0
+    },
+    {
+      "rank": 18,
+      "image": "results/v06_localization_diagnostic/failure_montage/failure_018_v06_tp_t4_val_frame_000162.png",
+      "session_id": "v06_tp_t4_val",
+      "frame_index": 162,
+      "d_cell": 6,
+      "pixel_error": 48,
+      "score_margin": 0
+    },
+    {
+      "rank": 19,
+      "image": "results/v06_localization_diagnostic/failure_montage/failure_019_v06_tp_cell_supp_val_001_frame_000047.png",
+      "session_id": "v06_tp_cell_supp_val_001",
+      "frame_index": 47,
+      "d_cell": 6,
+      "pixel_error": 48,
+      "score_margin": 1
+    },
+    {
+      "rank": 20,
+      "image": "results/v06_localization_diagnostic/failure_montage/failure_020_v06_tp_cell_supp_val_001_frame_000064.png",
+      "session_id": "v06_tp_cell_supp_val_001",
+      "frame_index": 64,
+      "d_cell": 6,
+      "pixel_error": 48,
+      "score_margin": 1
+    },
+    {
+      "rank": 21,
+      "image": "results/v06_localization_diagnostic/failure_montage/failure_021_v06_tp_cell_supp_val_001_frame_000114.png",
+      "session_id": "v06_tp_cell_supp_val_001",
+      "frame_index": 114,
+      "d_cell": 6,
+      "pixel_error": 48,
+      "score_margin": 1
+    },
+    {
+      "rank": 22,
+      "image": "results/v06_localization_diagnostic/failure_montage/failure_022_v06_tp_cell_supp_val_001_frame_000116.png",
+      "session_id": "v06_tp_cell_supp_val_001",
+      "frame_index": 116,
+      "d_cell": 6,
+      "pixel_error": 48,
+      "score_margin": 1
+    },
+    {
+      "rank": 23,
+      "image": "results/v06_localization_diagnostic/failure_montage/failure_023_v06_tp_t2_val_frame_000176.png",
+      "session_id": "v06_tp_t2_val",
+      "frame_index": 176,
+      "d_cell": 6,
+      "pixel_error": 48,
+      "score_margin": 1
+    },
+    {
+      "rank": 24,
+      "image": "results/v06_localization_diagnostic/failure_montage/failure_024_v06_tp_t2_val_frame_000260.png",
+      "session_id": "v06_tp_t2_val",
+      "frame_index": 260,
+      "d_cell": 6,
+      "pixel_error": 48,
+      "score_margin": 1
+    },
+    {
+      "rank": 25,
+      "image": "results/v06_localization_diagnostic/failure_montage/failure_025_v06_tp_t3_val_frame_000009.png",
+      "session_id": "v06_tp_t3_val",
+      "frame_index": 9,
+      "d_cell": 6,
+      "pixel_error": 48,
+      "score_margin": 1
+    },
+    {
+      "rank": 26,
+      "image": "results/v06_localization_diagnostic/failure_montage/failure_026_v06_tp_t3_val_frame_000296.png",
+      "session_id": "v06_tp_t3_val",
+      "frame_index": 296,
+      "d_cell": 6,
+      "pixel_error": 48,
+      "score_margin": 1
+    },
+    {
+      "rank": 27,
+      "image": "results/v06_localization_diagnostic/failure_montage/failure_027_v06_tp_t4_val_frame_000288.png",
+      "session_id": "v06_tp_t4_val",
+      "frame_index": 288,
+      "d_cell": 6,
+      "pixel_error": 48,
+      "score_margin": 1
+    },
+    {
+      "rank": 28,
+      "image": "results/v06_localization_diagnostic/failure_montage/failure_028_v06_tp_cell_supp_val_001_frame_000067.png",
+      "session_id": "v06_tp_cell_supp_val_001",
+      "frame_index": 67,
+      "d_cell": 6,
+      "pixel_error": 48,
+      "score_margin": 2
+    },
+    {
+      "rank": 29,
+      "image": "results/v06_localization_diagnostic/failure_montage/failure_029_v06_tp_cell_supp_val_001_frame_000072.png",
+      "session_id": "v06_tp_cell_supp_val_001",
+      "frame_index": 72,
+      "d_cell": 6,
+      "pixel_error": 48,
+      "score_margin": 2
+    },
+    {
+      "rank": 30,
+      "image": "results/v06_localization_diagnostic/failure_montage/failure_030_v06_tp_t3_val_frame_000006.png",
+      "session_id": "v06_tp_t3_val",
+      "frame_index": 6,
+      "d_cell": 6,
+      "pixel_error": 48,
+      "score_margin": 2
+    },
+    {
+      "rank": 31,
+      "image": "results/v06_localization_diagnostic/failure_montage/failure_031_v06_tp_cell_supp_val_001_frame_000009.png",
+      "session_id": "v06_tp_cell_supp_val_001",
+      "frame_index": 9,
+      "d_cell": 6,
+      "pixel_error": 48,
+      "score_margin": 3
+    },
+    {
+      "rank": 32,
+      "image": "results/v06_localization_diagnostic/failure_montage/failure_032_v06_tp_cell_supp_val_001_frame_000053.png",
+      "session_id": "v06_tp_cell_supp_val_001",
+      "frame_index": 53,
+      "d_cell": 6,
+      "pixel_error": 48,
+      "score_margin": 3
+    },
+    {
+      "rank": 33,
+      "image": "results/v06_localization_diagnostic/failure_montage/failure_033_v06_tp_cell_supp_val_001_frame_000071.png",
+      "session_id": "v06_tp_cell_supp_val_001",
+      "frame_index": 71,
+      "d_cell": 6,
+      "pixel_error": 48,
+      "score_margin": 3
+    },
+    {
+      "rank": 34,
+      "image": "results/v06_localization_diagnostic/failure_montage/failure_034_v06_tp_t2_val_frame_000178.png",
+      "session_id": "v06_tp_t2_val",
+      "frame_index": 178,
+      "d_cell": 6,
+      "pixel_error": 48,
+      "score_margin": 3
+    },
+    {
+      "rank": 35,
+      "image": "results/v06_localization_diagnostic/failure_montage/failure_035_v06_tp_t2_val_frame_000259.png",
+      "session_id": "v06_tp_t2_val",
+      "frame_index": 259,
+      "d_cell": 6,
+      "pixel_error": 48,
+      "score_margin": 3
+    },
+    {
+      "rank": 36,
+      "image": "results/v06_localization_diagnostic/failure_montage/failure_036_v06_tp_t3_val_frame_000273.png",
+      "session_id": "v06_tp_t3_val",
+      "frame_index": 273,
+      "d_cell": 6,
+      "pixel_error": 48,
+      "score_margin": 3
+    },
+    {
+      "rank": 37,
+      "image": "results/v06_localization_diagnostic/failure_montage/failure_037_v06_tp_t3_val_frame_000285.png",
+      "session_id": "v06_tp_t3_val",
+      "frame_index": 285,
+      "d_cell": 6,
+      "pixel_error": 48,
+      "score_margin": 3
+    },
+    {
+      "rank": 38,
+      "image": "results/v06_localization_diagnostic/failure_montage/failure_038_v06_tp_t3_val_frame_000286.png",
+      "session_id": "v06_tp_t3_val",
+      "frame_index": 286,
+      "d_cell": 6,
+      "pixel_error": 48,
+      "score_margin": 3
+    },
+    {
+      "rank": 39,
+      "image": "results/v06_localization_diagnostic/failure_montage/failure_039_v06_tp_cell_supp_val_001_frame_000011.png",
+      "session_id": "v06_tp_cell_supp_val_001",
+      "frame_index": 11,
+      "d_cell": 6,
+      "pixel_error": 48,
+      "score_margin": 4
+    },
+    {
+      "rank": 40,
+      "image": "results/v06_localization_diagnostic/failure_montage/failure_040_v06_tp_cell_supp_val_001_frame_000016.png",
+      "session_id": "v06_tp_cell_supp_val_001",
+      "frame_index": 16,
+      "d_cell": 6,
+      "pixel_error": 48,
+      "score_margin": 4
+    },
+    {
+      "rank": 41,
+      "image": "results/v06_localization_diagnostic/failure_montage/failure_041_v06_tp_cell_supp_val_001_frame_000122.png",
+      "session_id": "v06_tp_cell_supp_val_001",
+      "frame_index": 122,
+      "d_cell": 6,
+      "pixel_error": 48,
+      "score_margin": 4
+    },
+    {
+      "rank": 42,
+      "image": "results/v06_localization_diagnostic/failure_montage/failure_042_v06_tp_t1_val_r04_frame_000127.png",
+      "session_id": "v06_tp_t1_val_r04",
+      "frame_index": 127,
+      "d_cell": 6,
+      "pixel_error": 48,
+      "score_margin": 4
+    },
+    {
+      "rank": 43,
+      "image": "results/v06_localization_diagnostic/failure_montage/failure_043_v06_tp_t2_val_frame_000196.png",
+      "session_id": "v06_tp_t2_val",
+      "frame_index": 196,
+      "d_cell": 6,
+      "pixel_error": 48,
+      "score_margin": 4
+    },
+    {
+      "rank": 44,
+      "image": "results/v06_localization_diagnostic/failure_montage/failure_044_v06_tp_t3_val_frame_000274.png",
+      "session_id": "v06_tp_t3_val",
+      "frame_index": 274,
+      "d_cell": 6,
+      "pixel_error": 48,
+      "score_margin": 4
+    },
+    {
+      "rank": 45,
+      "image": "results/v06_localization_diagnostic/failure_montage/failure_045_v06_tp_cell_supp_val_001_frame_000128.png",
+      "session_id": "v06_tp_cell_supp_val_001",
+      "frame_index": 128,
+      "d_cell": 6,
+      "pixel_error": 48,
+      "score_margin": 5
+    },
+    {
+      "rank": 46,
+      "image": "results/v06_localization_diagnostic/failure_montage/failure_046_v06_tp_t2_val_frame_000056.png",
+      "session_id": "v06_tp_t2_val",
+      "frame_index": 56,
+      "d_cell": 6,
+      "pixel_error": 48,
+      "score_margin": 5
+    },
+    {
+      "rank": 47,
+      "image": "results/v06_localization_diagnostic/failure_montage/failure_047_v06_tp_t2_val_frame_000258.png",
+      "session_id": "v06_tp_t2_val",
+      "frame_index": 258,
+      "d_cell": 6,
+      "pixel_error": 48,
+      "score_margin": 5
+    },
+    {
+      "rank": 48,
+      "image": "results/v06_localization_diagnostic/failure_montage/failure_048_v06_tp_t3_val_frame_000284.png",
+      "session_id": "v06_tp_t3_val",
+      "frame_index": 284,
+      "d_cell": 6,
+      "pixel_error": 48,
+      "score_margin": 5
+    },
+    {
+      "rank": 49,
+      "image": "results/v06_localization_diagnostic/failure_montage/failure_049_v06_tp_cell_supp_val_001_frame_000008.png",
+      "session_id": "v06_tp_cell_supp_val_001",
+      "frame_index": 8,
+      "d_cell": 6,
+      "pixel_error": 48,
+      "score_margin": 6
+    },
+    {
+      "rank": 50,
+      "image": "results/v06_localization_diagnostic/failure_montage/failure_050_v06_tp_cell_supp_val_001_frame_000049.png",
+      "session_id": "v06_tp_cell_supp_val_001",
+      "frame_index": 49,
+      "d_cell": 6,
+      "pixel_error": 48,
+      "score_margin": 6
+    },
+    {
+      "rank": 51,
+      "image": "results/v06_localization_diagnostic/failure_montage/failure_051_v06_tp_cell_supp_val_001_frame_000069.png",
+      "session_id": "v06_tp_cell_supp_val_001",
+      "frame_index": 69,
+      "d_cell": 6,
+      "pixel_error": 48,
+      "score_margin": 6
+    },
+    {
+      "rank": 52,
+      "image": "results/v06_localization_diagnostic/failure_montage/failure_052_v06_tp_cell_supp_val_001_frame_000117.png",
+      "session_id": "v06_tp_cell_supp_val_001",
+      "frame_index": 117,
+      "d_cell": 6,
+      "pixel_error": 48,
+      "score_margin": 6
+    },
+    {
+      "rank": 53,
+      "image": "results/v06_localization_diagnostic/failure_montage/failure_053_v06_tp_cell_supp_val_001_frame_000133.png",
+      "session_id": "v06_tp_cell_supp_val_001",
+      "frame_index": 133,
+      "d_cell": 6,
+      "pixel_error": 48,
+      "score_margin": 6
+    },
+    {
+      "rank": 54,
+      "image": "results/v06_localization_diagnostic/failure_montage/failure_054_v06_tp_t4_val_frame_000008.png",
+      "session_id": "v06_tp_t4_val",
+      "frame_index": 8,
+      "d_cell": 6,
+      "pixel_error": 48,
+      "score_margin": 6
+    },
+    {
+      "rank": 55,
+      "image": "results/v06_localization_diagnostic/failure_montage/failure_055_v06_tp_cell_supp_val_001_frame_000052.png",
+      "session_id": "v06_tp_cell_supp_val_001",
+      "frame_index": 52,
+      "d_cell": 6,
+      "pixel_error": 48,
+      "score_margin": 7
+    },
+    {
+      "rank": 56,
+      "image": "results/v06_localization_diagnostic/failure_montage/failure_056_v06_tp_cell_supp_val_001_frame_000065.png",
+      "session_id": "v06_tp_cell_supp_val_001",
+      "frame_index": 65,
+      "d_cell": 6,
+      "pixel_error": 48,
+      "score_margin": 7
+    },
+    {
+      "rank": 57,
+      "image": "results/v06_localization_diagnostic/failure_montage/failure_057_v06_tp_cell_supp_val_001_frame_000113.png",
+      "session_id": "v06_tp_cell_supp_val_001",
+      "frame_index": 113,
+      "d_cell": 6,
+      "pixel_error": 48,
+      "score_margin": 8
+    },
+    {
+      "rank": 58,
+      "image": "results/v06_localization_diagnostic/failure_montage/failure_058_v06_tp_cell_supp_val_001_frame_000130.png",
+      "session_id": "v06_tp_cell_supp_val_001",
+      "frame_index": 130,
+      "d_cell": 6,
+      "pixel_error": 48,
+      "score_margin": 8
+    },
+    {
+      "rank": 59,
+      "image": "results/v06_localization_diagnostic/failure_montage/failure_059_v06_tp_t2_val_frame_000250.png",
+      "session_id": "v06_tp_t2_val",
+      "frame_index": 250,
+      "d_cell": 6,
+      "pixel_error": 48,
+      "score_margin": 8
+    },
+    {
+      "rank": 60,
+      "image": "results/v06_localization_diagnostic/failure_montage/failure_060_v06_tp_t1_val_r04_frame_000111.png",
+      "session_id": "v06_tp_t1_val_r04",
+      "frame_index": 111,
+      "d_cell": 6,
+      "pixel_error": 48,
+      "score_margin": 9
+    },
+    {
+      "rank": 61,
+      "image": "results/v06_localization_diagnostic/failure_montage/failure_061_v06_tp_t4_val_frame_000290.png",
+      "session_id": "v06_tp_t4_val",
+      "frame_index": 290,
+      "d_cell": 6,
+      "pixel_error": 48,
+      "score_margin": 9
+    },
+    {
+      "rank": 62,
+      "image": "results/v06_localization_diagnostic/failure_montage/failure_062_v06_tp_cell_supp_val_001_frame_000012.png",
+      "session_id": "v06_tp_cell_supp_val_001",
+      "frame_index": 12,
+      "d_cell": 6,
+      "pixel_error": 48,
+      "score_margin": 10
+    },
+    {
+      "rank": 63,
+      "image": "results/v06_localization_diagnostic/failure_montage/failure_063_v06_tp_cell_supp_val_001_frame_000126.png",
+      "session_id": "v06_tp_cell_supp_val_001",
+      "frame_index": 126,
+      "d_cell": 6,
+      "pixel_error": 48,
+      "score_margin": 10
+    },
+    {
+      "rank": 64,
+      "image": "results/v06_localization_diagnostic/failure_montage/failure_064_v06_tp_cell_supp_val_001_frame_000007.png",
+      "session_id": "v06_tp_cell_supp_val_001",
+      "frame_index": 7,
+      "d_cell": 6,
+      "pixel_error": 48,
+      "score_margin": 11
+    }
+  ]
+}

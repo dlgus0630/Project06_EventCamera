@@ -1,0 +1,9 @@
+{
+  "selected_branch": "NEED-STRUCTURE-CR",
+  "reason": "fixed/slow-medium/simple subset also has cell accuracy <90% and p95 >8px",
+  "additional_candidate_count": 0,
+  "general_retraining_stopped": true,
+  "demo_profile_capture_allowed_as_separate_scope": true,
+  "formal_model_v04_final": false,
+  "external_test_used": false
+}

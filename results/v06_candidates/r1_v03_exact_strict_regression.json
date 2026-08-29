@@ -1,0 +1,23 @@
+{
+  "document_reference": "A_TO_B_V06_AC_PRESERVING_MODEL_REDESIGN_001 §10.2",
+  "scope": "existing_strict_regression_dataset_only",
+  "external_test_used": false,
+  "checkpoint": "weights/v06_candidates/r1_v03_exact.pt",
+  "calibration_split_manifest": "results/v06_candidates/r1_v03_exact_split.json",
+  "calibration_mode": "target_plus_motion_negative",
+  "calibration_sample_count": 2506,
+  "regression_directory": "ai/dataset_samples_target_v03_strict",
+  "regression_sample_count": 1664,
+  "fp32_cell_accuracy": 0.7373798076923077,
+  "int8_cell_accuracy": 0.7091346153846154,
+  "int8_target_mean_mae_px": 5.1826923076923075,
+  "fp32_int8_cell_agreement": 0.8960336538461539,
+  "fp32_to_int8_accuracy_drop_pp": 2.824519230769231,
+  "gates": {
+    "int8_cell_accuracy_ge_0_95": false,
+    "int8_target_mean_mae_le_1_0_px": false,
+    "fp32_int8_cell_agreement_ge_0_97": false,
+    "fp32_to_int8_drop_le_2_pp": false
+  },
+  "all_gates_pass": false
+}

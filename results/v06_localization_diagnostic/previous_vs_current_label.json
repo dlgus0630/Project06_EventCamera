@@ -1,0 +1,32 @@
+{
+  "scope": "selected continuous Validation target frames with previous Color label",
+  "external_test_used": false,
+  "comparable_frame_count": 1308,
+  "int8": {
+    "current_accuracy": 0.636085626911315,
+    "previous_accuracy": 0.5787461773700305,
+    "categories": {
+      "current_only": 124,
+      "previous_only": 49,
+      "both": 708,
+      "neither": 427
+    }
+  },
+  "fp32": {
+    "current_accuracy": 0.6483180428134556,
+    "previous_accuracy": 0.5825688073394495,
+    "categories": {
+      "current_only": 131,
+      "previous_only": 45,
+      "both": 717,
+      "neither": 415
+    }
+  },
+  "channel_argmax": {
+    "positive_current_match_rate": 0.30045871559633025,
+    "positive_previous_match_rate": 0.41590214067278286,
+    "negative_current_match_rate": 0.40519877675840976,
+    "negative_previous_match_rate": 0.2981651376146789
+  },
+  "time_alignment_root_cause": false
+}

@@ -1,0 +1,38 @@
+{
+  "scope": "selected no-target continuous Validation",
+  "external_test_used": false,
+  "raw_color_validation_frame_count": 900,
+  "event_pair_validation_count": 897,
+  "raw_color_false_frame_count": 2,
+  "raw_color_false_frames": [
+    {
+      "session_id": "v06_nt_n3_val",
+      "frame_index": 279,
+      "frame_path": "ai/v06_raw_private/v06_nt_n3_val/frames/frame_000279.png",
+      "color_blob_area": 293.0,
+      "int8_pred_cell": [
+        7,
+        1
+      ],
+      "int8_score": 16,
+      "diagnostic_image": "results/v06_localization_diagnostic/color_false_frames/v06_nt_n3_val_frame_000279.png"
+    },
+    {
+      "session_id": "v06_nt_n3_val",
+      "frame_index": 284,
+      "frame_path": "ai/v06_raw_private/v06_nt_n3_val/frames/frame_000284.png",
+      "color_blob_area": 287.0,
+      "int8_pred_cell": [
+        7,
+        2
+      ],
+      "int8_score": 24,
+      "diagnostic_image": "results/v06_localization_diagnostic/color_false_frames/v06_nt_n3_val_frame_000284.png"
+    }
+  ],
+  "lock_confirm_updates": 3,
+  "sequence_activation_count_after_lock": 0,
+  "activation_sequences": [],
+  "decision": "PASS",
+  "note": "연속 Frame 기준으로 3회 확인을 적용했다. 두 raw FP의 공간 연속성 가정 없이도 3연속이 아니면 activation이 되지 않는다."
+}

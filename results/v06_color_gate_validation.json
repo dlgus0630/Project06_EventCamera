@@ -1,0 +1,61 @@
+{
+  "scope": "v06_raw_color_validation_only",
+  "frame_count": 2250,
+  "external_test_used": false,
+  "threshold_tuned_on_test": false,
+  "fixed_color_gate_candidate": {
+    "hue_low": 88,
+    "hue_high": 118,
+    "saturation_minimum": 120,
+    "value_minimum": 100,
+    "minimum_area": 250.0,
+    "maximum_area": 12000.0,
+    "morphology_kernel_size": 3,
+    "morphology_open_iterations": 1,
+    "morphology_close_iterations": 1
+  },
+  "confusion_matrix": {
+    "target_present": {
+      "present": 1350,
+      "absent": 0
+    },
+    "target_absent": {
+      "present": 2,
+      "absent": 898
+    }
+  },
+  "overall": {
+    "tp": 1350,
+    "fn": 0,
+    "fp": 2,
+    "tn": 898,
+    "tpr_recall": 1.0,
+    "fpr": 0.0022222222222222222,
+    "precision": 0.9985207100591716
+  },
+  "by_camera_motion": {
+    "fixed": {
+      "tp": 750,
+      "fn": 0,
+      "fp": 0,
+      "tn": 600,
+      "tpr_recall": 1.0,
+      "fpr": 0.0,
+      "precision": 1.0
+    },
+    "moving": {
+      "tp": 600,
+      "fn": 0,
+      "fp": 2,
+      "tn": 298,
+      "tpr_recall": 1.0,
+      "fpr": 0.006666666666666667,
+      "precision": 0.9966777408637874
+    }
+  },
+  "false_negative_frames": [],
+  "false_positive_frames": [
+    "/home/dlgus0630/workspace/AI/Project06_EventCamera/ai/v06_raw_private/v06_nt_n3_val/frames/frame_000279.png",
+    "/home/dlgus0630/workspace/AI/Project06_EventCamera/ai/v06_raw_private/v06_nt_n3_val/frames/frame_000284.png"
+  ]
+}

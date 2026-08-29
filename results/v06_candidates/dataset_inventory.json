@@ -1,0 +1,168 @@
+{
+  "selection_id": "v06_selected_sessions_001",
+  "selected_session_ids": [
+    "v06_nt_n1_train",
+    "v06_nt_n1_val",
+    "v06_nt_n2_train",
+    "v06_nt_n2_val",
+    "v06_nt_n3_train",
+    "v06_nt_n3_val",
+    "v06_tp_cell_5_7_supp_train_002",
+    "v06_tp_cell_fast_supp_train_001",
+    "v06_tp_cell_supp_val_001",
+    "v06_tp_t1_train_r04",
+    "v06_tp_t1_val_r04",
+    "v06_tp_t2_train_r02",
+    "v06_tp_t2_val",
+    "v06_tp_t3_train",
+    "v06_tp_t3_val",
+    "v06_tp_t4_train",
+    "v06_tp_t4_val"
+  ],
+  "sessions": [
+    {
+      "session_id": "v06_nt_n1_train",
+      "capture_split": "train",
+      "sample_kind": "NO_TARGET",
+      "camera_motion": "fixed",
+      "sample_count": 299,
+      "dataset_directory": "/home/dlgus0630/workspace/AI/Project06_EventCamera/ai/v06_dataset_private/v06_nt_n1_train"
+    },
+    {
+      "session_id": "v06_nt_n1_val",
+      "capture_split": "validation",
+      "sample_kind": "NO_TARGET",
+      "camera_motion": "fixed",
+      "sample_count": 299,
+      "dataset_directory": "/home/dlgus0630/workspace/AI/Project06_EventCamera/ai/v06_dataset_private/v06_nt_n1_val"
+    },
+    {
+      "session_id": "v06_nt_n2_train",
+      "capture_split": "train",
+      "sample_kind": "NO_TARGET",
+      "camera_motion": "fixed",
+      "sample_count": 299,
+      "dataset_directory": "/home/dlgus0630/workspace/AI/Project06_EventCamera/ai/v06_dataset_private/v06_nt_n2_train"
+    },
+    {
+      "session_id": "v06_nt_n2_val",
+      "capture_split": "validation",
+      "sample_kind": "NO_TARGET",
+      "camera_motion": "fixed",
+      "sample_count": 299,
+      "dataset_directory": "/home/dlgus0630/workspace/AI/Project06_EventCamera/ai/v06_dataset_private/v06_nt_n2_val"
+    },
+    {
+      "session_id": "v06_nt_n3_train",
+      "capture_split": "train",
+      "sample_kind": "NO_TARGET",
+      "camera_motion": "handheld_proxy",
+      "sample_count": 299,
+      "dataset_directory": "/home/dlgus0630/workspace/AI/Project06_EventCamera/ai/v06_dataset_private/v06_nt_n3_train"
+    },
+    {
+      "session_id": "v06_nt_n3_val",
+      "capture_split": "validation",
+      "sample_kind": "NO_TARGET",
+      "camera_motion": "handheld_proxy",
+      "sample_count": 299,
+      "dataset_directory": "/home/dlgus0630/workspace/AI/Project06_EventCamera/ai/v06_dataset_private/v06_nt_n3_val"
+    },
+    {
+      "session_id": "v06_tp_cell_5_7_supp_train_002",
+      "capture_split": "train",
+      "sample_kind": "TARGET_MARKER",
+      "camera_motion": "fixed",
+      "sample_count": 140,
+      "dataset_directory": "/home/dlgus0630/workspace/AI/Project06_EventCamera/ai/v06_dataset_private/v06_tp_cell_5_7_supp_train_002"
+    },
+    {
+      "session_id": "v06_tp_cell_fast_supp_train_001",
+      "capture_split": "train",
+      "sample_kind": "TARGET_MARKER",
+      "camera_motion": "fixed",
+      "sample_count": 287,
+      "dataset_directory": "/home/dlgus0630/workspace/AI/Project06_EventCamera/ai/v06_dataset_private/v06_tp_cell_fast_supp_train_001"
+    },
+    {
+      "session_id": "v06_tp_cell_supp_val_001",
+      "capture_split": "validation",
+      "sample_kind": "TARGET_MARKER",
+      "camera_motion": "fixed",
+      "sample_count": 137,
+      "dataset_directory": "/home/dlgus0630/workspace/AI/Project06_EventCamera/ai/v06_dataset_private/v06_tp_cell_supp_val_001"
+    },
+    {
+      "session_id": "v06_tp_t1_train_r04",
+      "capture_split": "train",
+      "sample_kind": "TARGET_MARKER",
+      "camera_motion": "fixed",
+      "sample_count": 295,
+      "dataset_directory": "/home/dlgus0630/workspace/AI/Project06_EventCamera/ai/v06_dataset_private/v06_tp_t1_train_r04"
+    },
+    {
+      "session_id": "v06_tp_t1_val_r04",
+      "capture_split": "validation",
+      "sample_kind": "TARGET_MARKER",
+      "camera_motion": "fixed",
+      "sample_count": 296,
+      "dataset_directory": "/home/dlgus0630/workspace/AI/Project06_EventCamera/ai/v06_dataset_private/v06_tp_t1_val_r04"
+    },
+    {
+      "session_id": "v06_tp_t2_train_r02",
+      "capture_split": "train",
+      "sample_kind": "TARGET_MARKER",
+      "camera_motion": "fixed",
+      "sample_count": 296,
+      "dataset_directory": "/home/dlgus0630/workspace/AI/Project06_EventCamera/ai/v06_dataset_private/v06_tp_t2_train_r02"
+    },
+    {
+      "session_id": "v06_tp_t2_val",
+      "capture_split": "validation",
+      "sample_kind": "TARGET_MARKER",
+      "camera_motion": "fixed",
+      "sample_count": 298,
+      "dataset_directory": "/home/dlgus0630/workspace/AI/Project06_EventCamera/ai/v06_dataset_private/v06_tp_t2_val"
+    },
+    {
+      "session_id": "v06_tp_t3_train",
+      "capture_split": "train",
+      "sample_kind": "TARGET_MARKER",
+      "camera_motion": "handheld_proxy",
+      "sample_count": 293,
+      "dataset_directory": "/home/dlgus0630/workspace/AI/Project06_EventCamera/ai/v06_dataset_private/v06_tp_t3_train"
+    },
+    {
+      "session_id": "v06_tp_t3_val",
+      "capture_split": "validation",
+      "sample_kind": "TARGET_MARKER",
+      "camera_motion": "handheld_proxy",
+      "sample_count": 287,
+      "dataset_directory": "/home/dlgus0630/workspace/AI/Project06_EventCamera/ai/v06_dataset_private/v06_tp_t3_val"
+    },
+    {
+      "session_id": "v06_tp_t4_train",
+      "capture_split": "train",
+      "sample_kind": "TARGET_MARKER",
+      "camera_motion": "handheld_proxy",
+      "sample_count": 298,
+      "dataset_directory": "/home/dlgus0630/workspace/AI/Project06_EventCamera/ai/v06_dataset_private/v06_tp_t4_train"
+    },
+    {
+      "session_id": "v06_tp_t4_val",
+      "capture_split": "validation",
+      "sample_kind": "TARGET_MARKER",
+      "camera_motion": "handheld_proxy",
+      "sample_count": 290,
+      "dataset_directory": "/home/dlgus0630/workspace/AI/Project06_EventCamera/ai/v06_dataset_private/v06_tp_t4_val"
+    }
+  ],
+  "session_count": 17,
+  "split_kind_session_counts": {
+    "train:NO_TARGET": 3,
+    "train:TARGET_MARKER": 6,
+    "validation:NO_TARGET": 3,
+    "validation:TARGET_MARKER": 5
+  },
+  "external_test_used": false
+}

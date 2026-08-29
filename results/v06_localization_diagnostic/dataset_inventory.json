@@ -1,0 +1,337 @@
+{
+  "selection_id": "v06_selected_sessions_001",
+  "evaluation_dataset": "selected V06 continuous Validation",
+  "raw_root": "ai/v06_raw_private",
+  "dataset_root": "ai/v06_dataset_private",
+  "train_session_count": 9,
+  "validation_session_count": 8,
+  "external_test_540_used_count": 0,
+  "counts": {
+    "train": {
+      "target_raw_frames": 1650,
+      "target_pairs": 1644,
+      "target_eligible": 1609,
+      "target_fixed_eligible": 1018,
+      "target_medium_eligible": 451,
+      "target_slow_eligible": 1117,
+      "target_fast_eligible": 41,
+      "target_moving_eligible": 591,
+      "no_target_raw_frames": 900,
+      "no_target_pairs": 897,
+      "no_target_eligible": 897,
+      "no_target_fixed_eligible": 598,
+      "no_target_moving_eligible": 299
+    },
+    "validation": {
+      "target_raw_frames": 1350,
+      "target_pairs": 1345,
+      "target_eligible": 1308,
+      "target_fixed_eligible": 731,
+      "target_medium_eligible": 389,
+      "target_slow_eligible": 900,
+      "target_fast_eligible": 19,
+      "target_moving_eligible": 577,
+      "no_target_raw_frames": 900,
+      "no_target_pairs": 897,
+      "no_target_eligible": 897,
+      "no_target_fixed_eligible": 598,
+      "no_target_moving_eligible": 299
+    }
+  },
+  "raw_color_preserved_all": true,
+  "previous_current_index_preserved_all": true,
+  "sessions": [
+    {
+      "session_id": "v06_tp_t1_train_r04",
+      "split": "train",
+      "kind": "target",
+      "camera_motion": "fixed",
+      "raw_frame_count": 300,
+      "pair_count": 299,
+      "eligible_count": 295,
+      "raw_color_preserved": true,
+      "previous_current_index_preserved": true,
+      "dataset_manifest": "ai/v06_dataset_private/v06_tp_t1_train_r04/dataset_manifest.json",
+      "dataset_manifest_sha256": "8fffdbf080599f04683da663e809d361db8475d2a1b138a6f95d4132dc0f39ba"
+    },
+    {
+      "session_id": "v06_tp_t2_train_r02",
+      "split": "train",
+      "kind": "target",
+      "camera_motion": "fixed",
+      "raw_frame_count": 300,
+      "pair_count": 299,
+      "eligible_count": 296,
+      "raw_color_preserved": true,
+      "previous_current_index_preserved": true,
+      "dataset_manifest": "ai/v06_dataset_private/v06_tp_t2_train_r02/dataset_manifest.json",
+      "dataset_manifest_sha256": "94a25993022b18a6d24de9e8ce70c83de66f4393f3a4da083c78e198a921732f"
+    },
+    {
+      "session_id": "v06_tp_t3_train",
+      "split": "train",
+      "kind": "target",
+      "camera_motion": "moving",
+      "raw_frame_count": 300,
+      "pair_count": 299,
+      "eligible_count": 293,
+      "raw_color_preserved": true,
+      "previous_current_index_preserved": true,
+      "dataset_manifest": "ai/v06_dataset_private/v06_tp_t3_train/dataset_manifest.json",
+      "dataset_manifest_sha256": "0ddc46480e5dbf57861d0b7bf2a2a95bf2f60dde3d1c0d42f248c468857e0d95"
+    },
+    {
+      "session_id": "v06_tp_t4_train",
+      "split": "train",
+      "kind": "target",
+      "camera_motion": "moving",
+      "raw_frame_count": 300,
+      "pair_count": 299,
+      "eligible_count": 298,
+      "raw_color_preserved": true,
+      "previous_current_index_preserved": true,
+      "dataset_manifest": "ai/v06_dataset_private/v06_tp_t4_train/dataset_manifest.json",
+      "dataset_manifest_sha256": "c23bdc0a63fcccbc4873b7aad1a02706131effa1751d2325b40eef07fb20b40a"
+    },
+    {
+      "session_id": "v06_tp_cell_fast_supp_train_001",
+      "split": "train",
+      "kind": "target",
+      "camera_motion": "fixed",
+      "raw_frame_count": 300,
+      "pair_count": 299,
+      "eligible_count": 287,
+      "raw_color_preserved": true,
+      "previous_current_index_preserved": true,
+      "dataset_manifest": "ai/v06_dataset_private/v06_tp_cell_fast_supp_train_001/dataset_manifest.json",
+      "dataset_manifest_sha256": "c8184a9227cc5af0fd69208d467b556cdb4322dd9a8d91c1afde928a1a2161a9"
+    },
+    {
+      "session_id": "v06_tp_cell_5_7_supp_train_002",
+      "split": "train",
+      "kind": "target",
+      "camera_motion": "fixed",
+      "raw_frame_count": 150,
+      "pair_count": 149,
+      "eligible_count": 140,
+      "raw_color_preserved": true,
+      "previous_current_index_preserved": true,
+      "dataset_manifest": "ai/v06_dataset_private/v06_tp_cell_5_7_supp_train_002/dataset_manifest.json",
+      "dataset_manifest_sha256": "86ef96c8f82f7ef7ee38f17ca8658fd251bfc41608c33143dcc4a0c2c92089d1"
+    },
+    {
+      "session_id": "v06_nt_n1_train",
+      "split": "train",
+      "kind": "no_target",
+      "camera_motion": "fixed",
+      "raw_frame_count": 300,
+      "pair_count": 299,
+      "eligible_count": 299,
+      "raw_color_preserved": true,
+      "previous_current_index_preserved": true,
+      "dataset_manifest": "ai/v06_dataset_private/v06_nt_n1_train/dataset_manifest.json",
+      "dataset_manifest_sha256": "b0d87b246ca1814b7c29db8d34b5cb80e6037fc64d21a1c61704c35e6a46f513"
+    },
+    {
+      "session_id": "v06_nt_n2_train",
+      "split": "train",
+      "kind": "no_target",
+      "camera_motion": "fixed",
+      "raw_frame_count": 300,
+      "pair_count": 299,
+      "eligible_count": 299,
+      "raw_color_preserved": true,
+      "previous_current_index_preserved": true,
+      "dataset_manifest": "ai/v06_dataset_private/v06_nt_n2_train/dataset_manifest.json",
+      "dataset_manifest_sha256": "f2bd09da0c120a5b6586eae0e5da6ef928455a186626ea810441b52418c80f0b"
+    },
+    {
+      "session_id": "v06_nt_n3_train",
+      "split": "train",
+      "kind": "no_target",
+      "camera_motion": "moving",
+      "raw_frame_count": 300,
+      "pair_count": 299,
+      "eligible_count": 299,
+      "raw_color_preserved": true,
+      "previous_current_index_preserved": true,
+      "dataset_manifest": "ai/v06_dataset_private/v06_nt_n3_train/dataset_manifest.json",
+      "dataset_manifest_sha256": "945ce4e6e887eedb407fb88c0bf2d0bf6224b877fd31004b03fbd296c2b0cb2a"
+    },
+    {
+      "session_id": "v06_tp_t1_val_r04",
+      "split": "validation",
+      "kind": "target",
+      "camera_motion": "fixed",
+      "raw_frame_count": 300,
+      "pair_count": 299,
+      "eligible_count": 296,
+      "raw_color_preserved": true,
+      "previous_current_index_preserved": true,
+      "dataset_manifest": "ai/v06_dataset_private/v06_tp_t1_val_r04/dataset_manifest.json",
+      "dataset_manifest_sha256": "3c88c3c9b0433274f7a06403b197ad5985459b0c5bcf6e754c691569c35cfccf"
+    },
+    {
+      "session_id": "v06_tp_t2_val",
+      "split": "validation",
+      "kind": "target",
+      "camera_motion": "fixed",
+      "raw_frame_count": 300,
+      "pair_count": 299,
+      "eligible_count": 298,
+      "raw_color_preserved": true,
+      "previous_current_index_preserved": true,
+      "dataset_manifest": "ai/v06_dataset_private/v06_tp_t2_val/dataset_manifest.json",
+      "dataset_manifest_sha256": "288d3adf4a6c8d361f695b2c53e3505c9ab0543b0e88f31a2d48cde671c08b37"
+    },
+    {
+      "session_id": "v06_tp_t3_val",
+      "split": "validation",
+      "kind": "target",
+      "camera_motion": "moving",
+      "raw_frame_count": 300,
+      "pair_count": 299,
+      "eligible_count": 287,
+      "raw_color_preserved": true,
+      "previous_current_index_preserved": true,
+      "dataset_manifest": "ai/v06_dataset_private/v06_tp_t3_val/dataset_manifest.json",
+      "dataset_manifest_sha256": "7ccd5e733ee346cf763b2050b6c09539baaf2d4a85a002bd462ee7d86e3700a4"
+    },
+    {
+      "session_id": "v06_tp_t4_val",
+      "split": "validation",
+      "kind": "target",
+      "camera_motion": "moving",
+      "raw_frame_count": 300,
+      "pair_count": 299,
+      "eligible_count": 290,
+      "raw_color_preserved": true,
+      "previous_current_index_preserved": true,
+      "dataset_manifest": "ai/v06_dataset_private/v06_tp_t4_val/dataset_manifest.json",
+      "dataset_manifest_sha256": "b9adb1bc14e95ebda83898dc170ce95bff852a4b1e674ce7a84d342d574ee959"
+    },
+    {
+      "session_id": "v06_tp_cell_supp_val_001",
+      "split": "validation",
+      "kind": "target",
+      "camera_motion": "fixed",
+      "raw_frame_count": 150,
+      "pair_count": 149,
+      "eligible_count": 137,
+      "raw_color_preserved": true,
+      "previous_current_index_preserved": true,
+      "dataset_manifest": "ai/v06_dataset_private/v06_tp_cell_supp_val_001/dataset_manifest.json",
+      "dataset_manifest_sha256": "0d58d2e20c2a295c413bbacba52d74d6db545fb03f277171cdf763c50aeec493"
+    },
+    {
+      "session_id": "v06_nt_n1_val",
+      "split": "validation",
+      "kind": "no_target",
+      "camera_motion": "fixed",
+      "raw_frame_count": 300,
+      "pair_count": 299,
+      "eligible_count": 299,
+      "raw_color_preserved": true,
+      "previous_current_index_preserved": true,
+      "dataset_manifest": "ai/v06_dataset_private/v06_nt_n1_val/dataset_manifest.json",
+      "dataset_manifest_sha256": "7f5a12b7700e087b10cbebd24ef8a6541cdf093e51339388a13f9cbaff25df7a"
+    },
+    {
+      "session_id": "v06_nt_n2_val",
+      "split": "validation",
+      "kind": "no_target",
+      "camera_motion": "fixed",
+      "raw_frame_count": 300,
+      "pair_count": 299,
+      "eligible_count": 299,
+      "raw_color_preserved": true,
+      "previous_current_index_preserved": true,
+      "dataset_manifest": "ai/v06_dataset_private/v06_nt_n2_val/dataset_manifest.json",
+      "dataset_manifest_sha256": "5f9d58e7c1294026206539b7b263241d102833b59a75146812e268f6a52bffe2"
+    },
+    {
+      "session_id": "v06_nt_n3_val",
+      "split": "validation",
+      "kind": "no_target",
+      "camera_motion": "moving",
+      "raw_frame_count": 300,
+      "pair_count": 299,
+      "eligible_count": 299,
+      "raw_color_preserved": true,
+      "previous_current_index_preserved": true,
+      "dataset_manifest": "ai/v06_dataset_private/v06_nt_n3_val/dataset_manifest.json",
+      "dataset_manifest_sha256": "2bd059615dc5b79cfe5db30108c1b048a24937093dd9c0c4745797ce0478c339"
+    }
+  ],
+  "dataset_manifest_hashes": [
+    {
+      "session_id": "v06_tp_t1_train_r04",
+      "sha256": "8fffdbf080599f04683da663e809d361db8475d2a1b138a6f95d4132dc0f39ba"
+    },
+    {
+      "session_id": "v06_tp_t2_train_r02",
+      "sha256": "94a25993022b18a6d24de9e8ce70c83de66f4393f3a4da083c78e198a921732f"
+    },
+    {
+      "session_id": "v06_tp_t3_train",
+      "sha256": "0ddc46480e5dbf57861d0b7bf2a2a95bf2f60dde3d1c0d42f248c468857e0d95"
+    },
+    {
+      "session_id": "v06_tp_t4_train",
+      "sha256": "c23bdc0a63fcccbc4873b7aad1a02706131effa1751d2325b40eef07fb20b40a"
+    },
+    {
+      "session_id": "v06_tp_cell_fast_supp_train_001",
+      "sha256": "c8184a9227cc5af0fd69208d467b556cdb4322dd9a8d91c1afde928a1a2161a9"
+    },
+    {
+      "session_id": "v06_tp_cell_5_7_supp_train_002",
+      "sha256": "86ef96c8f82f7ef7ee38f17ca8658fd251bfc41608c33143dcc4a0c2c92089d1"
+    },
+    {
+      "session_id": "v06_nt_n1_train",
+      "sha256": "b0d87b246ca1814b7c29db8d34b5cb80e6037fc64d21a1c61704c35e6a46f513"
+    },
+    {
+      "session_id": "v06_nt_n2_train",
+      "sha256": "f2bd09da0c120a5b6586eae0e5da6ef928455a186626ea810441b52418c80f0b"
+    },
+    {
+      "session_id": "v06_nt_n3_train",
+      "sha256": "945ce4e6e887eedb407fb88c0bf2d0bf6224b877fd31004b03fbd296c2b0cb2a"
+    },
+    {
+      "session_id": "v06_tp_t1_val_r04",
+      "sha256": "3c88c3c9b0433274f7a06403b197ad5985459b0c5bcf6e754c691569c35cfccf"
+    },
+    {
+      "session_id": "v06_tp_t2_val",
+      "sha256": "288d3adf4a6c8d361f695b2c53e3505c9ab0543b0e88f31a2d48cde671c08b37"
+    },
+    {
+      "session_id": "v06_tp_t3_val",
+      "sha256": "7ccd5e733ee346cf763b2050b6c09539baaf2d4a85a002bd462ee7d86e3700a4"
+    },
+    {
+      "session_id": "v06_tp_t4_val",
+      "sha256": "b9adb1bc14e95ebda83898dc170ce95bff852a4b1e674ce7a84d342d574ee959"
+    },
+    {
+      "session_id": "v06_tp_cell_supp_val_001",
+      "sha256": "0d58d2e20c2a295c413bbacba52d74d6db545fb03f277171cdf763c50aeec493"
+    },
+    {
+      "session_id": "v06_nt_n1_val",
+      "sha256": "7f5a12b7700e087b10cbebd24ef8a6541cdf093e51339388a13f9cbaff25df7a"
+    },
+    {
+      "session_id": "v06_nt_n2_val",
+      "sha256": "5f9d58e7c1294026206539b7b263241d102833b59a75146812e268f6a52bffe2"
+    },
+    {
+      "session_id": "v06_nt_n3_val",
+      "sha256": "2bd059615dc5b79cfe5db30108c1b048a24937093dd9c0c4745797ce0478c339"
+    }
+  ],
+  "dataset_manifest_aggregate_sha256": "ccd8f795ddf0ec448e288cd2d86c5ec18ce41cc8d992bfcc1c995a68139effb4"
+}

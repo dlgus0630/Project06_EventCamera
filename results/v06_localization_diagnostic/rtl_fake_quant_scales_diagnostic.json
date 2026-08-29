@@ -1,0 +1,42 @@
+{
+  "rounding": "ties_away_from_zero",
+  "shift": 24,
+  "layers": {
+    "conv1": {
+      "input_scale": 0.007874015748031496,
+      "output_scale": 0.03334727249746248,
+      "shift": 24,
+      "clamp": [
+        0,
+        127
+      ]
+    },
+    "conv2": {
+      "input_scale": 0.03334727249746248,
+      "output_scale": 0.03488763674037663,
+      "shift": 24,
+      "clamp": [
+        0,
+        127
+      ]
+    },
+    "conv3": {
+      "input_scale": 0.03488763674037663,
+      "output_scale": 0.10515438290092889,
+      "shift": 24,
+      "clamp": [
+        0,
+        127
+      ]
+    },
+    "conv4": {
+      "input_scale": 0.10515438290092889,
+      "output_scale": 0.25503723264679196,
+      "shift": 24,
+      "clamp": [
+        -128,
+        127
+      ]
+    }
+  }
+}

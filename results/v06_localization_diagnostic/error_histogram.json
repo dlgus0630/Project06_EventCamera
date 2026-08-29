@@ -1,0 +1,29 @@
+{
+  "scope": "R1 RTL-INT8 selected continuous Validation eligible target frames",
+  "external_test_used": false,
+  "frame_count": 1308,
+  "d_cell_definition": "max(abs(pred_x-label_x),abs(pred_y-label_y))",
+  "d_cell_counts": {
+    "0": 832,
+    "1": 176,
+    "2": 73,
+    "3": 93,
+    "4": 37,
+    "5": 30,
+    "6": 52,
+    "7": 15
+  },
+  "pixel_error_definition": "8 * d_cell in 64x64 tracking coordinates",
+  "pixel_error_counts": {
+    "0": 832,
+    "8": 176,
+    "16": 73,
+    "24": 93,
+    "32": 37,
+    "40": 30,
+    "48": 52,
+    "56": 15
+  },
+  "median_px": 0.0,
+  "p95_px": 48.0
+}

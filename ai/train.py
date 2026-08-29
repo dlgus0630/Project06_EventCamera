@@ -112,6 +112,39 @@ class Metrics:
     negative_sample_count: int
 
 
+def finite_auc(metrics: Metrics) -> float:
+    return metrics.score_auc if np.isfinite(metrics.score_auc) else 0.5
+
+
+def dominates_localization_pareto(left: Metrics, right: Metrics) -> bool:
+    """V06 Pareto dominance: accuracy/AUC up, MAE/loss down."""
+    left_values = (
+        left.cell_accuracy,
+        -left.target_mean_mae_px,
+        finite_auc(left),
+        -left.loss,
+    )
+    right_values = (
+        right.cell_accuracy,
+        -right.target_mean_mae_px,
+        finite_auc(right),
+        -right.loss,
+    )
+    return all(a >= b for a, b in zip(left_values, right_values)) and any(
+        a > b for a, b in zip(left_values, right_values)
+    )
+
+
+def localization_priority_key(metrics: Metrics) -> tuple[float, float, float, float]:
+    """Deterministic default only; final V06 choice is made after INT8 Validation."""
+    return (
+        metrics.cell_accuracy,
+        -metrics.target_mean_mae_px,
+        finite_auc(metrics),
+        -metrics.loss,
+    )
+
+
 class HybridDetectionLoss(nn.Module):
     """동결된 8×8 출력에서 위치와 표적 유무를 함께 학습한다.
 
@@ -128,6 +161,7 @@ class HybridDetectionLoss(nn.Module):
         positive_margin: float,
         negative_margin: float,
         localization_label_smoothing: float = 0.0,
+        distance_aware_neighbor_weight: float = 0.0,
     ) -> None:
         super().__init__()
         self.localization_weight = localization_weight
@@ -135,6 +169,9 @@ class HybridDetectionLoss(nn.Module):
         self.positive_margin = positive_margin
         self.negative_margin = negative_margin
         self.localization_label_smoothing = localization_label_smoothing
+        if not 0.0 <= distance_aware_neighbor_weight < 1.0:
+            raise ValueError("distance_aware_neighbor_weight는 0 이상 1 미만이어야 합니다.")
+        self.distance_aware_neighbor_weight = distance_aware_neighbor_weight
 
     def forward(
         self,
@@ -149,12 +186,23 @@ class HybridDetectionLoss(nn.Module):
         positive_score_loss = zero
         if bool(positive_mask.any()):
             positive_logits = flat_heatmap[positive_mask]
-            positive_targets = torch.argmax(target_vector[positive_mask], dim=1)
-            localization_loss = F.cross_entropy(
-                positive_logits,
-                positive_targets,
-                label_smoothing=self.localization_label_smoothing,
-            )
+            positive_one_hot = target_vector[positive_mask]
+            positive_targets = torch.argmax(positive_one_hot, dim=1)
+            if self.distance_aware_neighbor_weight > 0.0:
+                exact = positive_one_hot.reshape(-1, 1, HEATMAP_HEIGHT, HEATMAP_WIDTH)
+                neighborhood = F.max_pool2d(exact, kernel_size=3, stride=1, padding=1)
+                soft = exact + self.distance_aware_neighbor_weight * (neighborhood - exact)
+                soft = soft.reshape(-1, HEATMAP_CELL_COUNT)
+                soft /= soft.sum(dim=1, keepdim=True)
+                localization_loss = -(
+                    soft * F.log_softmax(positive_logits, dim=1)
+                ).sum(dim=1).mean()
+            else:
+                localization_loss = F.cross_entropy(
+                    positive_logits,
+                    positive_targets,
+                    label_smoothing=self.localization_label_smoothing,
+                )
             target_scores = positive_logits.gather(
                 1,
                 positive_targets.unsqueeze(1),
@@ -174,6 +222,16 @@ class HybridDetectionLoss(nn.Module):
             self.localization_weight * localization_loss
             + self.score_weight * (positive_score_loss + negative_score_loss)
         )
+
+
+def round_away_from_zero_ste(values: torch.Tensor) -> torch.Tensor:
+    """Round ties away from zero in forward and use STE in backward."""
+    rounded = torch.where(
+        values >= 0,
+        torch.floor(values + 0.5),
+        torch.ceil(values - 0.5),
+    )
+    return values + (rounded - values).detach()
 
 
 class TinyCNN(nn.Module):
@@ -214,16 +272,82 @@ class TinyCNN(nn.Module):
             bias=False,
         )
         self.relu = nn.ReLU(inplace=False)
+        self._rtl_fake_quant_layers: dict[str, dict[str, float | int | list[int]]] | None = None
+
+    def enable_rtl_fake_quant(self, scales_path: Path) -> None:
+        """Enable Q24/round-away/clamp fake inference using fixed activation scales."""
+        payload = json.loads(scales_path.read_text(encoding="utf-8"))
+        layers = payload.get("layers")
+        if not isinstance(layers, dict) or set(layers) != {"conv1", "conv2", "conv3", "conv4"}:
+            raise ValueError("RTL Fake-Quant scales에는 conv1~conv4가 모두 필요합니다.")
+        if payload.get("rounding") not in {None, "ties_away_from_zero"}:
+            raise ValueError("RTL Fake-Quant rounding은 ties_away_from_zero여야 합니다.")
+        for name, layer in layers.items():
+            if int(layer.get("shift", 24)) != 24:
+                raise ValueError(f"{name} shift는 Q24여야 합니다.")
+            if float(layer["input_scale"]) <= 0 or float(layer["output_scale"]) <= 0:
+                raise ValueError(f"{name} activation scale은 양수여야 합니다.")
+        self._rtl_fake_quant_layers = layers
+
+    @property
+    def rtl_fake_quant_enabled(self) -> bool:
+        return self._rtl_fake_quant_layers is not None
+
+    def _fake_quant_conv(
+        self,
+        layer_name: str,
+        input_tensor: torch.Tensor,
+    ) -> torch.Tensor:
+        assert self._rtl_fake_quant_layers is not None
+        layer = getattr(self, layer_name)
+        config = self._rtl_fake_quant_layers[layer_name]
+        input_scale = float(config["input_scale"])
+        output_scale = float(config["output_scale"])
+        weight_max = float(layer.weight.detach().abs().max().item())
+        weight_scale = max(weight_max / 127.0, 1.0 / (127.0 * 127.0))
+        quantized_input = torch.clamp(
+            round_away_from_zero_ste(input_tensor / input_scale),
+            0,
+            127,
+        )
+        quantized_weight = torch.clamp(
+            round_away_from_zero_ste(layer.weight / weight_scale),
+            -127,
+            127,
+        )
+        accumulator = F.conv2d(
+            quantized_input,
+            quantized_weight,
+            bias=None,
+            stride=layer.stride,
+            padding=layer.padding,
+        )
+        multiplier_real = input_scale * weight_scale / output_scale * float(1 << 24)
+        multiplier = max(1, int(np.floor(multiplier_real + 0.5)))
+        requantized = round_away_from_zero_ste(
+            accumulator * (multiplier / float(1 << 24))
+        )
+        if layer_name != "conv4":
+            requantized = torch.clamp(requantized, 0, 127)
+        else:
+            requantized = torch.clamp(requantized, -128, 127)
+        return requantized * output_scale
 
     def forward_with_layers(
         self,
         input_tensor: torch.Tensor,
     ) -> dict[str, torch.Tensor]:
         """Quantization/Golden 단계에서 재사용할 Layer별 FP32 출력을 반환한다."""
-        conv1 = self.relu(self.conv1(input_tensor))
-        conv2 = self.relu(self.conv2(conv1))
-        conv3 = self.relu(self.conv3(conv2))
-        conv4 = self.conv4(conv3)
+        if self.rtl_fake_quant_enabled:
+            conv1 = self._fake_quant_conv("conv1", input_tensor)
+            conv2 = self._fake_quant_conv("conv2", conv1)
+            conv3 = self._fake_quant_conv("conv3", conv2)
+            conv4 = self._fake_quant_conv("conv4", conv3)
+        else:
+            conv1 = self.relu(self.conv1(input_tensor))
+            conv2 = self.relu(self.conv2(conv1))
+            conv3 = self.relu(self.conv3(conv2))
+            conv4 = self.conv4(conv3)
         return {
             "conv1": conv1,
             "conv2": conv2,
@@ -1279,6 +1403,19 @@ def run_self_test() -> None:
     )
     hybrid_loss = hybrid_criterion(stacked_logits, stacked_target)
     assert bool(torch.isfinite(hybrid_loss)) and float(hybrid_loss.item()) > 0.0
+    soft_criterion = HybridDetectionLoss(
+        localization_weight=DEFAULT_LOCALIZATION_WEIGHT,
+        score_weight=DEFAULT_SCORE_WEIGHT,
+        positive_margin=DEFAULT_POSITIVE_MARGIN,
+        negative_margin=DEFAULT_NEGATIVE_MARGIN,
+        distance_aware_neighbor_weight=0.25,
+    )
+    soft_loss = soft_criterion(stacked_logits, stacked_target)
+    assert bool(torch.isfinite(soft_loss)) and float(soft_loss.item()) > 0.0
+    rounded = round_away_from_zero_ste(
+        torch.tensor([-1.5, -0.5, 0.5, 1.5], requires_grad=True)
+    )
+    assert rounded.detach().tolist() == [-2.0, -1.0, 1.0, 2.0]
 
     # Train 증강은 입력과 정답에 같은 공간 변환을 적용하고 극성만 교환한다.
     augmentation_input = torch.zeros((2, 64, 64), dtype=torch.float32)
@@ -1473,13 +1610,20 @@ def run_training(args: argparse.Namespace) -> None:
         minimum_target_event_ratio=args.min_target_event_ratio,
     )
     maximum_train_distance = (
-        0
-        if args.require_target_positive_argmax
-        else args.max_train_positive_argmax_distance
+        7
+        if args.argmax_diagnostic_only
+        else (
+            0
+            if args.require_target_positive_argmax
+            else args.max_train_positive_argmax_distance
+        )
     )
     accepted_samples: list[DatasetSampleInfo] = []
     distance_rejected_samples: list[DatasetSampleInfo] = []
     for sample in base_accepted_samples:
+        if args.argmax_diagnostic_only:
+            accepted_samples.append(sample)
+            continue
         allowed_distance = (
             maximum_train_distance if sample.capture_split == "train" else 0
         )
@@ -1501,7 +1645,12 @@ def run_training(args: argparse.Namespace) -> None:
         and sample.positive_argmax_distance == 1
         for sample in accepted_samples
     )
-    if relaxed_train_pool_count > strict_train_pool_count:
+    d_ge_2_train_pool_count = sum(
+        sample.capture_split == "train"
+        and sample.positive_argmax_distance >= 2
+        for sample in accepted_samples
+    )
+    if not args.argmax_diagnostic_only and relaxed_train_pool_count > strict_train_pool_count:
         raise RuntimeError(
             "한 epoch의 relaxed-d1 target 수가 strict target 수보다 많습니다: "
             f"{relaxed_train_pool_count}/{strict_train_pool_count}"
@@ -1638,6 +1787,9 @@ def run_training(args: argparse.Namespace) -> None:
         )
     else:
         print("초기 가중치: random (seed 고정)")
+    if args.rtl_fake_quant_scales is not None:
+        model.enable_rtl_fake_quant(args.rtl_fake_quant_scales)
+        print(f"RTL-aware Fake-Quant: {args.rtl_fake_quant_scales} (Q24/round-away/clamp)")
     if args.freeze_backbone:
         for layer in (model.conv1, model.conv2, model.conv3):
             for parameter in layer.parameters():
@@ -1650,6 +1802,7 @@ def run_training(args: argparse.Namespace) -> None:
             positive_margin=args.positive_margin,
             negative_margin=args.negative_margin,
             localization_label_smoothing=args.localization_label_smoothing,
+            distance_aware_neighbor_weight=args.distance_aware_neighbor_weight,
         )
         loss_description = (
             "HybridDetectionLoss("
@@ -1657,7 +1810,8 @@ def run_training(args: argparse.Namespace) -> None:
             f"score_weight={args.score_weight:g}, "
             f"positive_margin={args.positive_margin:g}, "
             f"negative_margin={args.negative_margin:g}, "
-            f"label_smoothing={args.localization_label_smoothing:g})"
+            f"label_smoothing={args.localization_label_smoothing:g}, "
+            f"distance_aware_neighbor_weight={args.distance_aware_neighbor_weight:g})"
         )
     else:
         criterion = nn.BCEWithLogitsLoss(
@@ -1726,6 +1880,8 @@ def run_training(args: argparse.Namespace) -> None:
     best_validation_metrics: Metrics | None = None
     best_epoch = 0
     epochs_without_improvement = 0
+    pareto_candidates: list[dict[str, object]] = []
+    priority_candidates: list[dict[str, object]] = []
 
     for epoch in range(1, args.epochs + 1):
         train_metrics = train_one_epoch(
@@ -1735,6 +1891,19 @@ def run_training(args: argparse.Namespace) -> None:
             optimizer,
         )
         validation_metrics = evaluate(model, validation_loader, criterion)
+        if args.selection_mode == "v06_pareto":
+            priority_candidates.append(
+                {
+                    "epoch": epoch,
+                    "metrics": validation_metrics,
+                    "state": copy.deepcopy(model.state_dict()),
+                }
+            )
+            priority_candidates.sort(
+                key=lambda record: localization_priority_key(record["metrics"]),
+                reverse=True,
+            )
+            priority_candidates = priority_candidates[:2]
         history.append(
             {
                 "epoch": epoch,
@@ -1743,39 +1912,61 @@ def run_training(args: argparse.Namespace) -> None:
             }
         )
 
-        validation_auc = (
-            validation_metrics.score_auc
-            if np.isfinite(validation_metrics.score_auc)
-            else 0.5
-        )
-        selection_score = (
-            validation_metrics.cell_accuracy
-            + args.selection_auc_weight * validation_auc
-        )
-        if best_validation_metrics is None:
-            best_selection_score = float("-inf")
+        validation_auc = finite_auc(validation_metrics)
+        if args.selection_mode == "v06_pareto":
+            dominated = any(
+                dominates_localization_pareto(record["metrics"], validation_metrics)
+                for record in pareto_candidates
+            )
+            pareto_changed = not dominated
+            if pareto_changed:
+                pareto_candidates = [
+                    record
+                    for record in pareto_candidates
+                    if not dominates_localization_pareto(
+                        validation_metrics, record["metrics"]
+                    )
+                ]
+                pareto_candidates.append(
+                    {
+                        "epoch": epoch,
+                        "metrics": validation_metrics,
+                        "state": copy.deepcopy(model.state_dict()),
+                    }
+                )
+            is_better = (
+                best_validation_metrics is None
+                or localization_priority_key(validation_metrics)
+                > localization_priority_key(best_validation_metrics)
+            )
+            selection_text = f"Pareto={len(pareto_candidates)}"
         else:
-            best_auc = (
-                best_validation_metrics.score_auc
-                if np.isfinite(best_validation_metrics.score_auc)
-                else 0.5
+            selection_score = (
+                validation_metrics.cell_accuracy
+                + args.selection_auc_weight * validation_auc
             )
-            best_selection_score = (
-                best_validation_metrics.cell_accuracy
-                + args.selection_auc_weight * best_auc
+            if best_validation_metrics is None:
+                best_selection_score = float("-inf")
+            else:
+                best_selection_score = (
+                    best_validation_metrics.cell_accuracy
+                    + args.selection_auc_weight * finite_auc(best_validation_metrics)
+                )
+            is_better = (
+                selection_score > best_selection_score
+                or (
+                    selection_score == best_selection_score
+                    and best_validation_metrics is not None
+                    and validation_metrics.loss < best_validation_metrics.loss
+                )
             )
-        is_better = (
-            selection_score > best_selection_score
-            or (
-                selection_score == best_selection_score
-                and best_validation_metrics is not None
-                and validation_metrics.loss < best_validation_metrics.loss
-            )
-        )
+            pareto_changed = is_better
+            selection_text = f"Select={selection_score:.4f}"
         if is_better:
             best_state = copy.deepcopy(model.state_dict())
             best_validation_metrics = validation_metrics
             best_epoch = epoch
+        if pareto_changed:
             epochs_without_improvement = 0
         else:
             epochs_without_improvement += 1
@@ -1792,7 +1983,7 @@ def run_training(args: argparse.Namespace) -> None:
                 f"ValNegScore={validation_metrics.negative_max_score_mean:.4f} "
                 f"ValMargin={validation_metrics.score_margin:.4f} "
                 f"ValAUC={validation_metrics.score_auc:.4f} "
-                f"Select={selection_score:.4f}"
+                f"{selection_text}"
             )
 
         if epochs_without_improvement >= args.patience:
@@ -1801,6 +1992,15 @@ def run_training(args: argparse.Namespace) -> None:
 
     if best_state is None or best_validation_metrics is None:
         raise RuntimeError("최적 Model을 선택하지 못했습니다.")
+
+    if args.selection_mode == "v06_pareto" and len(pareto_candidates) < 2:
+        existing_epochs = {int(record["epoch"]) for record in pareto_candidates}
+        for record in priority_candidates:
+            if int(record["epoch"]) not in existing_epochs:
+                pareto_candidates.append(record)
+                existing_epochs.add(int(record["epoch"]))
+            if len(pareto_candidates) >= 2:
+                break
 
     model.load_state_dict(best_state)
     final_validation_metrics = evaluate(model, validation_loader, criterion)
@@ -1821,14 +2021,17 @@ def run_training(args: argparse.Namespace) -> None:
             "minimum_target_event_pixels": args.min_target_event_pixels,
             "minimum_target_event_ratio": args.min_target_event_ratio,
             "require_target_positive_argmax": args.require_target_positive_argmax,
+            "argmax_diagnostic_only": args.argmax_diagnostic_only,
             "maximum_train_positive_argmax_distance": maximum_train_distance,
-            "validation_positive_argmax_distance": 0,
+            "validation_positive_argmax_distance": (
+                "diagnostic_only" if args.argmax_diagnostic_only else 0
+            ),
         },
         "training_gate_distribution": {
             "strict_d0": strict_train_pool_count,
             "relaxed_d1": relaxed_train_pool_count,
             "relaxed_per_epoch_cap": strict_train_pool_count,
-            "d_ge_2": 0,
+            "d_ge_2": d_ge_2_train_pool_count,
         },
         "samples_per_cell": args.samples_per_cell,
         "split_strategy": args.split_strategy,
@@ -1957,6 +2160,11 @@ def run_training(args: argparse.Namespace) -> None:
                 else None
             ),
             "random_init": args.random_init,
+            "rtl_fake_quant_scales": (
+                str(args.rtl_fake_quant_scales)
+                if args.rtl_fake_quant_scales is not None
+                else None
+            ),
             "freeze_backbone": args.freeze_backbone,
             "balance_train_classes": args.balance_train_classes,
             "hard_negative_top_fraction": args.hard_negative_top_fraction,
@@ -1969,9 +2177,11 @@ def run_training(args: argparse.Namespace) -> None:
                 args.min_train_target_event_ratio
             ),
             "require_target_positive_argmax": args.require_target_positive_argmax,
+            "argmax_diagnostic_only": args.argmax_diagnostic_only,
             "maximum_train_positive_argmax_distance": maximum_train_distance,
             "strict_train_target_count": strict_train_pool_count,
             "relaxed_d1_train_target_count": relaxed_train_pool_count,
+            "d_ge_2_train_target_count": d_ge_2_train_pool_count,
             "split_strategy": args.split_strategy,
             "test_evaluated": args.evaluate_test,
             "ignored_test_sample_count": ignored_test_sample_count,
@@ -1989,6 +2199,8 @@ def run_training(args: argparse.Namespace) -> None:
             "localization_label_smoothing": (
                 args.localization_label_smoothing
             ),
+            "distance_aware_neighbor_weight": args.distance_aware_neighbor_weight,
+            "selection_mode": args.selection_mode,
             "selection_auc_weight": args.selection_auc_weight,
             "augment_train_d4": args.augment_train_d4,
             "augment_train_polarity_swap": args.augment_train_polarity_swap,
@@ -2002,6 +2214,45 @@ def run_training(args: argparse.Namespace) -> None:
         "validation_metrics": asdict(final_validation_metrics),
         "test_metrics": asdict(test_metrics) if test_metrics is not None else None,
     }
+    if args.selection_mode == "v06_pareto":
+        if len(pareto_candidates) < 2:
+            raise RuntimeError("V06 Pareto 후보를 최소 2개 보존하려면 epoch가 2 이상이어야 합니다.")
+        assert args.pareto_output_dir is not None
+        args.pareto_output_dir.mkdir(parents=True, exist_ok=True)
+        pareto_candidates.sort(
+            key=lambda record: localization_priority_key(record["metrics"]),
+            reverse=True,
+        )
+        pareto_manifest_records = []
+        for rank, record in enumerate(pareto_candidates, start=1):
+            epoch = int(record["epoch"])
+            candidate_path = args.pareto_output_dir / f"pareto_{rank:02d}_epoch_{epoch:04d}.pt"
+            candidate_checkpoint = copy.deepcopy(checkpoint)
+            candidate_checkpoint["model_state_dict"] = record["state"]
+            candidate_checkpoint["training"]["best_epoch"] = epoch
+            candidate_checkpoint["training"]["selection_mode"] = "v06_pareto"
+            candidate_checkpoint["validation_metrics"] = asdict(record["metrics"])
+            temporary_candidate = candidate_path.with_suffix(candidate_path.suffix + ".tmp")
+            torch.save(candidate_checkpoint, temporary_candidate)
+            temporary_candidate.replace(candidate_path)
+            pareto_manifest_records.append(
+                {
+                    "rank": rank,
+                    "epoch": epoch,
+                    "checkpoint": str(candidate_path),
+                    "validation_metrics": asdict(record["metrics"]),
+                }
+            )
+        write_json(
+            args.pareto_output_dir / "pareto_manifest.json",
+            {
+                "selection_mode": "v06_pareto",
+                "weighted_sum_used": False,
+                "final_selection_pending_int8_validation": True,
+                "candidate_count": len(pareto_manifest_records),
+                "candidates": pareto_manifest_records,
+            },
+        )
     args.output_model.parent.mkdir(parents=True, exist_ok=True)
     temporary_model_path = args.output_model.with_suffix(
         args.output_model.suffix + ".tmp"
@@ -2034,9 +2285,11 @@ def run_training(args: argparse.Namespace) -> None:
                 args.min_train_target_event_ratio
             ),
             "require_target_positive_argmax": args.require_target_positive_argmax,
+            "argmax_diagnostic_only": args.argmax_diagnostic_only,
             "maximum_train_positive_argmax_distance": maximum_train_distance,
             "strict_train_target_count": strict_train_pool_count,
             "relaxed_d1_train_target_count": relaxed_train_pool_count,
+            "d_ge_2_train_target_count": d_ge_2_train_pool_count,
             "split_strategy": args.split_strategy,
             "test_evaluated": args.evaluate_test,
             "ignored_test_sample_count": ignored_test_sample_count,
@@ -2053,6 +2306,13 @@ def run_training(args: argparse.Namespace) -> None:
             "localization_label_smoothing": (
                 args.localization_label_smoothing
             ),
+            "distance_aware_neighbor_weight": args.distance_aware_neighbor_weight,
+            "rtl_fake_quant_scales": (
+                str(args.rtl_fake_quant_scales)
+                if args.rtl_fake_quant_scales is not None
+                else None
+            ),
+            "selection_mode": args.selection_mode,
             "selection_auc_weight": args.selection_auc_weight,
             "augment_train_d4": args.augment_train_d4,
             "augment_train_polarity_swap": args.augment_train_polarity_swap,
@@ -2248,10 +2508,43 @@ def parse_args() -> argparse.Namespace:
         help="Train 위치 Cross Entropy의 label smoothing (Validation/Test 불변)",
     )
     parser.add_argument(
+        "--distance-aware-neighbor-weight",
+        type=float,
+        default=0.0,
+        help=(
+            "V06 Training-only soft label: 정답 Cell=1, Chebyshev d=1 인접 Cell에 "
+            "줄 상대 weight(0이면 exact one-hot). 출력과 Validation label은 불변."
+        ),
+    )
+    parser.add_argument(
+        "--rtl-fake-quant-scales",
+        type=Path,
+        default=None,
+        help=(
+            "고정 activation scale JSON으로 Weight [-127,127], Q24, "
+            "round-away-from-zero, layer clamp를 학습 forward에 적용"
+        ),
+    )
+    parser.add_argument(
         "--selection-auc-weight",
         type=float,
         default=DEFAULT_SELECTION_AUC_WEIGHT,
         help="Validation checkpoint 선택에서 score AUC에 주는 가중치",
+    )
+    parser.add_argument(
+        "--selection-mode",
+        choices=("weighted", "v06_pareto"),
+        default="weighted",
+        help=(
+            "v06_pareto는 정확도/MAE/AUC/Loss 비지배 checkpoint를 보존하고 "
+            "INT8 Validation 전 최종 선택을 미룬다."
+        ),
+    )
+    parser.add_argument(
+        "--pareto-output-dir",
+        type=Path,
+        default=None,
+        help="v06_pareto checkpoint와 manifest를 보존할 전용 디렉터리",
     )
     parser.add_argument("--min-active-pixels", type=int, default=5)
     parser.add_argument(
@@ -2281,9 +2574,18 @@ def parse_args() -> argparse.Namespace:
         default=DEFAULT_REQUIRE_TARGET_POSITIVE_ARGMAX,
     )
     parser.add_argument(
+        "--argmax-diagnostic-only",
+        action=argparse.BooleanOptionalAction,
+        default=False,
+        help=(
+            "V06: Positive Energy Argmax 거리를 Train/Validation 저장·학습 Gate에서 "
+            "제외하고 d=0..7 진단 분포로만 기록"
+        ),
+    )
+    parser.add_argument(
         "--max-train-positive-argmax-distance",
         type=int,
-        choices=(0, 1, 2, 3),
+        choices=tuple(range(8)),
         default=0,
         help=(
             "Train에만 허용할 Positive Argmax Chebyshev 거리. Validation/Test는 "
@@ -2423,8 +2725,23 @@ def parse_args() -> argparse.Namespace:
         parser.error("Score margin은 0 이상이어야 합니다.")
     if args.selection_auc_weight < 0:
         parser.error("--selection-auc-weight는 0 이상이어야 합니다.")
+    if args.selection_mode == "v06_pareto":
+        if args.epochs < 2:
+            parser.error("v06_pareto는 최소 2 epoch가 필요합니다.")
+        if args.pareto_output_dir is None:
+            parser.error("v06_pareto에는 --pareto-output-dir가 필요합니다.")
+    elif args.pareto_output_dir is not None:
+        parser.error("--pareto-output-dir는 --selection-mode v06_pareto에서만 사용합니다.")
     if not 0.0 <= args.localization_label_smoothing < 1.0:
         parser.error("--localization-label-smoothing은 0 이상 1 미만이어야 합니다.")
+    if not 0.0 <= args.distance_aware_neighbor_weight < 1.0:
+        parser.error("--distance-aware-neighbor-weight는 0 이상 1 미만이어야 합니다.")
+    if args.loss != "hybrid" and args.distance_aware_neighbor_weight > 0.0:
+        parser.error("distance-aware soft label은 --loss hybrid에서만 지원합니다.")
+    if args.rtl_fake_quant_scales is not None and not args.rtl_fake_quant_scales.is_file():
+        parser.error(f"RTL Fake-Quant scale 파일이 없습니다: {args.rtl_fake_quant_scales}")
+    if args.argmax_diagnostic_only and args.require_target_positive_argmax:
+        parser.error("--argmax-diagnostic-only와 --require-target-positive-argmax는 함께 쓸 수 없습니다.")
     if args.synthetic_target_count < 0:
         parser.error("--synthetic-target-count는 0 이상이어야 합니다.")
     if not 0.0 <= args.synthetic_min_target_event_ratio <= 1.0:
