@@ -1,0 +1,97 @@
+{
+  "document_id": "B_TO_A_V06_BOUNDARY_TRAINING_CR_REQUEST_001",
+  "document_draft_sha256": "1722857f0946b37f5157414a85b5560e4a7d1b5cde25eed2341a74511a8f2164",
+  "verified_at_kst": "2026-08-29T20:42:02+09:00",
+  "status": "B_VERIFIED_A_APPROVAL_PENDING",
+  "experiment_id": "E3_BOUNDARY_X1_FP32",
+  "approved_to_train": false,
+  "approval_document_expected": "A_TO_B_V06_BOUNDARY_TRAINING_APPROVAL_001.md",
+  "approval_document_present": false,
+  "training_started": false,
+  "external_test_540_access_count": 0,
+  "frozen_inputs": {
+    "dataset_manifest": {
+      "path": "results/v06_same_day/dataset_manifest.json",
+      "sha256": "519f254ad1117b845ecce62accabc0f2d05897f9cceac45ef6fcef4c45f2b895",
+      "match": true
+    },
+    "frozen_split": {
+      "path": "results/v06_same_day/frozen_split.json",
+      "sha256": "85881a95914736f777c6f0f892d9749fcf7fb0c29422b2d87e7139e23c4b2bec",
+      "match": true,
+      "test_evaluated": false,
+      "external_test_used": false
+    },
+    "color_mask_config": {
+      "path": "configs/color_masked_event_v01.json",
+      "sha256": "379a19068efc7e70db3d6f781006a7c526cda94af55e74b9188b5ffa510c51eb",
+      "match": true
+    },
+    "init_checkpoint": {
+      "path": "weights/tiny_cnn_fp32_model_v03.pt",
+      "sha256": "7592abb6ee06a3b41650e8013aefc4f4dcfbb556d1fc3cc66e7e185ab627ff53",
+      "match_e2_init": true
+    },
+    "e2_checkpoint_reference": {
+      "path": "results/v06_same_day/e2_mask_x1_checkpoint.pt",
+      "sha256": "849667c5928c1c40a6e1859fc3b4309e7c46b883ffc648ae1f8b60189ab041f2",
+      "match": true
+    }
+  },
+  "source_metrics_verified": {
+    "validation_sample_count": 1128,
+    "exact_correct_count": 1010,
+    "exact_cell_accuracy": 0.8953900709219859,
+    "required_correct_count_for_90_percent": 1016,
+    "additional_correct_required": 6,
+    "pixel_error_median_px": 0.0,
+    "pixel_error_p95_px": 8.0,
+    "d_cell_histogram": {
+      "0": 1010,
+      "1": 118,
+      ">=2": 0
+    },
+    "wrong_direction_histogram": {
+      "vertical": 89,
+      "horizontal": 26,
+      "diagonal": 3
+    },
+    "color_gate_tpr": 0.9958333333333333,
+    "color_gate_fpr": 0.0,
+    "all_match_source_json_csv": true
+  },
+  "implementation_verified": {
+    "train_py_path": "ai/train.py",
+    "train_py_sha256": "37df9d59c67f4a65b58e61d0b7ced776902075bf276d86e5f9e795200c457ba7",
+    "cli_option_exists": true,
+    "weight_range_validation_exists": true,
+    "hybrid_loss_only_guard_exists": true,
+    "exact_weight_is_1_0": true,
+    "d1_relative_weight_is_0_25": true,
+    "per_sample_normalization_exists": true,
+    "training_target_only": true,
+    "exact_validation_unchanged": true,
+    "train_self_test_pass": true
+  },
+  "planned_command": {
+    "path": "handoff/B_TO_A_V06_BOUNDARY_TRAINING_COMMAND_001.txt",
+    "sha256": "b2f05e4df898e73e561c274557f3c1b5299a4693d1f1bf396547f0aa6d838e06",
+    "candidate_count": 1,
+    "training_behavior_changes_from_e2": [
+      "distance_aware_neighbor_weight: 0.0 -> 0.25"
+    ],
+    "artifact_output_paths_changed_for_e3_namespace": true,
+    "no_evaluate_test_present": true,
+    "forbidden_external_test_path_present": false
+  },
+  "checklist": {
+    "document_numbers_match_original_evidence": true,
+    "single_training_variable_change_only": true,
+    "same_init_seed_split_mask_and_other_training_settings": true,
+    "final_evaluation_remains_exact_cell_accuracy": true,
+    "external_test_not_used": true,
+    "no_training_before_a_approval": true,
+    "stop_without_additional_candidate_on_failure": true
+  },
+  "conclusion": "The CR request is verified and ready to submit to A. E3 execution remains blocked until the separate written A approval document is received."
+}
