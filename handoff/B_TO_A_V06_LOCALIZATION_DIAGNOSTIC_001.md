@@ -217,7 +217,9 @@ results/v06_localization_diagnostic/manifest.json
 
 추가 재현 근거는 `dataset_inventory.json`, `implementation_consistency.json`,
 `score_threshold_diagnostic.json`, `decision.json`에 있다. 실행 당시 공개 HEAD는
-`f7790439f20d630a9c9adba3a9fdf461090023bf`이며 본 V06 변경은 아직 미커밋 상태다.
+`f7790439f20d630a9c9adba3a9fdf461090023bf`였고 진단 Manifest의 dirty 상태는 그
+실행 시점을 보존한다. V06 코드·R0~R3 결과·필수 진단 근거를 처음 묶은 재현 기준
+커밋은 `3f48bc0`이다.
 
 ## 12. 최종 한 줄 회신
 
