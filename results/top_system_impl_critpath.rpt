@@ -1,0 +1,352 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+----------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2024.2 (lin64) Build 5239630 Fri Nov 08 22:34:34 MST 2024
+| Date         : Sun Aug 30 01:36:28 2026
+| Host         : nslee-MS-7E25 running 64-bit Ubuntu 24.04.4 LTS
+| Command      : report_timing -delay_type max -max_paths 5 -file /home/nslee/workspace_ondevice_3/NPU_Project/results/top_system_impl_critpath.rpt
+| Design       : top_system
+| Device       : 7z020-clg400
+| Speed File   : -1  PRODUCTION 1.12 2019-11-22
+| Design State : Routed
+----------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             1.059ns  (required time - arrival time)
+  Source:                 u_npu/u_ctrl/cfg_s2_reg/C
+                            (rising edge-triggered cell FDRE clocked by s_axi_aclk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_npu/u_dp/u_buf0/mem_reg_1/ADDRBWRADDR[11]
+                            (rising edge-triggered cell RAMB36E1 clocked by s_axi_aclk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             s_axi_aclk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (s_axi_aclk rise@10.000ns - s_axi_aclk rise@0.000ns)
+  Data Path Delay:        8.083ns  (logic 3.012ns (37.264%)  route 5.071ns (62.736%))
+  Logic Levels:           8  (CARRY4=3 LUT2=1 LUT3=1 LUT5=2 LUT6=1)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 10.924 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.973ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock s_axi_aclk rise edge)
+                                                      0.000     0.000 r  
+                                                      0.000     0.000 r  s_axi_aclk (IN)
+                         net (fo=893, unset)          0.973     0.973    u_npu/u_ctrl/s_axi_aclk
+    SLICE_X14Y22         FDRE                                         r  u_npu/u_ctrl/cfg_s2_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X14Y22         FDRE (Prop_fdre_C_Q)         0.518     1.491 r  u_npu/u_ctrl/cfg_s2_reg/Q
+                         net (fo=71, routed)          1.088     2.579    u_npu/u_dp/u_conv/p_lo2_reg[7]
+    SLICE_X14Y17         LUT5 (Prop_lut5_I3_O)        0.124     2.703 r  u_npu/u_dp/u_conv/iy_carry_i_7/O
+                         net (fo=1, routed)           0.000     2.703    u_npu/u_dp/u_conv/iy_carry_i_7_n_0
+    SLICE_X14Y17         CARRY4 (Prop_carry4_S[1]_O[3])
+                                                      0.643     3.346 r  u_npu/u_dp/u_conv/iy_carry/O[3]
+                         net (fo=8, routed)           0.753     4.099    u_npu/u_dp/u_conv/O[1]
+    SLICE_X13Y14         LUT6 (Prop_lut6_I3_O)        0.307     4.406 r  u_npu/u_dp/u_conv/act_raddr__0_carry__1_i_12/O
+                         net (fo=3, routed)           0.457     4.863    u_npu/u_ctrl/act_raddr__0_carry__1_i_8
+    SLICE_X13Y14         LUT5 (Prop_lut5_I4_O)        0.124     4.987 r  u_npu/u_ctrl/act_raddr__0_carry__0_i_15/O
+                         net (fo=2, routed)           0.413     5.400    u_npu/u_ctrl/act_raddr__0_carry__0_i_15_n_0
+    SLICE_X13Y14         LUT3 (Prop_lut3_I2_O)        0.124     5.524 r  u_npu/u_ctrl/act_raddr__0_carry__0_i_3/O
+                         net (fo=2, routed)           0.660     6.184    u_npu/u_dp/u_conv/mem_reg_1_1[0]
+    SLICE_X15Y14         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.507     6.691 r  u_npu/u_dp/u_conv/act_raddr__0_carry__0/CO[3]
+                         net (fo=1, routed)           0.000     6.691    u_npu/u_dp/u_conv/act_raddr__0_carry__0_n_0
+    SLICE_X15Y15         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.334     7.025 r  u_npu/u_dp/u_conv/act_raddr__0_carry__1/O[1]
+                         net (fo=3, routed)           0.821     7.846    u_npu/u_dp/u_conv/raddr[9]
+    SLICE_X19Y14         LUT2 (Prop_lut2_I0_O)        0.331     8.177 r  u_npu/u_dp/u_conv/mem_reg_0_i_18/O
+                         net (fo=2, routed)           0.878     9.056    u_npu/u_dp/u_buf0/raddr[9]
+    RAMB36_X1Y4          RAMB36E1                                     r  u_npu/u_dp/u_buf0/mem_reg_1/ADDRBWRADDR[11]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock s_axi_aclk rise edge)
+                                                     10.000    10.000 r  
+                                                      0.000    10.000 r  s_axi_aclk (IN)
+                         net (fo=893, unset)          0.924    10.924    u_npu/u_dp/u_buf0/s_axi_aclk
+    RAMB36_X1Y4          RAMB36E1                                     r  u_npu/u_dp/u_buf0/mem_reg_1/CLKBWRCLK
+                         clock pessimism              0.000    10.924    
+                         clock uncertainty           -0.035    10.889    
+    RAMB36_X1Y4          RAMB36E1 (Setup_ramb36e1_CLKBWRCLK_ADDRBWRADDR[11])
+                                                     -0.774    10.115    u_npu/u_dp/u_buf0/mem_reg_1
+  -------------------------------------------------------------------
+                         required time                         10.115    
+                         arrival time                          -9.056    
+  -------------------------------------------------------------------
+                         slack                                  1.059    
+
+Slack (MET) :             1.186ns  (required time - arrival time)
+  Source:                 u_npu/u_ctrl/cfg_s2_reg/C
+                            (rising edge-triggered cell FDRE clocked by s_axi_aclk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_npu/u_dp/u_buf0/mem_reg_1/ADDRBWRADDR[12]
+                            (rising edge-triggered cell RAMB36E1 clocked by s_axi_aclk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             s_axi_aclk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (s_axi_aclk rise@10.000ns - s_axi_aclk rise@0.000ns)
+  Data Path Delay:        7.961ns  (logic 2.884ns (36.227%)  route 5.077ns (63.773%))
+  Logic Levels:           8  (CARRY4=3 LUT2=1 LUT3=1 LUT5=2 LUT6=1)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 10.924 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.973ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock s_axi_aclk rise edge)
+                                                      0.000     0.000 r  
+                                                      0.000     0.000 r  s_axi_aclk (IN)
+                         net (fo=893, unset)          0.973     0.973    u_npu/u_ctrl/s_axi_aclk
+    SLICE_X14Y22         FDRE                                         r  u_npu/u_ctrl/cfg_s2_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X14Y22         FDRE (Prop_fdre_C_Q)         0.518     1.491 r  u_npu/u_ctrl/cfg_s2_reg/Q
+                         net (fo=71, routed)          1.088     2.579    u_npu/u_dp/u_conv/p_lo2_reg[7]
+    SLICE_X14Y17         LUT5 (Prop_lut5_I3_O)        0.124     2.703 r  u_npu/u_dp/u_conv/iy_carry_i_7/O
+                         net (fo=1, routed)           0.000     2.703    u_npu/u_dp/u_conv/iy_carry_i_7_n_0
+    SLICE_X14Y17         CARRY4 (Prop_carry4_S[1]_O[3])
+                                                      0.643     3.346 r  u_npu/u_dp/u_conv/iy_carry/O[3]
+                         net (fo=8, routed)           0.753     4.099    u_npu/u_dp/u_conv/O[1]
+    SLICE_X13Y14         LUT6 (Prop_lut6_I3_O)        0.307     4.406 r  u_npu/u_dp/u_conv/act_raddr__0_carry__1_i_12/O
+                         net (fo=3, routed)           0.457     4.863    u_npu/u_ctrl/act_raddr__0_carry__1_i_8
+    SLICE_X13Y14         LUT5 (Prop_lut5_I4_O)        0.124     4.987 r  u_npu/u_ctrl/act_raddr__0_carry__0_i_15/O
+                         net (fo=2, routed)           0.413     5.400    u_npu/u_ctrl/act_raddr__0_carry__0_i_15_n_0
+    SLICE_X13Y14         LUT3 (Prop_lut3_I2_O)        0.124     5.524 r  u_npu/u_ctrl/act_raddr__0_carry__0_i_3/O
+                         net (fo=2, routed)           0.660     6.184    u_npu/u_dp/u_conv/mem_reg_1_1[0]
+    SLICE_X15Y14         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.507     6.691 r  u_npu/u_dp/u_conv/act_raddr__0_carry__0/CO[3]
+                         net (fo=1, routed)           0.000     6.691    u_npu/u_dp/u_conv/act_raddr__0_carry__0_n_0
+    SLICE_X15Y15         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.239     6.930 r  u_npu/u_dp/u_conv/act_raddr__0_carry__1/O[2]
+                         net (fo=3, routed)           0.762     7.692    u_npu/u_dp/u_conv/raddr[10]
+    SLICE_X21Y16         LUT2 (Prop_lut2_I0_O)        0.298     7.990 r  u_npu/u_dp/u_conv/mem_reg_0_i_17/O
+                         net (fo=2, routed)           0.944     8.934    u_npu/u_dp/u_buf0/raddr[10]
+    RAMB36_X1Y4          RAMB36E1                                     r  u_npu/u_dp/u_buf0/mem_reg_1/ADDRBWRADDR[12]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock s_axi_aclk rise edge)
+                                                     10.000    10.000 r  
+                                                      0.000    10.000 r  s_axi_aclk (IN)
+                         net (fo=893, unset)          0.924    10.924    u_npu/u_dp/u_buf0/s_axi_aclk
+    RAMB36_X1Y4          RAMB36E1                                     r  u_npu/u_dp/u_buf0/mem_reg_1/CLKBWRCLK
+                         clock pessimism              0.000    10.924    
+                         clock uncertainty           -0.035    10.889    
+    RAMB36_X1Y4          RAMB36E1 (Setup_ramb36e1_CLKBWRCLK_ADDRBWRADDR[12])
+                                                     -0.769    10.120    u_npu/u_dp/u_buf0/mem_reg_1
+  -------------------------------------------------------------------
+                         required time                         10.120    
+                         arrival time                          -8.934    
+  -------------------------------------------------------------------
+                         slack                                  1.186    
+
+Slack (MET) :             1.267ns  (required time - arrival time)
+  Source:                 u_npu/u_ctrl/cfg_s2_reg/C
+                            (rising edge-triggered cell FDRE clocked by s_axi_aclk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_npu/u_dp/u_buf0/mem_reg_0/ADDRBWRADDR[11]
+                            (rising edge-triggered cell RAMB36E1 clocked by s_axi_aclk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             s_axi_aclk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (s_axi_aclk rise@10.000ns - s_axi_aclk rise@0.000ns)
+  Data Path Delay:        7.875ns  (logic 3.012ns (38.248%)  route 4.863ns (61.752%))
+  Logic Levels:           8  (CARRY4=3 LUT2=1 LUT3=1 LUT5=2 LUT6=1)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 10.924 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.973ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock s_axi_aclk rise edge)
+                                                      0.000     0.000 r  
+                                                      0.000     0.000 r  s_axi_aclk (IN)
+                         net (fo=893, unset)          0.973     0.973    u_npu/u_ctrl/s_axi_aclk
+    SLICE_X14Y22         FDRE                                         r  u_npu/u_ctrl/cfg_s2_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X14Y22         FDRE (Prop_fdre_C_Q)         0.518     1.491 r  u_npu/u_ctrl/cfg_s2_reg/Q
+                         net (fo=71, routed)          1.088     2.579    u_npu/u_dp/u_conv/p_lo2_reg[7]
+    SLICE_X14Y17         LUT5 (Prop_lut5_I3_O)        0.124     2.703 r  u_npu/u_dp/u_conv/iy_carry_i_7/O
+                         net (fo=1, routed)           0.000     2.703    u_npu/u_dp/u_conv/iy_carry_i_7_n_0
+    SLICE_X14Y17         CARRY4 (Prop_carry4_S[1]_O[3])
+                                                      0.643     3.346 r  u_npu/u_dp/u_conv/iy_carry/O[3]
+                         net (fo=8, routed)           0.753     4.099    u_npu/u_dp/u_conv/O[1]
+    SLICE_X13Y14         LUT6 (Prop_lut6_I3_O)        0.307     4.406 r  u_npu/u_dp/u_conv/act_raddr__0_carry__1_i_12/O
+                         net (fo=3, routed)           0.457     4.863    u_npu/u_ctrl/act_raddr__0_carry__1_i_8
+    SLICE_X13Y14         LUT5 (Prop_lut5_I4_O)        0.124     4.987 r  u_npu/u_ctrl/act_raddr__0_carry__0_i_15/O
+                         net (fo=2, routed)           0.413     5.400    u_npu/u_ctrl/act_raddr__0_carry__0_i_15_n_0
+    SLICE_X13Y14         LUT3 (Prop_lut3_I2_O)        0.124     5.524 r  u_npu/u_ctrl/act_raddr__0_carry__0_i_3/O
+                         net (fo=2, routed)           0.660     6.184    u_npu/u_dp/u_conv/mem_reg_1_1[0]
+    SLICE_X15Y14         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.507     6.691 r  u_npu/u_dp/u_conv/act_raddr__0_carry__0/CO[3]
+                         net (fo=1, routed)           0.000     6.691    u_npu/u_dp/u_conv/act_raddr__0_carry__0_n_0
+    SLICE_X15Y15         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.334     7.025 r  u_npu/u_dp/u_conv/act_raddr__0_carry__1/O[1]
+                         net (fo=3, routed)           0.821     7.846    u_npu/u_dp/u_conv/raddr[9]
+    SLICE_X19Y14         LUT2 (Prop_lut2_I0_O)        0.331     8.177 r  u_npu/u_dp/u_conv/mem_reg_0_i_18/O
+                         net (fo=2, routed)           0.670     8.848    u_npu/u_dp/u_buf0/raddr[9]
+    RAMB36_X1Y3          RAMB36E1                                     r  u_npu/u_dp/u_buf0/mem_reg_0/ADDRBWRADDR[11]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock s_axi_aclk rise edge)
+                                                     10.000    10.000 r  
+                                                      0.000    10.000 r  s_axi_aclk (IN)
+                         net (fo=893, unset)          0.924    10.924    u_npu/u_dp/u_buf0/s_axi_aclk
+    RAMB36_X1Y3          RAMB36E1                                     r  u_npu/u_dp/u_buf0/mem_reg_0/CLKBWRCLK
+                         clock pessimism              0.000    10.924    
+                         clock uncertainty           -0.035    10.889    
+    RAMB36_X1Y3          RAMB36E1 (Setup_ramb36e1_CLKBWRCLK_ADDRBWRADDR[11])
+                                                     -0.774    10.115    u_npu/u_dp/u_buf0/mem_reg_0
+  -------------------------------------------------------------------
+                         required time                         10.115    
+                         arrival time                          -8.848    
+  -------------------------------------------------------------------
+                         slack                                  1.267    
+
+Slack (MET) :             1.330ns  (required time - arrival time)
+  Source:                 u_npu/u_ctrl/cfg_s2_reg/C
+                            (rising edge-triggered cell FDRE clocked by s_axi_aclk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_npu/u_dp/u_buf0/mem_reg_1/ADDRBWRADDR[13]
+                            (rising edge-triggered cell RAMB36E1 clocked by s_axi_aclk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             s_axi_aclk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (s_axi_aclk rise@10.000ns - s_axi_aclk rise@0.000ns)
+  Data Path Delay:        7.812ns  (logic 2.992ns (38.299%)  route 4.820ns (61.701%))
+  Logic Levels:           8  (CARRY4=3 LUT2=1 LUT3=1 LUT5=2 LUT6=1)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 10.924 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.973ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock s_axi_aclk rise edge)
+                                                      0.000     0.000 r  
+                                                      0.000     0.000 r  s_axi_aclk (IN)
+                         net (fo=893, unset)          0.973     0.973    u_npu/u_ctrl/s_axi_aclk
+    SLICE_X14Y22         FDRE                                         r  u_npu/u_ctrl/cfg_s2_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X14Y22         FDRE (Prop_fdre_C_Q)         0.518     1.491 r  u_npu/u_ctrl/cfg_s2_reg/Q
+                         net (fo=71, routed)          1.088     2.579    u_npu/u_dp/u_conv/p_lo2_reg[7]
+    SLICE_X14Y17         LUT5 (Prop_lut5_I3_O)        0.124     2.703 r  u_npu/u_dp/u_conv/iy_carry_i_7/O
+                         net (fo=1, routed)           0.000     2.703    u_npu/u_dp/u_conv/iy_carry_i_7_n_0
+    SLICE_X14Y17         CARRY4 (Prop_carry4_S[1]_O[3])
+                                                      0.643     3.346 r  u_npu/u_dp/u_conv/iy_carry/O[3]
+                         net (fo=8, routed)           0.753     4.099    u_npu/u_dp/u_conv/O[1]
+    SLICE_X13Y14         LUT6 (Prop_lut6_I3_O)        0.307     4.406 r  u_npu/u_dp/u_conv/act_raddr__0_carry__1_i_12/O
+                         net (fo=3, routed)           0.457     4.863    u_npu/u_ctrl/act_raddr__0_carry__1_i_8
+    SLICE_X13Y14         LUT5 (Prop_lut5_I4_O)        0.124     4.987 r  u_npu/u_ctrl/act_raddr__0_carry__0_i_15/O
+                         net (fo=2, routed)           0.413     5.400    u_npu/u_ctrl/act_raddr__0_carry__0_i_15_n_0
+    SLICE_X13Y14         LUT3 (Prop_lut3_I2_O)        0.124     5.524 r  u_npu/u_ctrl/act_raddr__0_carry__0_i_3/O
+                         net (fo=2, routed)           0.660     6.184    u_npu/u_dp/u_conv/mem_reg_1_1[0]
+    SLICE_X15Y14         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.507     6.691 r  u_npu/u_dp/u_conv/act_raddr__0_carry__0/CO[3]
+                         net (fo=1, routed)           0.000     6.691    u_npu/u_dp/u_conv/act_raddr__0_carry__0_n_0
+    SLICE_X15Y15         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.313     7.004 r  u_npu/u_dp/u_conv/act_raddr__0_carry__1/O[3]
+                         net (fo=3, routed)           0.786     7.790    u_npu/u_dp/u_conv/raddr[11]
+    SLICE_X21Y16         LUT2 (Prop_lut2_I0_O)        0.332     8.122 r  u_npu/u_dp/u_conv/mem_reg_0_i_16/O
+                         net (fo=2, routed)           0.663     8.785    u_npu/u_dp/u_buf0/raddr[11]
+    RAMB36_X1Y4          RAMB36E1                                     r  u_npu/u_dp/u_buf0/mem_reg_1/ADDRBWRADDR[13]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock s_axi_aclk rise edge)
+                                                     10.000    10.000 r  
+                                                      0.000    10.000 r  s_axi_aclk (IN)
+                         net (fo=893, unset)          0.924    10.924    u_npu/u_dp/u_buf0/s_axi_aclk
+    RAMB36_X1Y4          RAMB36E1                                     r  u_npu/u_dp/u_buf0/mem_reg_1/CLKBWRCLK
+                         clock pessimism              0.000    10.924    
+                         clock uncertainty           -0.035    10.889    
+    RAMB36_X1Y4          RAMB36E1 (Setup_ramb36e1_CLKBWRCLK_ADDRBWRADDR[13])
+                                                     -0.774    10.115    u_npu/u_dp/u_buf0/mem_reg_1
+  -------------------------------------------------------------------
+                         required time                         10.115    
+                         arrival time                          -8.785    
+  -------------------------------------------------------------------
+                         slack                                  1.330    
+
+Slack (MET) :             1.366ns  (required time - arrival time)
+  Source:                 u_npu/u_ctrl/cfg_s2_reg/C
+                            (rising edge-triggered cell FDRE clocked by s_axi_aclk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_npu/u_dp/u_buf0/mem_reg_0/ADDRBWRADDR[12]
+                            (rising edge-triggered cell RAMB36E1 clocked by s_axi_aclk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             s_axi_aclk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (s_axi_aclk rise@10.000ns - s_axi_aclk rise@0.000ns)
+  Data Path Delay:        7.781ns  (logic 2.884ns (37.065%)  route 4.897ns (62.935%))
+  Logic Levels:           8  (CARRY4=3 LUT2=1 LUT3=1 LUT5=2 LUT6=1)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 10.924 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.973ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock s_axi_aclk rise edge)
+                                                      0.000     0.000 r  
+                                                      0.000     0.000 r  s_axi_aclk (IN)
+                         net (fo=893, unset)          0.973     0.973    u_npu/u_ctrl/s_axi_aclk
+    SLICE_X14Y22         FDRE                                         r  u_npu/u_ctrl/cfg_s2_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X14Y22         FDRE (Prop_fdre_C_Q)         0.518     1.491 r  u_npu/u_ctrl/cfg_s2_reg/Q
+                         net (fo=71, routed)          1.088     2.579    u_npu/u_dp/u_conv/p_lo2_reg[7]
+    SLICE_X14Y17         LUT5 (Prop_lut5_I3_O)        0.124     2.703 r  u_npu/u_dp/u_conv/iy_carry_i_7/O
+                         net (fo=1, routed)           0.000     2.703    u_npu/u_dp/u_conv/iy_carry_i_7_n_0
+    SLICE_X14Y17         CARRY4 (Prop_carry4_S[1]_O[3])
+                                                      0.643     3.346 r  u_npu/u_dp/u_conv/iy_carry/O[3]
+                         net (fo=8, routed)           0.753     4.099    u_npu/u_dp/u_conv/O[1]
+    SLICE_X13Y14         LUT6 (Prop_lut6_I3_O)        0.307     4.406 r  u_npu/u_dp/u_conv/act_raddr__0_carry__1_i_12/O
+                         net (fo=3, routed)           0.457     4.863    u_npu/u_ctrl/act_raddr__0_carry__1_i_8
+    SLICE_X13Y14         LUT5 (Prop_lut5_I4_O)        0.124     4.987 r  u_npu/u_ctrl/act_raddr__0_carry__0_i_15/O
+                         net (fo=2, routed)           0.413     5.400    u_npu/u_ctrl/act_raddr__0_carry__0_i_15_n_0
+    SLICE_X13Y14         LUT3 (Prop_lut3_I2_O)        0.124     5.524 r  u_npu/u_ctrl/act_raddr__0_carry__0_i_3/O
+                         net (fo=2, routed)           0.660     6.184    u_npu/u_dp/u_conv/mem_reg_1_1[0]
+    SLICE_X15Y14         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.507     6.691 r  u_npu/u_dp/u_conv/act_raddr__0_carry__0/CO[3]
+                         net (fo=1, routed)           0.000     6.691    u_npu/u_dp/u_conv/act_raddr__0_carry__0_n_0
+    SLICE_X15Y15         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.239     6.930 r  u_npu/u_dp/u_conv/act_raddr__0_carry__1/O[2]
+                         net (fo=3, routed)           0.762     7.692    u_npu/u_dp/u_conv/raddr[10]
+    SLICE_X21Y16         LUT2 (Prop_lut2_I0_O)        0.298     7.990 r  u_npu/u_dp/u_conv/mem_reg_0_i_17/O
+                         net (fo=2, routed)           0.764     8.754    u_npu/u_dp/u_buf0/raddr[10]
+    RAMB36_X1Y3          RAMB36E1                                     r  u_npu/u_dp/u_buf0/mem_reg_0/ADDRBWRADDR[12]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock s_axi_aclk rise edge)
+                                                     10.000    10.000 r  
+                                                      0.000    10.000 r  s_axi_aclk (IN)
+                         net (fo=893, unset)          0.924    10.924    u_npu/u_dp/u_buf0/s_axi_aclk
+    RAMB36_X1Y3          RAMB36E1                                     r  u_npu/u_dp/u_buf0/mem_reg_0/CLKBWRCLK
+                         clock pessimism              0.000    10.924    
+                         clock uncertainty           -0.035    10.889    
+    RAMB36_X1Y3          RAMB36E1 (Setup_ramb36e1_CLKBWRCLK_ADDRBWRADDR[12])
+                                                     -0.769    10.120    u_npu/u_dp/u_buf0/mem_reg_0
+  -------------------------------------------------------------------
+                         required time                         10.120    
+                         arrival time                          -8.754    
+  -------------------------------------------------------------------
+                         slack                                  1.366    
+
+
+
+

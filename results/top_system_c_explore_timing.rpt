@@ -1,0 +1,460 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2024.2 (lin64) Build 5239630 Fri Nov 08 22:34:34 MST 2024
+| Date         : Thu Aug 27 12:33:59 2026
+| Host         : nslee-MS-7E25 running 64-bit Ubuntu 24.04.4 LTS
+| Command      : report_timing_summary -delay_type min_max -file /home/nslee/workspace_ondevice_3/NPU_Project/results/top_system_c_explore_timing.rpt
+| Design       : top_system_c
+| Device       : 7z020-clg400
+| Speed File   : -1  PRODUCTION 1.12 2019-11-22
+| Design State : Physopt postRoute
+------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Summary Report
+
+------------------------------------------------------------------------------------------------
+| Timer Settings
+| --------------
+------------------------------------------------------------------------------------------------
+
+  Enable Multi Corner Analysis               :  Yes
+  Enable Pessimism Removal                   :  Yes
+  Pessimism Removal Resolution               :  Nearest Common Node
+  Enable Input Delay Default Clock           :  No
+  Enable Preset / Clear Arcs                 :  No
+  Disable Flight Delays                      :  No
+  Ignore I/O Paths                           :  No
+  Timing Early Launch at Borrowing Latches   :  No
+  Borrow Time for Max Delay Exceptions       :  Yes
+  Merge Timing Exceptions                    :  Yes
+  Inter-SLR Compensation                     :  Conservative
+
+  Corner  Analyze    Analyze    
+  Name    Max Paths  Min Paths  
+  ------  ---------  ---------  
+  Slow    Yes        Yes        
+  Fast    Yes        Yes        
+
+
+------------------------------------------------------------------------------------------------
+| Report Methodology
+| ------------------
+------------------------------------------------------------------------------------------------
+
+No report available as report_methodology has not been run prior. Run report_methodology on the current design for the summary of methodology violations.
+
+
+
+check_timing report
+
+Table of Contents
+-----------------
+1. checking no_clock (0)
+2. checking constant_clock (0)
+3. checking pulse_width_clock (0)
+4. checking unconstrained_internal_endpoints (0)
+5. checking no_input_delay (0)
+6. checking no_output_delay (55)
+7. checking multiple_clock (0)
+8. checking generated_clocks (0)
+9. checking loops (0)
+10. checking partial_input_delay (0)
+11. checking partial_output_delay (0)
+12. checking latch_loops (0)
+
+1. checking no_clock (0)
+------------------------
+ There are 0 register/latch pins with no clock.
+
+
+2. checking constant_clock (0)
+------------------------------
+ There are 0 register/latch pins with constant_clock.
+
+
+3. checking pulse_width_clock (0)
+---------------------------------
+ There are 0 register/latch pins which need pulse_width check
+
+
+4. checking unconstrained_internal_endpoints (0)
+------------------------------------------------
+ There are 0 pins that are not constrained for maximum delay.
+
+ There are 0 pins that are not constrained for maximum delay due to constant clock.
+
+
+5. checking no_input_delay (0)
+------------------------------
+ There are 0 input ports with no input delay specified.
+
+ There are 0 input ports with no input delay but user has a false path constraint.
+
+
+6. checking no_output_delay (55)
+--------------------------------
+ There are 0 ports with no output delay specified.
+
+ There are 55 ports with no output delay but user has a false path constraint (MEDIUM)
+
+ There are 0 ports with no output delay but with a timing clock defined on it or propagating through it
+
+
+7. checking multiple_clock (0)
+------------------------------
+ There are 0 register/latch pins with multiple clocks.
+
+
+8. checking generated_clocks (0)
+--------------------------------
+ There are 0 generated clocks that are not connected to a clock source.
+
+
+9. checking loops (0)
+---------------------
+ There are 0 combinational loops in the design.
+
+
+10. checking partial_input_delay (0)
+------------------------------------
+ There are 0 input ports with partial input delay specified.
+
+
+11. checking partial_output_delay (0)
+-------------------------------------
+ There are 0 ports with partial output delay specified.
+
+
+12. checking latch_loops (0)
+----------------------------
+ There are 0 combinational latch loops in the design through latch input
+
+
+
+------------------------------------------------------------------------------------------------
+| Design Timing Summary
+| ---------------------
+------------------------------------------------------------------------------------------------
+
+    WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
+    -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
+      0.035        0.000                      0                 5071        0.100        0.000                      0                 5071        4.020        0.000                       0                  1669  
+
+
+All user specified timing constraints are met.
+
+
+------------------------------------------------------------------------------------------------
+| Clock Summary
+| -------------
+------------------------------------------------------------------------------------------------
+
+Clock       Waveform(ns)       Period(ns)      Frequency(MHz)
+-----       ------------       ----------      --------------
+s_axi_aclk  {0.000 5.000}      10.000          100.000         
+
+
+------------------------------------------------------------------------------------------------
+| Intra Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+Clock             WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
+-----             -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
+s_axi_aclk          0.035        0.000                      0                 4557        0.100        0.000                      0                 4557        4.020        0.000                       0                  1669  
+
+
+------------------------------------------------------------------------------------------------
+| Inter Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+From Clock    To Clock          WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints  
+----------    --------          -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------  
+
+
+------------------------------------------------------------------------------------------------
+| Other Path Groups Table
+| -----------------------
+------------------------------------------------------------------------------------------------
+
+Path Group         From Clock         To Clock               WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints  
+----------         ----------         --------               -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------  
+**async_default**  s_axi_aclk         s_axi_aclk               0.180        0.000                      0                  514        2.567        0.000                      0                  514  
+
+
+------------------------------------------------------------------------------------------------
+| Timing Details
+| --------------
+------------------------------------------------------------------------------------------------
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  s_axi_aclk
+  To Clock:  s_axi_aclk
+
+Setup :            0  Failing Endpoints,  Worst Slack        0.035ns,  Total Violation        0.000ns
+Hold  :            0  Failing Endpoints,  Worst Slack        0.100ns,  Total Violation        0.000ns
+PW    :            0  Failing Endpoints,  Worst Slack        4.020ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             0.035ns  (required time - arrival time)
+  Source:                 q_safe_limit2_reg[1]/C
+                            (rising edge-triggered cell FDRE clocked by s_axi_aclk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_c/u_dual_head_control/u_laser_interlock/on_count_reg[4]/CE
+                            (rising edge-triggered cell FDCE clocked by s_axi_aclk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             s_axi_aclk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (s_axi_aclk rise@10.000ns - s_axi_aclk rise@0.000ns)
+  Data Path Delay:        9.712ns  (logic 3.270ns (33.671%)  route 6.442ns (66.329%))
+  Logic Levels:           13  (CARRY4=3 LUT3=2 LUT4=2 LUT5=1 LUT6=4 MUXF7=1)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 10.924 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.973ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock s_axi_aclk rise edge)
+                                                      0.000     0.000 r  
+                                                      0.000     0.000 r  s_axi_aclk (IN)
+                         net (fo=1670, unset)         0.973     0.973    s_axi_aclk
+    SLICE_X25Y30         FDRE                                         r  q_safe_limit2_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X25Y30         FDRE (Prop_fdre_C_Q)         0.456     1.429 r  q_safe_limit2_reg[1]/Q
+                         net (fo=8, routed)           0.807     2.236    u_c/u_dual_head_control/u_laser_interlock/control_stat_r_reg[7]_i_8_0[1]
+    SLICE_X26Y30         LUT4 (Prop_lut4_I0_O)        0.124     2.360 r  u_c/u_dual_head_control/u_laser_interlock/control_stat_r[7]_i_37/O
+                         net (fo=1, routed)           0.000     2.360    u_c/u_dual_head_control/u_laser_interlock/control_stat_r[7]_i_37_n_0
+    SLICE_X26Y30         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.513     2.873 r  u_c/u_dual_head_control/u_laser_interlock/control_stat_r_reg[7]_i_9/CO[3]
+                         net (fo=2, routed)           1.260     4.133    u_c/u_dual_head_control/u_laser_interlock/q_safe_limit2_reg[15]_0[0]
+    SLICE_X25Y29         LUT6 (Prop_lut6_I2_O)        0.124     4.257 f  u_c/u_dual_head_control/u_laser_interlock/control_stat_r[6]_i_3/O
+                         net (fo=34, routed)          0.363     4.620    u_c/u_dual_head_control/u_laser_interlock/q_safe_limit_reg[5]
+    SLICE_X25Y30         LUT3 (Prop_lut3_I1_O)        0.124     4.744 r  u_c/u_dual_head_control/u_laser_interlock/control_stat_r[6]_i_2/O
+                         net (fo=136, routed)         0.955     5.699    u_c/u_dual_head_control/u_laser_head/laser_tilt_cmd_reg_reg[0]
+    SLICE_X23Y31         LUT5 (Prop_lut5_I3_O)        0.124     5.823 r  u_c/u_dual_head_control/u_laser_head/control_stat_r[4]_i_93/O
+                         net (fo=1, routed)           0.000     5.823    u_c/u_dual_head_control/u_laser_head/control_stat_r[4]_i_93_n_0
+    SLICE_X23Y31         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.401     6.224 r  u_c/u_dual_head_control/u_laser_head/control_stat_r_reg[4]_i_72/CO[3]
+                         net (fo=1, routed)           0.000     6.224    u_c/u_dual_head_control/u_laser_head/clamp_u81
+    SLICE_X23Y32         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.222     6.446 r  u_c/u_dual_head_control/u_laser_head/control_stat_r_reg[4]_i_31/O[0]
+                         net (fo=13, routed)          0.399     6.845    u_c/u_dual_head_control/u_laser_head/control_stat_r_reg[4]_i_31_n_7
+    SLICE_X23Y30         LUT6 (Prop_lut6_I1_O)        0.299     7.144 r  u_c/u_dual_head_control/u_laser_head/control_stat_r[4]_i_75/O
+                         net (fo=1, routed)           0.000     7.144    u_c/u_dual_head_control/u_laser_head/control_stat_r[4]_i_75_n_0
+    SLICE_X23Y30         MUXF7 (Prop_muxf7_I0_O)      0.212     7.356 r  u_c/u_dual_head_control/u_laser_head/control_stat_r_reg[4]_i_45/O
+                         net (fo=2, routed)           0.642     7.998    u_c/u_dual_head_control/u_laser_head/control_stat_r_reg[4]_i_45_n_0
+    SLICE_X25Y30         LUT4 (Prop_lut4_I1_O)        0.299     8.297 r  u_c/u_dual_head_control/u_laser_head/control_stat_r[4]_i_23/O
+                         net (fo=1, routed)           0.670     8.968    u_c/u_dual_head_control/u_laser_head/control_stat_r[4]_i_23_n_0
+    SLICE_X25Y30         LUT6 (Prop_lut6_I1_O)        0.124     9.092 f  u_c/u_dual_head_control/u_laser_head/control_stat_r[4]_i_7/O
+                         net (fo=2, routed)           0.529     9.621    u_c/u_dual_head_control/u_laser_head/control_stat_r[4]_i_7_n_0
+    SLICE_X22Y30         LUT6 (Prop_lut6_I0_O)        0.124     9.745 f  u_c/u_dual_head_control/u_laser_head/control_stat_r[1]_i_1/O
+                         net (fo=4, routed)           0.474    10.219    u_c/u_dual_head_control/u_laser_interlock/on_count_reg[4]_0[0]
+    SLICE_X20Y31         LUT3 (Prop_lut3_I2_O)        0.124    10.343 r  u_c/u_dual_head_control/u_laser_interlock/on_count[4]_i_1/O
+                         net (fo=5, routed)           0.341    10.685    u_c/u_dual_head_control/u_laser_interlock/on_count[4]_i_1_n_0
+    SLICE_X20Y30         FDCE                                         r  u_c/u_dual_head_control/u_laser_interlock/on_count_reg[4]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock s_axi_aclk rise edge)
+                                                     10.000    10.000 r  
+                                                      0.000    10.000 r  s_axi_aclk (IN)
+                         net (fo=1670, unset)         0.924    10.924    u_c/u_dual_head_control/u_laser_interlock/s_axi_aclk
+    SLICE_X20Y30         FDCE                                         r  u_c/u_dual_head_control/u_laser_interlock/on_count_reg[4]/C
+                         clock pessimism              0.000    10.924    
+                         clock uncertainty           -0.035    10.889    
+    SLICE_X20Y30         FDCE (Setup_fdce_C_CE)      -0.169    10.720    u_c/u_dual_head_control/u_laser_interlock/on_count_reg[4]
+  -------------------------------------------------------------------
+                         required time                         10.720    
+                         arrival time                         -10.685    
+  -------------------------------------------------------------------
+                         slack                                  0.035    
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             0.100ns  (arrival time - required time)
+  Source:                 u_a/u_npu/u_dp/u_conv/u_req/v1_reg/C
+                            (rising edge-triggered cell FDRE clocked by s_axi_aclk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_a/u_npu/u_dp/u_conv/u_req/v2_reg/D
+                            (rising edge-triggered cell FDRE clocked by s_axi_aclk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             s_axi_aclk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (s_axi_aclk rise@0.000ns - s_axi_aclk rise@0.000ns)
+  Data Path Delay:        0.197ns  (logic 0.141ns (71.611%)  route 0.056ns (28.389%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.022ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.432ns
+    Source Clock Delay      (SCD):    0.410ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock s_axi_aclk rise edge)
+                                                      0.000     0.000 r  
+                                                      0.000     0.000 r  s_axi_aclk (IN)
+                         net (fo=1670, unset)         0.410     0.410    u_a/u_npu/u_dp/u_conv/u_req/s_axi_aclk
+    SLICE_X11Y11         FDRE                                         r  u_a/u_npu/u_dp/u_conv/u_req/v1_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X11Y11         FDRE (Prop_fdre_C_Q)         0.141     0.551 r  u_a/u_npu/u_dp/u_conv/u_req/v1_reg/Q
+                         net (fo=1, routed)           0.056     0.607    u_a/u_npu/u_dp/u_conv/u_req/v1
+    SLICE_X11Y11         FDRE                                         r  u_a/u_npu/u_dp/u_conv/u_req/v2_reg/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock s_axi_aclk rise edge)
+                                                      0.000     0.000 r  
+                                                      0.000     0.000 r  s_axi_aclk (IN)
+                         net (fo=1670, unset)         0.432     0.432    u_a/u_npu/u_dp/u_conv/u_req/s_axi_aclk
+    SLICE_X11Y11         FDRE                                         r  u_a/u_npu/u_dp/u_conv/u_req/v2_reg/C
+                         clock pessimism              0.000     0.432    
+    SLICE_X11Y11         FDRE (Hold_fdre_C_D)         0.075     0.507    u_a/u_npu/u_dp/u_conv/u_req/v2_reg
+  -------------------------------------------------------------------
+                         required time                         -0.507    
+                         arrival time                           0.607    
+  -------------------------------------------------------------------
+                         slack                                  0.100    
+
+
+
+
+
+Pulse Width Checks
+--------------------------------------------------------------------------------------
+Clock Name:         s_axi_aclk
+Waveform(ns):       { 0.000 5.000 }
+Period(ns):         10.000
+Sources:            { s_axi_aclk }
+
+Check Type        Corner  Lib Pin      Reference Pin  Required(ns)  Actual(ns)  Slack(ns)  Location      Pin
+Min Period        n/a     DSP48E1/CLK  n/a            3.884         10.000      6.116      DSP48_X0Y7    u_a/u_npu/u_dp/u_conv/u_req/p_lo2_reg/CLK
+Low Pulse Width   Slow    SRL16E/CLK   n/a            0.980         5.000       4.020      SLICE_X10Y12  u_a/u_npu/u_dp/u_conv/addr_pipe_reg[3][0]_srl3/CLK
+High Pulse Width  Slow    SRL16E/CLK   n/a            0.980         5.000       4.020      SLICE_X10Y12  u_a/u_npu/u_dp/u_conv/addr_pipe_reg[3][0]_srl3/CLK
+
+
+
+---------------------------------------------------------------------------------------------------
+Path Group:  **async_default**
+From Clock:  s_axi_aclk
+  To Clock:  s_axi_aclk
+
+Setup :            0  Failing Endpoints,  Worst Slack        0.180ns,  Total Violation        0.000ns
+Hold  :            0  Failing Endpoints,  Worst Slack        2.567ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             0.180ns  (required time - arrival time)
+  Source:                 s_axi_aresetn
+                            (input port clocked by s_axi_aclk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_c/u_event_adapter/win_evt_count_reg[12]/CLR
+                            (recovery check against rising-edge clock s_axi_aclk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             **async_default**
+  Path Type:              Recovery (Max at Slow Process Corner)
+  Requirement:            10.000ns  (s_axi_aclk rise@10.000ns - s_axi_aclk rise@0.000ns)
+  Data Path Delay:        8.390ns  (logic 0.124ns (1.478%)  route 8.266ns (98.522%))
+  Logic Levels:           1  (LUT1=1)
+  Input Delay:            2.000ns
+  Clock Path Skew:        0.924ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 10.924 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock s_axi_aclk rise edge)
+                                                      0.000     0.000 r  
+                         input delay                  2.000     2.000    
+                                                      0.000     2.000 r  s_axi_aresetn (IN)
+                         net (fo=4, unset)            0.973     2.973    u_c/u_dual_head_control/u_camera_pan_pwm/s_axi_aresetn
+    SLICE_X28Y42         LUT1 (Prop_lut1_I0_O)        0.124     3.097 f  u_c/u_dual_head_control/u_camera_pan_pwm/bvalid_r_i_1/O
+                         net (fo=1342, routed)        7.293    10.390    u_c/u_event_adapter/drop_cnt_reg[0]_0
+    SLICE_X18Y26         FDCE                                         f  u_c/u_event_adapter/win_evt_count_reg[12]/CLR
+  -------------------------------------------------------------------    -------------------
+
+                         (clock s_axi_aclk rise edge)
+                                                     10.000    10.000 r  
+                                                      0.000    10.000 r  s_axi_aclk (IN)
+                         net (fo=1670, unset)         0.924    10.924    u_c/u_event_adapter/s_axi_aclk
+    SLICE_X18Y26         FDCE                                         r  u_c/u_event_adapter/win_evt_count_reg[12]/C
+                         clock pessimism              0.000    10.924    
+                         clock uncertainty           -0.035    10.889    
+    SLICE_X18Y26         FDCE (Recov_fdce_C_CLR)     -0.319    10.570    u_c/u_event_adapter/win_evt_count_reg[12]
+  -------------------------------------------------------------------
+                         required time                         10.570    
+                         arrival time                         -10.390    
+  -------------------------------------------------------------------
+                         slack                                  0.180    
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             2.567ns  (arrival time - required time)
+  Source:                 s_axi_aresetn
+                            (input port clocked by s_axi_aclk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_c/u_dual_head_control/u_laser_tilt_pwm/pulse_cyc_reg[12]/CLR
+                            (removal check against rising-edge clock s_axi_aclk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             **async_default**
+  Path Type:              Removal (Min at Fast Process Corner)
+  Requirement:            0.000ns  (s_axi_aclk rise@0.000ns - s_axi_aclk rise@0.000ns)
+  Data Path Delay:        0.967ns  (logic 0.045ns (4.653%)  route 0.922ns (95.347%))
+  Logic Levels:           1  (LUT1=1)
+  Input Delay:            2.000ns
+  Clock Path Skew:        0.432ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.432ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock s_axi_aclk rise edge)
+                                                      0.000     0.000 r  
+                         input delay                  2.000     2.000    
+                                                      0.000     2.000 r  s_axi_aresetn (IN)
+                         net (fo=4, unset)            0.410     2.410    u_c/u_dual_head_control/u_camera_pan_pwm/s_axi_aresetn
+    SLICE_X28Y42         LUT1 (Prop_lut1_I0_O)        0.045     2.455 f  u_c/u_dual_head_control/u_camera_pan_pwm/bvalid_r_i_1/O
+                         net (fo=1342, routed)        0.512     2.967    u_c/u_dual_head_control/u_laser_tilt_pwm/pwm_out_reg_0
+    SLICE_X34Y42         FDCE                                         f  u_c/u_dual_head_control/u_laser_tilt_pwm/pulse_cyc_reg[12]/CLR
+  -------------------------------------------------------------------    -------------------
+
+                         (clock s_axi_aclk rise edge)
+                                                      0.000     0.000 r  
+                                                      0.000     0.000 r  s_axi_aclk (IN)
+                         net (fo=1670, unset)         0.432     0.432    u_c/u_dual_head_control/u_laser_tilt_pwm/s_axi_aclk
+    SLICE_X34Y42         FDCE                                         r  u_c/u_dual_head_control/u_laser_tilt_pwm/pulse_cyc_reg[12]/C
+                         clock pessimism              0.000     0.432    
+                         clock uncertainty            0.035     0.467    
+    SLICE_X34Y42         FDCE (Remov_fdce_C_CLR)     -0.067     0.400    u_c/u_dual_head_control/u_laser_tilt_pwm/pulse_cyc_reg[12]
+  -------------------------------------------------------------------
+                         required time                         -0.400    
+                         arrival time                           2.967    
+  -------------------------------------------------------------------
+                         slack                                  2.567    
+
+
+
+
+

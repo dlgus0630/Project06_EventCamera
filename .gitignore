@@ -1,11 +1,150 @@
-# Local tooling and virtual environments
+# ============================================================
+#  Project06_EventCamera .gitignore
+#  원칙: "스크립트로 다시 만들 수 있는 것"은 추적 안 함.
+#        보드 브링업에 바로 필요한 산출물만 예외로 추적.
+# ============================================================
+
+# ------------------------------------------------------------
+# 1. 빌드 디렉터리 (Vivado / Vitis / xsim 전부 여기 안)
+#    sim/*.tcl, sw/build_vitis.tcl 로 전부 재생성됨.
+#    Vivado 프로젝트에는 절대경로가 박히므로 옮겨도 어차피 안 열린다.
+# ------------------------------------------------------------
+build/
+sw/build/
+
+# 로컬 GUI 작업 프로젝트. sim/setup_gui_project.tcl 로 재생성한다.
+# 절대경로와 Vivado 캐시가 들어가므로 저장소에는 넣지 않는다.
+NPU_Pr_vivado/
+
+# ------------------------------------------------------------
+# 2. Vivado / Vitis 부산물
+#    (build/ 밖에서 실수로 tcl 을 돌렸을 때 대비)
+# ------------------------------------------------------------
+*.jou
+*.log
+*.pb
+*.str
+*.wdb
+*.wcfg
+.Xil/
+.Xilinx/
+xsim.dir/
+webtalk*
+hs_err_pid*.log
+clockInfo.txt
+tight_setup_hold_pins.txt
+vivado_pid*.str
+.cache/
+.hbs/
+NA/
+
+# ------------------------------------------------------------
+# 3. Python
+# ------------------------------------------------------------
+__pycache__/
+*.pyc
+*.pyo
 .venv/
+venv/
+.ipynb_checkpoints/
+
+# ------------------------------------------------------------
+# 4. 재생성 가능한 배포 묶음
+#    dist/     <- tools/make_dist.sh
+#    dist*.zip <- 위를 압축한 것
+# ------------------------------------------------------------
+dist/
+*.zip
+
+# ------------------------------------------------------------
+# 5. 지식그래프 캐시 (/graphify 산출물)
+# ------------------------------------------------------------
+graphify-out/
+
+# ------------------------------------------------------------
+# 6. 에디터 / OS
+# ------------------------------------------------------------
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# ============================================================
+# 7. results/ 예외 처리
+#    results/ 는 "측정 증거 + 보드 브링업 산출물" 이라 추적한다.
+#      - *.rpt      : 문서에 인용한 LUT/FF/WNS 수치의 원본 근거 (공통규격 §35)
+#      - npu_soc.bit: 보드에 바로 굽는 비트스트림 (Vivado 없는 PC 에서도 필요)
+#      - npu_soc.xsa: Vitis 플랫폼 입력
+#      - npu_test.elf: 보드 자체시험 프로그램
+#    단, C stub 비트스트림은 1회성 측정용이므로 제외 (3.9 MB 아낌).
+#    측정 리포트(bd_*_cstub.rpt)는 근거라서 남긴다.
+# ============================================================
+results/*_cstub.bit
+
+# ------------------------------------------------------------
+# 8. 아직 안 온 것 / 임시
+#    B 의 실제 weight 가 오면 weights/ 를 통째로 갈아끼운다.
+#    그 전에 만든 임시 파일은 추적하지 말 것.
+# ------------------------------------------------------------
+weights/*_tmp*
+weights/*.bak
+*.orig
+*.rej
+
+# ------------------------------------------------------------
+# 9. B 비공개 전달물 (2026-08-27 수신)
+#    b_to_a_no_target_v03_001/ 은 무표적 원본 Event Tensor 450 개 +
+#    촬영 Session metadata 다. B 가 "공개 Git 제외" 조건으로 직접 전달했다
+#    (B_TO_A_V03_RESPONSE_001.md §1.1).
+#    ** 파일은 지우지 않는다. 추적만 안 한다. **
+#    A 의 분석 결과(집계 수치)는 results/ 에 따로 남긴다.
+# ------------------------------------------------------------
+b_to_a_no_target_v03_001/
+
+# B V04 비공개 연속 프레임 전달물 (2026-08-28 수신)
+# 무표적 270 + 표적 270 NPZ와 Session metadata. 공개 Git 제외 조건.
+# 파일은 보존하고 집계·검증 결과만 results/ 에 남긴다.
+b_to_a_temporal_sequences_v03_001/
+
+# ------------------------------------------------------------
+# 10. [해제됨 2026-08-27] C 전 기능 비트스트림 추적 제외
+#     예전엔 npu_soc_cfull.bit 이 100 MHz VIOLATED (WNS -0.157 ns) 라
+#     보드에 구우면 안 되는 파일이었고 그래서 여기서 제외했었다.
+#     C 가 c_control_v09 (dual_head_control.v Runtime Limit 원자 등록) 로
+#     고쳤고 재측정 결과 WNS +0.548 ns MET 다 (results/bd_timing_cfull.rpt).
+#     이제 npu_soc_cfull.bit 이 보드용 정식 비트스트림이므로 다시 추적한다.
+#     근거: docs/PHASE4_VERIFICATION_LOG.md §13
+# ------------------------------------------------------------
+
+# ------------------------------------------------------------
+# 11. model_v03 원본 백업 (2026-08-30, v04 후보 통합 직전)
+#     weights/ 와 test_vectors/ 의 v03 바이트는 커밋된 적이 없다
+#     (HEAD 는 model_v01_dummy). v04 로 덮어쓰기 전에 그대로 복사해 뒀다.
+#     ** 파일은 지우지 않는다. 추적만 안 한다. **
+#     v04 를 되돌려야 하면 이 폴더에서 복원한다.
+# ------------------------------------------------------------
+_v03_backup_uncommitted/
+
+# ------------------------------------------------------------
+# 12. B V06 승인 패키지 (2026-08-30 수신)
+#     b_approval_v06_e4_radius1/ 는 B 의 E4_E2_RADIUS1_X1 승인 근거 묶음이다.
+#     안에 per_frame.csv (261 KB) 와 e4_e2_radius1_x1_split.json (473 KB) 이 있고
+#     B 비공개 데이터셋 경로 (ai/v06_masked_radius1_private/...) 가 박혀 있다.
+#     A 저장소에 넣을 이유가 없다.
+#     ** 파일은 지우지 않는다. 추적만 안 한다. **
+#     A 가 인용하는 수치는 PHASE4_VERIFICATION_LOG.md §17.10 에 경로와 함께 옮겨 뒀고,
+#     대조용 SHA 는 §17.9.1 에 있다.
+# ------------------------------------------------------------
+b_approval_v06_e4_radius1/
+
+# ------------------------------------------------------------
+# 13. B 학습 환경과 비공개 Dataset
+# ------------------------------------------------------------
 .agents/
 .codex/
-__pycache__/
-*.py[cod]
-
-# Raw camera captures and audit images (large/private)
+archive/
 ai/dataset_samples_target/
 ai/dataset_samples_target_v03/
 ai/dataset_samples_target_v03_strict/
@@ -14,15 +153,15 @@ ai/no_target_samples_v03/
 ai/temporal_sequences_v03_private/
 ai/dataset_samples_target_v04_private/
 ai/dataset_samples_target_v04_relaxed_d1_private/
+ai/dataset_samples_target_v04_preapproval_relaxed_private/
 ai/no_target_samples_v04_private/
 ai/temporal_gate_validation_v04_private/
 ai/v06_raw_private/
 ai/v06_dataset_private/
 ai/v06_masked_private/
 ai/v06_masked_radius1_private/
-archive/
 
-# Intermediate training candidates
+# 중간 학습 후보와 재생성 가능한 대용량 결과
 results/model/
 results/strict_candidates/
 results/v04_candidates/
@@ -50,11 +189,3 @@ weights/tiny_cnn_fp32_model_v01*
 weights/tiny_cnn_fp32_model_v02*
 weights/tiny_cnn_fp32_model_v03_candidate*
 weights/tiny_cnn_fp32_model_v03_reshoot*
-
-# Editor/OS/runtime files
-.vscode/
-.idea/
-*.log
-*.tmp
-.DS_Store
-ai/dataset_samples_target_v04_preapproval_relaxed_private/
