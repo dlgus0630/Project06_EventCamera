@@ -591,7 +591,7 @@ PS driver는 동일한 AXI 동작을 복제한 host mock에서 **76 / 76 checks 
 | Event+NPU+Control Top OOC | 1,975 / 53,200 | 1,693 / 106,400 | 12 / 140 | 18 / 220 |
 | Zynq A+C Full Block Design | 2,324 / 53,200 | 2,188 / 106,400 | 12 / 140 | 18 / 220 |
 
-전체 Block Design 기준 사용률은 LUT **4.37%**, FF **2.06%**, BRAM **8.57%**, DSP **8.18%**입니다. NPU activation memory와 Event Ping-Pong Tensor가 BRAM을 사용하고, PE multiplier와 spatial binning 연산이 DSP에 매핑됩니다.
+전체 Block Design 기준 사용률은 LUT **4.37%**, FF **2.06%**, BRAM **8.57%**, DSP **8.18%** 입니다. NPU activation memory와 Event Ping-Pong Tensor가 BRAM을 사용하고, PE multiplier와 spatial binning 연산이 DSP에 매핑됩니다.
 
 - [A+C Full Block Design Utilization](./results/bd_util_cfull.rpt)
 - [Event+NPU+Control Top Utilization](./results/top_system_c_impl_util.rpt)
