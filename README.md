@@ -32,7 +32,9 @@
 
 ARM Cortex-A9 Processing System은 AXI4-Lite로 NPU 입력과 설정 레지스터를 관리하고, Programmable Logic은 이벤트 전처리·Tensor 생성·CNN 추론·좌표 복원·서보 및 레이저 인터록을 하드웨어로 수행합니다. Python Integer Golden Model, Verilog self-checking testbench, PS 드라이버 호스트 시험, Vivado 배치·배선 결과를 하나의 재현 흐름으로 구성했습니다.
 
-> 대상 소자는 Xilinx Zynq-7000 `xc7z020clg400-1`이며, 전체 설계는 100 MHz 단일 PL 클럭 도메인에서 동작합니다. 최종 모델의 기준 결과는 `target_x=36`, `target_y=28`, `target_score=43`, 추론 지연은 125,845 cycles입니다.
+> 대상 소자는 Xilinx Zynq-7000 `xc7z020clg400-1`이며, 전체 설계는 100 MHz 단일 PL 클럭 도메인에서 동작합니다. 최종 모델의 기준 결과는 `target_x=36`, `target_y=28`, `target_score=43`입니다.
+
+**가속 대상은 Conv1–Conv4, INT8 재양자화, Argmax와 좌표 복원입니다.** 같은 정수 CNN을 ARM C 기준 코드와 8-PE FPGA NPU로 구현했습니다. 최종 벡터의 FPGA 추론은 **125,845클럭(1.258 ms)**입니다. [처리 시간과 CPU 비교 범위](#14-2-3-npu-추론-성능)
 
 <br>
 
@@ -617,17 +619,19 @@ PS driver는 동일한 AXI 동작을 복제한 host mock에서 **76 / 76 checks 
 
 #### 14-2-3. NPU 추론 성능
 
-| 항목 | 값 |
-|---|---:|
-| 기준 클럭 | 100 MHz / 10 ns |
-| PE 수 | 8 |
-| 전체 추론 | 125,845 cycles |
-| 추론 시간 | **1.258 ms** |
-| 이론적 단일 추론 상한 | 약 **794 inference/s** |
-| Event Tensor 전송 | 8,192 cycles / 81.92 μs |
-| 최종 Heatmap | 8×8 signed INT8 |
+ARM C 기준 구현은 합성곱의 곱셈·누산과 재양자화를 순차 실행합니다. FPGA는 8개 PE에서 INT8 곱셈·INT32 누산을 처리하고, Heatmap의 최대 응답에서 좌표를 복원합니다. 같은 `case00`의 결과는 **X=36, Y=28, score=43**입니다. [ARM C 기준 코드](sw/cpu_baseline.c) · [NPU 데이터 경로](rtl/npu/npu_datapath.v) · [XSim 결과](results/npu_latency_xsim.txt)
 
-단일 추론 상한은 NPU core의 연속 실행 지연만으로 계산한 값입니다. 실제 시스템 update rate는 Event Window, Tensor 준비, 서보 frame과 입력 source의 event rate를 함께 따릅니다.
+![100 MHz XSim에서 확인한 Conv1부터 Conv4와 Argmax의 지연. 전체 125,845클럭, 1.258 ms](docs/verification/npu_latency_breakdown.png)
+
+| 비교 범위 | 프레임당 시간 | 근거 |
+|---|---:|---|
+| ARM Cortex-A9 INT8 C 기준 실행 | 보드 시간 미확정 | 같은 정수 CNN의 Golden 정합성 **21개 검사 통과** |
+| FPGA NPU 코어 | **1.25845 ms** | `case00` START 수락부터 DONE까지 **125,845클럭** |
+| PL 내부 Event Tensor 전달 | **81.92 µs** | 8,192바이트를 클럭당 1바이트로 연속 전송 |
+
+ARM 보드 시험의 STEP 6에서는 전역 타이머가 0 tick을 반환했습니다. CPU 대비 배율은 유효한 ARM 실행 시간을 확보한 뒤 **ARM INT8 추론 시간 ÷ FPGA NPU 코어 시간**으로 계산할 수 있습니다. [측정 경계와 시험 기록](docs/verification/NPU_PERFORMANCE.md) · [ARM 측정 코드](sw/npu_test.c)
+
+NPU 코어 지연으로 계산한 이론상 처리율은 초당 약 **794회**입니다. 실제 시스템 update rate에는 Event Window, Tensor 준비, 입력 이벤트 발생률과 서보 frame 주기가 함께 영향을 줍니다.
 
 ### 14-3. 정적·구조 검증
 

@@ -1,0 +1,20 @@
+Vivado/XSim 2024.2 | 2026-12-04 (Asia/Seoul)
+Source commit: 2bcd7457aff55e94ab27ae689879bff9cd0fd518
+Input: test_vectors/ (byte-identical case00 input and expected result)
+Command: ./sim/run_sim.sh tb_npu_full tb_top_system_c
+
+tb_npu_full
+  [PASS] Conv1  8192 bytes 전부 일치 (cycle=35843)
+  [PASS] Conv2  4096 bytes 전부 일치 (cycle=81415)
+  [PASS] Conv3  2048 bytes 전부 일치 (cycle=122635)
+  [PASS] Conv4  64 bytes 전부 일치 (cycle=125775)
+  target_x=36 (exp 36)  target_y=28 (exp 28)
+  target_score=43 (exp 43)  target_valid=1
+[TB] NPU Latency = 125845 cycle  (@100MHz = 1.258 ms)
+[PASS] tb_npu_full : Golden Model 완전 일치
+
+tb_top_system_c
+  F1 : X=36 Y=28 score=43 cycle=125845 (@100MHz 1.258 ms)
+  F2 : X=36 Y=28 score=43 cycle=125845 (@100MHz 1.258 ms)
+  F3 : X=36 Y=28 score=43 cycle=125845 (@100MHz 1.258 ms)
+[PASS] tb_top_system_c : 37 check 전부 일치
