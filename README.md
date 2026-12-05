@@ -34,7 +34,7 @@ ARM Cortex-A9 Processing System은 AXI4-Lite로 NPU 입력과 설정 레지스�
 
 > 대상 소자는 Xilinx Zynq-7000 `xc7z020clg400-1`이며, 전체 설계는 100 MHz 단일 PL 클럭 도메인에서 동작합니다. 최종 모델의 기준 결과는 `target_x=36`, `target_y=28`, `target_score=43`입니다.
 
-**가속 대상은 Conv1–Conv4, INT8 재양자화, Argmax와 좌표 복원입니다.** 같은 정수 CNN을 ARM C 기준 코드와 8-PE FPGA NPU로 구현했습니다. 최종 벡터의 FPGA 추론은 **125,845클럭(1.258 ms)**입니다. [처리 시간과 CPU 비교 범위](#14-2-3-npu-추론-성능)
+가속 대상은 Conv1–Conv4, INT8 재양자화, Argmax와 좌표 복원입니다. 같은 정수 CNN을 ARM C 기준 코드와 8-PE FPGA NPU로 구현했습니다. 최종 벡터의 FPGA 추론은 125,845클럭(1.258 ms)입니다. [처리 시간과 CPU 비교 범위](#14-2-3-npu-추론-성능)
 
 <br>
 
@@ -116,17 +116,17 @@ PL 데이터 경로는 CPU 개입 없이 Event Window부터 NPU Direct START와 
 
 ## 4. 주요 기능
 
-- **Spatial Binning** : 센서 좌표를 나눗셈 없는 역수 곱셈 방식으로 64×64 좌표에 대응시킵니다.
-- **Event Window** : 내부 주기 또는 외부 Window pulse를 이벤트와 동일한 파이프라인 깊이로 정렬합니다.
-- **포화 누적** : 동일 좌표의 이벤트를 127까지 누적하고 overflow wrap을 방지합니다.
-- **Ping-Pong Tensor** : 다음 Window를 수집하는 동안 직전 8,192-byte Tensor를 NPU로 전달합니다.
-- **Dense INT8 CNN** : 4개 Convolution 계층을 8개 PE로 수행하고 Golden Model과 bit-exact 결과를 생성합니다.
-- **AXI 입력 선택** : PS 입력과 Event 하드웨어 입력을 하나의 NPU input buffer 경계에서 선택합니다.
-- **Direct START** : Tensor 전송 완료 pulse가 NPU 추론을 직접 시작하며 PS START와의 충돌을 중재합니다.
-- **좌표 복원** : 8×8 Heatmap의 first-max cell을 64×64 공간의 cell center 좌표로 변환합니다.
-- **Dual Pan-Tilt** : 카메라 헤드와 레이저 헤드를 독립적으로 제어하고 위치를 AXI에서 관측합니다.
-- **Fail-Closed Interlock** : 안전 조건 하나라도 해제되면 레이저 출력을 즉시 차단합니다.
-- **상태 진단** : busy/done/error, event count, overrun, servo position, control state와 IRQ를 제공합니다.
+- Spatial Binning : 센서 좌표를 나눗셈 없는 역수 곱셈 방식으로 64×64 좌표에 대응시킵니다.
+- Event Window : 내부 주기 또는 외부 Window pulse를 이벤트와 동일한 파이프라인 깊이로 정렬합니다.
+- 포화 누적 : 동일 좌표의 이벤트를 127까지 누적하고 overflow wrap을 방지합니다.
+- Ping-Pong Tensor : 다음 Window를 수집하는 동안 직전 8,192-byte Tensor를 NPU로 전달합니다.
+- Dense INT8 CNN : 4개 Convolution 계층을 8개 PE로 수행하고 Golden Model과 bit-exact 결과를 생성합니다.
+- AXI 입력 선택 : PS 입력과 Event 하드웨어 입력을 하나의 NPU input buffer 경계에서 선택합니다.
+- Direct START : Tensor 전송 완료 pulse가 NPU 추론을 직접 시작하며 PS START와의 충돌을 중재합니다.
+- 좌표 복원 : 8×8 Heatmap의 first-max cell을 64×64 공간의 cell center 좌표로 변환합니다.
+- Dual Pan-Tilt : 카메라 헤드와 레이저 헤드를 독립적으로 제어하고 위치를 AXI에서 관측합니다.
+- Fail-Closed Interlock : 안전 조건 하나라도 해제되면 레이저 출력을 즉시 차단합니다.
+- 상태 진단 : busy/done/error, event count, overrun, servo position, control state와 IRQ를 제공합니다.
 
 <br>
 
@@ -175,7 +175,7 @@ Event 데이터와 NPU, 제어기는 `FCLK_CLK0=100 MHz`를 공유합니다. PS/
 
 ### 6-1. Zynq PS/PL SoC 구조
 
-아래 이미지는 `top_system_c`를 포함한 A+C 전체 구성을 **Vivado IP Integrator에서 직접 연 실제 Block Design**입니다. ZYNQ7 Processing System의 `M_AXI_GP0`가 AXI SmartConnect를 거쳐 `npu_0`의 AXI4-Lite slave에 연결되고, `FCLK_CLK0`와 Processor System Reset이 전체 PL 데이터 경로의 100 MHz clock/reset을 공급합니다. 이미지를 클릭하면 원본 크기로 확인할 수 있습니다.
+아래 이미지는 `top_system_c`를 포함한 A+C 전체 구성을 Vivado IP Integrator에서 직접 연 실제 Block Design입니다. ZYNQ7 Processing System의 `M_AXI_GP0`가 AXI SmartConnect를 거쳐 `npu_0`의 AXI4-Lite slave에 연결되고, `FCLK_CLK0`와 Processor System Reset이 전체 PL 데이터 경로의 100 MHz clock/reset을 공급합니다. 이미지를 클릭하면 원본 크기로 확인할 수 있습니다.
 
 [![Vivado Zynq EventCamera NPU 실제 Block Design](./docs/system_block_design_vivado.png)](./docs/system_block_design_vivado.png)
 
@@ -512,28 +512,28 @@ AXI 입력 경로는 test vector·software bring-up에 사용하고, Event Direc
 
 ### 13-1. Golden 결과와 첫 Convolution부터 다름
 
-- **확인** : `input_event.hex`가 CHW 순서인지, weight가 OIHW인지, `weights/w_bank*.mem`을 다시 pack했는지 확인합니다.
-- **해결** : `tools/pack_weights.py`와 vector 생성 도구를 순서대로 실행한 뒤 `tb_npu_conv_dense`부터 비교합니다.
+- 확인 : `input_event.hex`가 CHW 순서인지, weight가 OIHW인지, `weights/w_bank*.mem`을 다시 pack했는지 확인합니다.
+- 해결 : `tools/pack_weights.py`와 vector 생성 도구를 순서대로 실행한 뒤 `tb_npu_conv_dense`부터 비교합니다.
 
 ### 13-2. START 직후 DONE으로 오판함
 
-- **원인** : START 다음 cycle까지 BUSY가 반영되는 동안 software가 BUSY만 polling할 수 있습니다.
-- **해결** : `STATUS.DONE` sticky bit를 기준으로 `npu_wait_done()`을 사용합니다.
+- 원인 : START 다음 cycle까지 BUSY가 반영되는 동안 software가 BUSY만 polling할 수 있습니다.
+- 해결 : `STATUS.DONE` sticky bit를 기준으로 `npu_wait_done()`을 사용합니다.
 
 ### 13-3. Event Tensor가 NPU에 기록되지 않음
 
-- **확인** : `CTRL.INPUT_SRC`, `EVENT_CFG.ENABLE`, accumulator ready와 `npu_busy`를 확인합니다.
-- **해결** : PS 입력은 `INPUT_SRC=0`, hardware Event 입력은 `INPUT_SRC=1`로 선택하고 한 번에 한 START 소유자만 활성화합니다.
+- 확인 : `CTRL.INPUT_SRC`, `EVENT_CFG.ENABLE`, accumulator ready와 `npu_busy`를 확인합니다.
+- 해결 : PS 입력은 `INPUT_SRC=0`, hardware Event 입력은 `INPUT_SRC=1`로 선택하고 한 번에 한 START 소유자만 활성화합니다.
 
 ### 13-4. Servo는 움직이지만 레이저 출력이 켜지지 않음
 
-- **확인** : `CONTROL_STAT`의 Hardware Arm, Software Arm, E-stop, aim, freshness, safe/lock 상태를 확인합니다.
-- **해결** : Arm을 LOW로 내려 재무장 latch를 해제한 뒤 안전 조건과 calibration 범위를 다시 설정합니다.
+- 확인 : `CONTROL_STAT`의 Hardware Arm, Software Arm, E-stop, aim, freshness, safe/lock 상태를 확인합니다.
+- 해결 : Arm을 LOW로 내려 재무장 latch를 해제한 뒤 안전 조건과 calibration 범위를 다시 설정합니다.
 
 ### 13-5. Vivado에서 Board Part를 찾지 못함
 
-- **확인** : Zybo Z7-20 board part `digilentinc.com:zybo-z7-20:part0:1.2`가 XHub board store에 설치되어 있는지 확인합니다.
-- **해결** : Vivado 2024.2의 board repository 경로를 등록한 뒤 GUI project setup script를 다시 실행합니다.
+- 확인 : Zybo Z7-20 board part `digilentinc.com:zybo-z7-20:part0:1.2`가 XHub board store에 설치되어 있는지 확인합니다.
+- 해결 : Vivado 2024.2의 board repository 경로를 등록한 뒤 GUI project setup script를 다시 실행합니다.
 
 <br>
 
@@ -543,7 +543,7 @@ Vivado 2024.2 XSim self-checking simulation과 배치·배선 보고서를 함�
 
 ### 14-1. Self-checking RTL Simulation
 
-자동 회귀 결과는 **16 / 16 testbench PASS**입니다. 동일한 test suite를 `case00`, `case01`, `case02` Golden vector에 적용한 A+C 통합 회귀도 **48 / 48 PASS**입니다.
+자동 회귀 결과는 16 / 16 testbench PASS입니다. 동일한 test suite를 `case00`, `case01`, `case02` Golden vector에 적용한 A+C 통합 회귀도 48 / 48 PASS입니다.
 
 | 검증 그룹 | Testbench | 핵심 검증 |
 |---|---|---|
@@ -555,13 +555,13 @@ Vivado 2024.2 XSim self-checking simulation과 배치·배선 보고서를 함�
 | Safety | `tb_laser_interlock`, `tb_dual_head_control`, `tb_c_event_control_top` | E-stop, rearm, watchdog, dual head |
 | 전체 통합 | `tb_top_system_c` | 3개 연속 frame, 37 checks, fail-closed 출력 |
 
-PS driver는 동일한 AXI 동작을 복제한 host mock에서 **76 / 76 checks PASS**하며, input byte ordering, DONE sticky, START arbitration과 두 Pan/Tilt head register 독립성을 검사합니다.
+PS driver는 동일한 AXI 동작을 복제한 host mock에서 76 / 76 checks PASS하며, input byte ordering, DONE sticky, START arbitration과 두 Pan/Tilt head register 독립성을 검사합니다.
 
 #### 14-1-1. 주요 시뮬레이션 파형
 
 아래 이미지는 합성된 그림이 아니라 Vivado XSim에서 self-checking testbench를 실행한 WDB를 직접 열어 캡처한 실제 파형입니다. 이미지를 클릭하면 원본 크기로 확인할 수 있습니다.
 
-**(1) NPU Conv1~Conv4 전체 추론**
+(1) NPU Conv1~Conv4 전체 추론
 
 [![NPU Conv1부터 Conv4와 Argmax까지의 XSim 실제 파형](./docs/verification/npu_inference_xsim.png)](./docs/verification/npu_inference_xsim.png)
 
@@ -569,7 +569,7 @@ PS driver는 동일한 AXI 동작을 복제한 host mock에서 **76 / 76 checks 
 - 계층 완료마다 `conv_done`이 발생하고 activation buffer 선택이 교대합니다.
 - 125,845 cycles 뒤 `done=1`, `target_valid=1`이 되며 최종 결과는 X=36, Y=28, score=43입니다.
 
-**(2) Event 입력부터 NPU·제어까지 End-to-End**
+(2) Event 입력부터 NPU·제어까지 End-to-End
 
 [![Event Tensor와 NPU 및 제어 통합 XSim 실제 파형](./docs/verification/event_npu_end_to_end_xsim.png)](./docs/verification/event_npu_end_to_end_xsim.png)
 
@@ -593,7 +593,7 @@ PS driver는 동일한 AXI 동작을 복제한 host mock에서 **76 / 76 checks 
 | Event+NPU+Control Top OOC | 1,975 / 53,200 | 1,693 / 106,400 | 12 / 140 | 18 / 220 |
 | Zynq A+C Full Block Design | 2,324 / 53,200 | 2,188 / 106,400 | 12 / 140 | 18 / 220 |
 
-전체 Block Design 기준 사용률은 LUT **4.37%**, FF **2.06%**, BRAM **8.57%**, DSP **8.18%** 입니다. NPU activation memory와 Event Ping-Pong Tensor가 BRAM을 사용하고, PE multiplier와 spatial binning 연산이 DSP에 매핑됩니다.
+전체 Block Design 기준 사용률은 LUT 4.37%, FF 2.06%, BRAM 8.57%, DSP 8.18% 입니다. NPU activation memory와 Event Ping-Pong Tensor가 BRAM을 사용하고, PE multiplier와 spatial binning 연산이 DSP에 매핑됩니다.
 
 - [A+C Full Block Design Utilization](./results/bd_util_cfull.rpt)
 - [Event+NPU+Control Top Utilization](./results/top_system_c_impl_util.rpt)
@@ -603,13 +603,13 @@ PS driver는 동일한 AXI 동작을 복제한 host mock에서 **76 / 76 checks 
 
 [![Vivado Implementation 실제 Design Timing Summary 화면](./docs/verification/vivado_timing_summary.png)](./docs/verification/vivado_timing_summary.png)
 
-위 화면은 같은 routed design의 **Design Timing Summary**입니다. Setup WNS +0.618 ns, Hold WHS +0.043 ns, Pulse Width WPWS +4.020 ns와 각 항목의 failing endpoint 0을 Vivado 화면에서 직접 확인할 수 있습니다.
+위 화면은 같은 routed design의 Design Timing Summary입니다. Setup WNS +0.618 ns, Hold WHS +0.043 ns, Pulse Width WPWS +4.020 ns와 각 항목의 failing endpoint 0을 Vivado 화면에서 직접 확인할 수 있습니다.
 
 | 구현 범위 | Clock | WNS | WHS | 실패 Endpoint |
 |---|---:|---:|---:|---:|
 | NPU Core OOC | 100 MHz | +0.752 ns | +0.122 ns | 0 |
 | Event+NPU+Control Top OOC | 100 MHz | +0.197 ns | +0.106 ns | 0 |
-| Zynq A+C Full Block Design | 100 MHz | **+0.618 ns** | **+0.043 ns** | **0** |
+| Zynq A+C Full Block Design | 100 MHz | +0.618 ns | +0.043 ns | 0 |
 
 세 구현 범위 모두 setup·hold·pulse-width 조건을 만족합니다. 전체 Block Design의 TNS와 THS는 0.000 ns이며, 6,182개 timing endpoint에서 실패가 없습니다.
 
@@ -619,19 +619,19 @@ PS driver는 동일한 AXI 동작을 복제한 host mock에서 **76 / 76 checks 
 
 #### 14-2-3. NPU 추론 성능
 
-ARM C 기준 구현은 합성곱의 곱셈·누산과 재양자화를 순차 실행합니다. FPGA는 8개 PE에서 INT8 곱셈·INT32 누산을 처리하고, Heatmap의 최대 응답에서 좌표를 복원합니다. 같은 `case00`의 결과는 **X=36, Y=28, score=43**입니다. [ARM C 기준 코드](sw/cpu_baseline.c) · [NPU 데이터 경로](rtl/npu/npu_datapath.v) · [XSim 결과](results/npu_latency_xsim.txt)
+ARM C 기준 구현은 합성곱의 곱셈·누산과 재양자화를 순차 실행합니다. FPGA는 8개 PE에서 INT8 곱셈·INT32 누산을 처리하고, Heatmap의 최대 응답에서 좌표를 복원합니다. 같은 `case00`의 결과는 X=36, Y=28, score=43입니다. [ARM C 기준 코드](sw/cpu_baseline.c) · [NPU 데이터 경로](rtl/npu/npu_datapath.v) · [XSim 결과](results/npu_latency_xsim.txt)
 
 ![100 MHz XSim에서 확인한 Conv1부터 Conv4와 Argmax의 지연. 전체 125,845클럭, 1.258 ms](docs/verification/npu_latency_breakdown.png)
 
 | 비교 범위 | 프레임당 시간 | 근거 |
 |---|---:|---|
-| ARM Cortex-A9 INT8 C 기준 실행 | 보드 시간 미확정 | 같은 정수 CNN의 Golden 정합성 **21개 검사 통과** |
-| FPGA NPU 코어 | **1.25845 ms** | `case00` START 수락부터 DONE까지 **125,845클럭** |
-| PL 내부 Event Tensor 전달 | **81.92 µs** | 8,192바이트를 클럭당 1바이트로 연속 전송 |
+| ARM Cortex-A9 INT8 C 기준 실행 | 보드 시간 미확정 | 같은 정수 CNN의 Golden 정합성 21개 검사 통과 |
+| FPGA NPU 코어 | 1.25845 ms | `case00` START 수락부터 DONE까지 125,845클럭 |
+| PL 내부 Event Tensor 전달 | 81.92 µs | 8,192바이트를 클럭당 1바이트로 연속 전송 |
 
-ARM 보드 시험의 STEP 6에서는 전역 타이머가 0 tick을 반환했습니다. CPU 대비 배율은 유효한 ARM 실행 시간을 확보한 뒤 **ARM INT8 추론 시간 ÷ FPGA NPU 코어 시간**으로 계산할 수 있습니다. [측정 경계와 시험 기록](docs/verification/NPU_PERFORMANCE.md) · [ARM 측정 코드](sw/npu_test.c)
+ARM 보드 시험의 STEP 6에서는 전역 타이머가 0 tick을 반환했습니다. CPU 대비 배율은 유효한 ARM 실행 시간을 확보한 뒤 ARM INT8 추론 시간 ÷ FPGA NPU 코어 시간으로 계산할 수 있습니다. [측정 경계와 시험 기록](docs/verification/NPU_PERFORMANCE.md) · [ARM 측정 코드](sw/npu_test.c)
 
-NPU 코어 지연으로 계산한 이론상 처리율은 초당 약 **794회**입니다. 실제 시스템 update rate에는 Event Window, Tensor 준비, 입력 이벤트 발생률과 서보 frame 주기가 함께 영향을 줍니다.
+NPU 코어 지연으로 계산한 이론상 처리율은 초당 약 794회입니다. 실제 시스템 update rate에는 Event Window, Tensor 준비, 입력 이벤트 발생률과 서보 frame 주기가 함께 영향을 줍니다.
 
 ### 14-3. 정적·구조 검증
 
